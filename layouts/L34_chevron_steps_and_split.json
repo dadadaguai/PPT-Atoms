@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "L34_chevron_steps_and_split",
+  "name": "顶部工作流步骤条+左表+右结果图卡页",
+  "tags": ["工作流", "评估", "表格", "图文展示", "汇报"],
+  "components_used": ["C05_section_header", "C27_chevron_banner_steps", "C10_comparison_table", "C07_panel_card"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "workflow": {
+      "x": 0.0,
+      "y": 0.125,
+      "w": 1.0,
+      "h": 0.115,
+      "component": "C27_chevron_banner_steps",
+      "content_key": "workflow"
+    },
+    "left_table": {
+      "x": 0.0,
+      "y": 0.268,
+      "w": 0.430,
+      "h": 0.420,
+      "component": "C10_comparison_table",
+      "content_key": "left_table"
+    },
+    "left_notes": {
+      "x": 0.0,
+      "y": 0.710,
+      "w": 0.430,
+      "h": 0.290,
+      "component": "C07_panel_card",
+      "content_key": "left_notes",
+      "params": { "points_bold": true }
+    },
+    "right_panel": {
+      "x": 0.450,
+      "y": 0.268,
+      "w": 0.550,
+      "h": 0.732,
+      "component": "C07_panel_card",
+      "content_key": "right_panel",
+      "params": { "media_h_ratio": 0.68, "points_bold": true }
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "workflow", "left_table", "left_notes", "right_panel"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "workflow": {
+        "type": "object",
+        "required": ["steps"],
+        "properties": { "steps": { "type": "array", "minItems": 2, "maxItems": 5 } }
+      },
+      "left_table": { "type": "object", "required": ["headers", "rows"] },
+      "left_notes": { "type": "object" },
+      "right_panel": { "type": "object" }
+    }
+  },
+  "source_examples": [
+    { "file": "cobalt-tech-template.pptx", "page": 12, "note": "顶四步横幅+左参数表与说明+右评估曲线图" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C26_io_architecture",
+  "name": "输入-核心模块-输出系统架构图",
+  "tags": ["架构图", "输入输出", "流程图", "系统设计", "模型", "汇报"],
+  "render_fn": "io_architecture",
+  "slots": ["inputs_header", "process_header", "outputs_header", "inputs", "process_note", "process_media", "outputs"],
+  "params": {},
+  "text_budget": {
+    "header": { "max_chars": 14, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
+    "items": { "max_chars": 16, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "process": { "max_chars": 36, "chars_per_line": 28, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "cobalt-tech-template.pptx", "page": 9, "note": "左输入特征列+中核心模型架构+右输出指标列" }
+  ]
+}

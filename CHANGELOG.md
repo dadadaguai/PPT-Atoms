@@ -6,6 +6,17 @@
 
 ---
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- **PPT-4（科技钴蓝模板）提炼与入库**：
+  - 新增通用科技蓝主题 `cobalt-tech`（`themes/cobalt-tech.json`）。
+  - 新增 2 个正交构件：`C26_io_architecture`、`C27_chevron_banner_steps`（`renderer/components/kpi_and_timeline.py`）及缩略图。
+  - 新增 3 个通用版式：`L32_io_architecture_page`、`L33_pipeline_and_data_split`、`L34_chevron_steps_and_split` 及缩略图。
+  - 新增通用示例 `examples/demo_p4_content.json`、`examples/demo_p4.pptx` 与分析归档 `analysis/archive/cobalt-tech-template_2026-12-26.md`。
+
+---
+
 ## [0.6.0] - 2026-12-26
 
 ### Added

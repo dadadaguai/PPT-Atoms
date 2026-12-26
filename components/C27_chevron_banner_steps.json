@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "C27_chevron_banner_steps",
+  "name": "横向箭头递进步骤横幅条",
+  "tags": ["流程图", "步骤条", "横向步骤", "工作流", "汇报"],
+  "render_fn": "chevron_banner_steps",
+  "slots": ["steps"],
+  "params": {},
+  "text_budget": {
+    "steps": { "max_chars": 24, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "cobalt-tech-template.pptx", "page": 12, "note": "顶部四步横向工作流横幅条" }
+  ]
+}

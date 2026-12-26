@@ -1,0 +1,81 @@
+{
+  "theme_id": "cobalt-tech",
+  "pages": [
+    {
+      "layout_id": "L33_pipeline_and_data_split",
+      "content": {
+        "header": { "badge": "2.2", "title": "数据采集与标准化预处理" },
+        "lead": {
+          "points": ["构建高质量且具备代表性的数据底座，为后续建模与决策提供可靠支撑。"]
+        },
+        "left_pipeline": {
+          "steps": [
+            { "title": "步骤一：变量选取" },
+            { "title": "步骤二：采集量化" },
+            { "title": "步骤三：清洗优化" },
+            { "title": "步骤四：标准归一化" }
+          ]
+        },
+        "right_panel": {
+          "media": [
+            { "label": "特征字段汇总表占位" },
+            { "label": "分布统计直方图占位" }
+          ],
+          "points": ["完成多源异构数据清洗与特征对齐，保障输入口径高度一致。"]
+        }
+      }
+    },
+    {
+      "layout_id": "L32_io_architecture_page",
+      "content": {
+        "header": { "badge": "2.3", "title": "核心系统建模与输入输出架构" },
+        "lead": {
+          "points": ["并行化计算与自适应调优机制，内置多轮交叉验证，输出稳定可控。"]
+        },
+        "architecture": {
+          "inputs_header": "输入特征集",
+          "process_header": "核心引擎处理层",
+          "outputs_header": "目标输出",
+          "inputs": ["关键参数 A", "关键参数 B", "关键参数 C", "配置参数 D", "边界条件 E", "运行状态 F", "比例约束 G"],
+          "process_note": "通过迭代协同学习器构建高鲁棒性预测与调控模型",
+          "process_media": { "label": "多分支并行融合结构示意图占位" },
+          "outputs": ["核心效能指标", "稳定性评分"]
+        }
+      }
+    },
+    {
+      "layout_id": "L34_chevron_steps_and_split",
+      "content": {
+        "header": { "badge": "3.1", "title": "模型训练评估与参数配置" },
+        "workflow": {
+          "steps": [
+            "数据集拆分策略",
+            "超参数寻优配置",
+            "收敛曲线展示",
+            "指标评估与调优"
+          ]
+        },
+        "left_table": {
+          "headers": ["参数项", "优化取值"],
+          "rows": [
+            ["样本数量", "240 组"],
+            ["学习步长", "0.2"],
+            ["最大深度", "3"],
+            ["迭代轮次", "300"],
+            ["采样比例", "0.8"]
+          ]
+        },
+        "left_notes": {
+          "points": [
+            "特征比例 {{1.0}}，全面覆盖核心输入维度。",
+            "样本比例 {{0.8}}，引入随机采样有效抑制过拟合。"
+          ]
+        },
+        "right_panel": {
+          "media": [{ "label": "目标函数与收敛曲线图占位" }],
+          "points": ["平均评估得分达到 {{0.9485}}，验证模型具备优异的跨样本泛化稳定性。"]
+        }
+      }
+    }
+  ]
+}

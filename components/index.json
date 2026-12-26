@@ -175,6 +175,20 @@
       "tags": ["发展历程", "年代轴", "多栏", "对比", "演进", "汇报"],
       "render_fn": "chronicle_columns",
       "thumbnail": "components/thumbnails/C25_chronicle_columns.png"
+    },
+    {
+      "id": "C26_io_architecture",
+      "name": "输入-核心模块-输出系统架构图",
+      "tags": ["架构图", "输入输出", "流程图", "系统设计", "模型", "汇报"],
+      "render_fn": "io_architecture",
+      "thumbnail": "components/thumbnails/C26_io_architecture.png"
+    },
+    {
+      "id": "C27_chevron_banner_steps",
+      "name": "横向箭头递进步骤横幅条",
+      "tags": ["流程图", "步骤条", "横向步骤", "工作流", "汇报"],
+      "render_fn": "chevron_banner_steps",
+      "thumbnail": "components/thumbnails/C27_chevron_banner_steps.png"
     }
   ]
 }

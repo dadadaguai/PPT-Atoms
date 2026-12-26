@@ -217,6 +217,27 @@
       "tags": ["三栏", "并列", "模式对比", "图文展示", "汇报"],
       "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
       "thumbnail": "layouts/thumbnails/L31_three_pillars_with_banner.png"
+    },
+    {
+      "id": "L32_io_architecture_page",
+      "name": "实色导语+输入处理输出系统架构页",
+      "tags": ["架构图", "系统设计", "模型", "输入输出", "汇报"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C26_io_architecture"],
+      "thumbnail": "layouts/thumbnails/L32_io_architecture_page.png"
+    },
+    {
+      "id": "L33_pipeline_and_data_split",
+      "name": "标签导语+左纵向流程链+右数据图卡页",
+      "tags": ["数据流水线", "流程", "图表展示", "步骤", "汇报"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C13_step_flow", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L33_pipeline_and_data_split.png"
+    },
+    {
+      "id": "L34_chevron_steps_and_split",
+      "name": "顶部工作流步骤条+左表+右结果图卡页",
+      "tags": ["工作流", "评估", "表格", "图文展示", "汇报"],
+      "components_used": ["C05_section_header", "C27_chevron_banner_steps", "C10_comparison_table", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L34_chevron_steps_and_split.png"
     }
   ]
 }

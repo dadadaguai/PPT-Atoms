@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "cobalt-tech",
+  "name": "科技钴蓝",
+  "description": "明快清透的科技钴蓝与冰蓝配色体系，适用于技术架构、数据建模、产品研发、系统演示与工程汇报（16:9 宽屏）。",
+  "tags": ["蓝色", "科技蓝", "钴蓝", "汇报", "通用", "现代", "数据", "工程"],
+  "colors": {
+    "main": "#004AAD",
+    "mid": "#0070C0",
+    "light": "#89C4EB",
+    "bg_tint": "#E5F2F9",
+    "warn": "#C00000",
+    "deep": "#003175",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F3FAFC",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFFF00",
+    "border_muted": "#CEE2EE"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 58
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

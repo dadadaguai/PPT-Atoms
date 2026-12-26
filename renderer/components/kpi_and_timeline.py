@@ -390,3 +390,130 @@ def render_chronicle_columns(
             painter.text(cx + 0.08, fy, col_w - 0.16, ftr_h, col["footer"], size="caption", color="white", font="body", bold=True, align="center", budget=budgets.get("footer"), slot=f"footer_{idx + 1}", name=f"cc_ftr_txt_{idx + 1}")
 
     return {"warnings": []}
+
+
+@register_component("io_architecture")
+def render_io_architecture(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render Input -> Process/Model -> Output system architecture diagram (PPT4 Slide 9)."""
+    budgets = component.get("text_budget", {})
+    inputs_hdr = slot_data.get("inputs_header", "输入维度")
+    process_hdr = slot_data.get("process_header", "核心处理模块")
+    outputs_hdr = slot_data.get("outputs_header", "输出指标")
+    inputs = list(slot_data.get("inputs", []))
+    process_media = slot_data.get("process_media")
+    process_note = slot_data.get("process_note", "")
+    outputs = list(slot_data.get("outputs", []))
+
+    in_w = box["w"] * 0.21
+    out_w = box["w"] * 0.18
+    arr_w = 0.38
+    mid_w = box["w"] - in_w - out_w - 2 * arr_w
+    hdr_h = 0.44
+    body_y = box["y"] + hdr_h + 0.14
+    body_h = box["h"] - hdr_h - 0.14
+
+    # Column header pills
+    for hx, hw, htxt, col in [
+        (box["x"], in_w, inputs_hdr, "main"),
+        (box["x"] + in_w + arr_w, mid_w, process_hdr, "main"),
+        (box["x"] + box["w"] - out_w, out_w, outputs_hdr, "mid"),
+    ]:
+        painter.shape("round", hx, box["y"], hw, hdr_h, fill=col, radius=0.14, name=f"io_hdr_{htxt}", background=True)
+        painter.text(hx + 0.06, box["y"], hw - 0.12, hdr_h, htxt, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot="header", name=f"io_htxt_{htxt}")
+
+    # Input chips stack
+    if inputs:
+        ni = len(inputs)
+        igap = 0.10
+        ih = (body_h - igap * (ni - 1)) / ni
+        for idx, txt in enumerate(inputs):
+            iy = body_y + idx * (ih + igap)
+            painter.shape("round", box["x"], iy, in_w, ih, fill="bg_tint", line="light", line_w=0.6, radius=0.10, name=f"io_in_bg_{idx + 1}", background=True)
+            painter.text(box["x"] + 0.06, iy, in_w - 0.12, ih, txt, size="body", color="text_dark", font="body", bold=True, align="center", budget=budgets.get("items"), slot=f"in_{idx + 1}", name=f"io_in_txt_{idx + 1}")
+
+    # Center Process/Model card
+    mx = box["x"] + in_w + arr_w
+    painter.shape("round", mx, body_y, mid_w, body_h, fill="white", line="main", line_w=0.9, radius=0.04, shadow={"color": "main", "alpha": 0.06, "blur_pt": 14, "dist_pt": 2}, name="io_mid_bg", background=True)
+    if process_note:
+        painter.text(mx + 0.16, body_y + 0.10, mid_w - 0.32, 0.44, process_note, size="body", color="text_dark", font="body", bold=True, align="center", budget=budgets.get("process"), slot="process_note", name="io_mid_note")
+    my_off = 0.62 if process_note else 0.16
+    if process_media:
+        _draw_media_slot(painter, mx + 0.16, body_y + my_off, mid_w - 0.32, body_h - my_off - 0.16, process_media, 0, budgets.get("process"))
+
+    # Output blocks stack
+    ox = box["x"] + box["w"] - out_w
+    if outputs:
+        no = len(outputs)
+        ogap = 0.14
+        oh = (body_h - ogap * (no - 1)) / no
+        for idx, txt in enumerate(outputs):
+            oy = body_y + idx * (oh + ogap)
+            painter.shape("round", ox, oy, out_w, oh, fill="main", radius=0.08, name=f"io_out_bg_{idx + 1}", background=True)
+            painter.text(ox + 0.06, oy + 0.04, out_w - 0.12, oh - 0.08, txt, size="pill", color="white", font="display", bold=True, align="center", budget=budgets.get("items"), slot=f"out_{idx + 1}", name=f"io_out_txt_{idx + 1}")
+
+    # Connecting arrows
+    ay = body_y + (body_h - 0.30) / 2.0
+    painter.shape("down_arrow", box["x"] + in_w + 0.06, ay, arr_w - 0.12, 0.30, fill="main", rotation=-90, name="io_arr_l", background=True)
+    painter.shape("down_arrow", mx + mid_w + 0.06, ay, arr_w - 0.12, 0.30, fill="main", rotation=-90, name="io_arr_r", background=True)
+
+    return {"warnings": []}
+
+
+@register_component("chevron_banner_steps")
+def render_chevron_banner_steps(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render horizontal workflow step banner strip connected by arrows (PPT4 Slide 12 top)."""
+    budgets = component.get("text_budget", {})
+    steps = list(slot_data.get("steps", []))
+    if not steps:
+        return {"warnings": []}
+
+    n = len(steps)
+    arr_w = 0.28
+    sw = (box["w"] - arr_w * (n - 1)) / n
+    for idx, st in enumerate(steps):
+        sx = box["x"] + idx * (sw + arr_w)
+        is_last = idx == n - 1
+        painter.shape(
+            "round",
+            sx,
+            box["y"],
+            sw,
+            box["h"],
+            fill="main" if is_last else "bg_tint",
+            line=None if is_last else "main",
+            line_w=0.75,
+            radius=0.10,
+            name=f"cbs_bg_{idx + 1}",
+            background=True,
+        )
+        painter.text(
+            sx + 0.08,
+            box["y"] + 0.04,
+            sw - 0.16,
+            box["h"] - 0.08,
+            str(st),
+            size="body",
+            color="white" if is_last else "main",
+            font="display",
+            bold=True,
+            align="center",
+            budget=budgets.get("steps"),
+            slot=f"step_{idx + 1}",
+            name=f"cbs_txt_{idx + 1}",
+        )
+        if not is_last:
+            painter.shape("triangle", sx + sw + 0.06, box["y"] + (box["h"] - 0.20) / 2.0, 0.16, 0.20, fill="main", rotation=90, name=f"cbs_arr_{idx + 1}", background=True)
+
+    return {"warnings": []}

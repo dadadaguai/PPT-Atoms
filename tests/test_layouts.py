@@ -113,7 +113,7 @@ def test_tag_search_across_all_three_layers() -> None:
     )
 
     blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
-    assert {"blue-academic", "azure-horizon", "navy-slate"}.issubset({t["id"] for t in blue_themes})
+    assert {"blue-academic", "azure-horizon", "navy-slate", "cobalt-tech"}.issubset({t["id"] for t in blue_themes})
 
     gantt_comps = search_components(["甘特图"])
     assert [c["id"] for c in gantt_comps] == ["C17_gantt_timeline"]
@@ -169,13 +169,14 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_31_layouts_normal_length(tmp_path: Path) -> None:
+def test_render_all_34_layouts_normal_length(tmp_path: Path) -> None:
     demos = [
         ("acad", _load_json(EXAMPLES_DIR / "demo_content.json")),
         ("ocean", _load_json(EXAMPLES_DIR / "demo_ocean_content.json")),
         ("p1", _load_json(EXAMPLES_DIR / "demo_p1_content.json")),
         ("p2", _load_json(EXAMPLES_DIR / "demo_p2_content.json")),
         ("p3", _load_json(EXAMPLES_DIR / "demo_p3_content.json")),
+        ("p4", _load_json(EXAMPLES_DIR / "demo_p4_content.json")),
     ]
 
     covered_layouts = {p["layout_id"] for _, d in demos for p in d["pages"]}
@@ -212,7 +213,14 @@ def _inflate_strings(obj: object, repeat: int = 2) -> object:
 
 
 def test_render_extreme_length_stress(tmp_path: Path) -> None:
-    for demo_name in ("demo_content.json", "demo_ocean_content.json", "demo_p1_content.json", "demo_p2_content.json", "demo_p3_content.json"):
+    for demo_name in (
+        "demo_content.json",
+        "demo_ocean_content.json",
+        "demo_p1_content.json",
+        "demo_p2_content.json",
+        "demo_p3_content.json",
+        "demo_p4_content.json",
+    ):
         demo = _load_json(EXAMPLES_DIR / demo_name)
         theme_id = demo["theme_id"]
         for idx, page in enumerate(demo["pages"], 1):
@@ -323,3 +331,36 @@ def test_cross_theme_and_free_composition_remix(tmp_path: Path) -> None:
     res_biz = compose_page("azure-horizon", biz_spec, biz_content, str(tmp_path / "biz_qbr.pptx"))
     assert res_biz.qa_report and res_biz.qa_report.passed
     assert not res_biz.text_overflows
+
+    # 4. Cross-theme mix combining atoms from all 4 new PPTs (C20 + C24 + C26) across themes
+    mix_all_spec = compose_layout_spec(
+        layout_id="L94_cross_four_ppts_mix",
+        name="全库跨域自由混搭：KPI网格+优劣势双栏",
+        include_header=True,
+        header_params={"variant": "full_bar"},
+        rows=[
+            [
+                {"key": "kpis", "component": "C20_kpi_grid", "weight": 0.35},
+                {"key": "swot", "component": "C24_pros_cons_split", "weight": 0.65},
+            ]
+        ],
+    )
+    mix_all_content = {
+        "header": {"badge": "01", "title": "跨模板自由混搭：指标网格 + 优劣对照"},
+        "kpis": {
+            "header": "核心指标",
+            "metrics": [
+                {"value": "99.2%", "label": "稳定性", "highlight": True},
+                {"value": "3.4x", "label": "吞吐提升", "highlight": False},
+            ],
+        },
+        "swot": {
+            "left_header": "优势",
+            "right_header": "待优化",
+            "left_items": ["架构高内聚、易扩展", "全自动边界与色值 QA"],
+            "right_items": ["需补充更多行业图标", "持续扩充图谱模板"],
+        },
+    }
+    for tid in ("emerald-green", "forest-pine", "navy-slate", "cobalt-tech", "red-annual-report"):
+        r_mix = compose_page(tid, mix_all_spec, mix_all_content, str(tmp_path / f"mix_{tid}.pptx"))
+        assert r_mix.qa_report and r_mix.qa_report.passed
