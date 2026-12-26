@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "L30_chronicle_columns",
+  "name": "多期发展编年纵向柱卡页",
+  "tags": ["发展历程", "年代轴", "演进", "多栏", "汇报"],
+  "components_used": ["C05_section_header", "C25_chronicle_columns"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "chronicle": {
+      "x": 0.0,
+      "y": 0.145,
+      "w": 1.0,
+      "h": 0.855,
+      "component": "C25_chronicle_columns",
+      "content_key": "chronicle"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "chronicle"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "chronicle": {
+        "type": "object",
+        "required": ["columns"],
+        "properties": {
+          "columns": { "type": "array", "minItems": 2, "maxItems": 5 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "navy-slate-template.pptx", "page": 16, "note": "4列年份发展历程卡片" }
+  ]
+}

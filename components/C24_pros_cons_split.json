@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "C24_pros_cons_split",
+  "name": "优劣势/优势与挑战双栏对比组",
+  "tags": ["优缺点", "对比", "SWOT", "挑战", "双栏", "汇报"],
+  "render_fn": "pros_cons_split",
+  "slots": ["left_header", "right_header", "left_items", "right_items", "center_media"],
+  "params": {},
+  "text_budget": {
+    "header": { "max_chars": 14, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "title": { "max_chars": 10, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "body": { "max_chars": 48, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "navy-slate-template.pptx", "page": 3, "note": "左优点+中心主图+右缺点" },
+    { "file": "navy-slate-template.pptx", "page": 17, "note": "左优势深色卡+右挑战浅色卡" }
+  ]
+}

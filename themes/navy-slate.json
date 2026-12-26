@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "navy-slate",
+  "name": "海军藏青蓝",
+  "description": "克制极简的商务咨询藏青蓝配色体系，适用于技术对比、优劣势剖析、行业研报、发展编年与管理汇报（16:9 宽屏）。",
+  "tags": ["蓝色", "藏青", "海军蓝", "汇报", "通用", "商务", "咨询", "极简"],
+  "colors": {
+    "main": "#1E4171",
+    "mid": "#2D5A96",
+    "light": "#9AC3FF",
+    "bg_tint": "#EDF3FC",
+    "warn": "#C00000",
+    "deep": "#122847",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F5F7FB",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#CCE1FF",
+    "border_muted": "#D3DCE8"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 58
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

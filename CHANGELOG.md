@@ -6,6 +6,17 @@
 
 ---
 
+## [0.6.0] - 2026-12-26
+
+### Added
+- **PPT-3（海军藏青蓝模板）提炼与入库**：
+  - 新增通用藏青蓝主题 `navy-slate`（`themes/navy-slate.json`）。
+  - 新增 2 个正交构件：`C24_pros_cons_split`、`C25_chronicle_columns`（`renderer/components/kpi_and_timeline.py`）及缩略图。
+  - 新增 3 个通用版式：`L29_pros_cons_showcase`、`L30_chronicle_columns`、`L31_three_pillars_with_banner` 及缩略图。
+  - 新增通用示例 `examples/demo_p3_content.json`、`examples/demo_p3.pptx` 与分析归档 `analysis/archive/navy-slate-template_2026-12-26.md`。
+
+---
+
 ## [0.5.0] - 2026-12-26
 
 ### Added

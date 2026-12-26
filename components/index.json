@@ -161,6 +161,20 @@
       "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
       "render_fn": "exhibit_wall",
       "thumbnail": "components/thumbnails/C23_exhibit_wall.png"
+    },
+    {
+      "id": "C24_pros_cons_split",
+      "name": "优劣势/优势与挑战双栏对比组",
+      "tags": ["优缺点", "对比", "SWOT", "挑战", "双栏", "汇报"],
+      "render_fn": "pros_cons_split",
+      "thumbnail": "components/thumbnails/C24_pros_cons_split.png"
+    },
+    {
+      "id": "C25_chronicle_columns",
+      "name": "多期编年纵向柱卡组",
+      "tags": ["发展历程", "年代轴", "多栏", "对比", "演进", "汇报"],
+      "render_fn": "chronicle_columns",
+      "thumbnail": "components/thumbnails/C25_chronicle_columns.png"
     }
   ]
 }

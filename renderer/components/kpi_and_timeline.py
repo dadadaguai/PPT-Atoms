@@ -279,3 +279,114 @@ def render_exhibit_wall(
         painter.text(sx + 0.12, sy + 0.04, sw - 0.24, sum_h - 0.08, summary, size="pill", color="white", font="display", bold=True, align="center", budget=budgets.get("summary"), slot="summary", name="ew_sum_txt")
 
     return {"warnings": []}
+
+
+@register_component("pros_cons_split")
+def render_pros_cons_split(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render Pros vs Cons / Advantages vs Challenges split with optional center figure."""
+    budgets = component.get("text_budget", {})
+    left_hdr = slot_data.get("left_header", "优势")
+    right_hdr = slot_data.get("right_header", "挑战")
+    left_items = list(slot_data.get("left_items", []))
+    right_items = list(slot_data.get("right_items", []))
+    center_media = slot_data.get("center_media")
+
+    hdr_h = 0.54
+    center_w = box["w"] * 0.26 if center_media else 0.0
+    col_gap = 0.22 if center_media else 0.36
+    side_w = (box["w"] - center_w - col_gap * (2 if center_media else 1)) / 2.0
+
+    # Headers
+    painter.shape("round", box["x"], box["y"], side_w, hdr_h, fill="main", radius=0.06, name="pc_lhdr_bg", background=True)
+    painter.text(box["x"] + 0.1, box["y"], side_w - 0.2, hdr_h, left_hdr, size="lead", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot="left_header", name="pc_lhdr_txt")
+
+    rx = box["x"] + side_w + col_gap + (center_w + col_gap if center_media else 0.0)
+    painter.shape("round", rx, box["y"], side_w, hdr_h, fill="surface_light", line="border_muted", line_w=0.6, radius=0.06, name="pc_rhdr_bg", background=True)
+    painter.text(rx + 0.1, box["y"], side_w - 0.2, hdr_h, right_hdr, size="lead", color="text_mid", font="display", bold=True, align="center", budget=budgets.get("header"), slot="right_header", name="pc_rhdr_txt")
+
+    body_y = box["y"] + hdr_h + 0.20
+    body_h = box["h"] - hdr_h - 0.20
+
+    def _draw_stack(sx: float, items: list[Any], is_left: bool) -> None:
+        if not items:
+            return
+        n = len(items)
+        gap = 0.16
+        ih = (body_h - gap * (n - 1)) / n
+        pill_w = min(1.85, side_w * 0.36)
+        for idx, it in enumerate(items):
+            iy = body_y + idx * (ih + gap)
+            title = it.get("title", "") if isinstance(it, dict) else ""
+            desc = it.get("body", str(it)) if isinstance(it, dict) else str(it)
+
+            painter.shape("round", sx, iy, side_w, ih, fill="bg_tint" if is_left else "surface_light", line="light" if is_left else "border_muted", line_w=0.6, radius=0.05, name=f"pc_{'l' if is_left else 'r'}_bg_{idx + 1}", background=True)
+            if title:
+                painter.shape("round", sx, iy, pill_w, ih, fill="main" if is_left else "deep", radius=0.05, name=f"pc_{'l' if is_left else 'r'}_pill_{idx + 1}", background=True)
+                painter.text(sx + 0.04, iy, pill_w - 0.08, ih, title, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"{'l' if is_left else 'r'}_title_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_ptxt_{idx + 1}")
+                dx, dw = sx + pill_w + 0.10, side_w - pill_w - 0.18
+            else:
+                dx, dw = sx + 0.12, side_w - 0.24
+            painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size="body", color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}")
+
+    _draw_stack(box["x"], left_items, True)
+    _draw_stack(rx, right_items, False)
+
+    if center_media:
+        cx = box["x"] + side_w + col_gap
+        cy = box["y"] + (box["h"] - center_w) / 2.0
+        _draw_media_slot(painter, cx, cy, center_w, center_w, center_media, 0, budgets.get("body"))
+
+    return {"warnings": []}
+
+
+@register_component("chronicle_columns")
+def render_chronicle_columns(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render N vertical chronicle/phase columns with top header pill, card body, and bottom caption."""
+    budgets = component.get("text_budget", {})
+    columns = list(slot_data.get("columns", []))
+    if not columns:
+        return {"warnings": []}
+
+    n = len(columns)
+    gap = 0.18
+    col_w = (box["w"] - gap * (n - 1)) / n
+    hdr_h = 0.46
+    ftr_h = 0.46 if any(c.get("footer") for c in columns) else 0.0
+    body_h = box["h"] - hdr_h - (ftr_h + 0.14 if ftr_h else 0.0) - 0.12
+
+    for idx, col in enumerate(columns):
+        cx = box["x"] + idx * (col_w + gap)
+        painter.shape("round", cx, box["y"], col_w, hdr_h, fill="main", radius=0.14, name=f"cc_hdr_bg_{idx + 1}", background=True)
+        painter.text(cx + 0.08, box["y"], col_w - 0.16, hdr_h, col.get("period", ""), size="pill", color="white", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"cc_hdr_txt_{idx + 1}")
+
+        by = box["y"] + hdr_h + 0.12
+        painter.shape("round", cx, by, col_w, body_h, fill="surface_light", line="border_muted", line_w=0.6, radius=0.04, name=f"cc_body_bg_{idx + 1}", background=True)
+        media = col.get("media")
+        points = col.get("points", [])
+        if media:
+            mh = body_h * 0.44
+            _draw_media_slot(painter, cx + 0.10, by + 0.10, col_w - 0.20, mh, media, idx, budgets.get("body"))
+            py, ph = by + mh + 0.18, body_h - mh - 0.26
+        else:
+            py, ph = by + 0.10, body_h - 0.20
+        if points:
+            painter.text(cx + 0.10, py, col_w - 0.20, ph, points, size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", bullet="arrow", line_spacing=1.18, budget=budgets.get("body"), slot=f"points_{idx + 1}", name=f"cc_pts_txt_{idx + 1}")
+
+        if ftr_h and col.get("footer"):
+            fy = box["y"] + box["h"] - ftr_h
+            painter.shape("round", cx, fy, col_w, ftr_h, fill="deep", radius=0.08, name=f"cc_ftr_bg_{idx + 1}", background=True)
+            painter.text(cx + 0.08, fy, col_w - 0.16, ftr_h, col["footer"], size="caption", color="white", font="body", bold=True, align="center", budget=budgets.get("footer"), slot=f"footer_{idx + 1}", name=f"cc_ftr_txt_{idx + 1}")
+
+    return {"warnings": []}
