@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "L13_banner_cover_title",
   "name": "通栏渐变横幅封面与致谢页",
-  "tags": ["封面", "封底", "致谢", "基金答辩", "横幅"],
+  "tags": ["封面", "封底", "致谢", "汇报", "横幅", "通用"],
   "components_used": ["C14_banner_cover_hero"],
   "regions": {
     "hero": {

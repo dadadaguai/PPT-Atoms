@@ -6,6 +6,17 @@
 
 ---
 
+## [0.3.1] - 2026-12-26
+
+### Changed
+- **去领域锁定与通用化改造**：
+  - 将 `C01_cover_hero`、`C10_comparison_table`、`C14_banner_cover_hero`、`L01_cover_title`、`L13_banner_cover_title` 及三套主题（`blue-academic` 沉稳深海蓝、`azure-horizon` 现代湖青蓝、`red-annual-report` 正红高亮汇报）的命名、描述与 `tags` 统一泛化为领域无关的高信息密度通用视觉原子，明确支持工作汇报、商业复盘、技术方案、科研答辩等任意场景。
+  - 优化 `renderer/composer.py` 的标签检索匹配逻辑（同时匹配 `tags` 与 `name`/`description` 关键字）。
+  - 更新 `SKILL.md` 与 `README.md` 协作规范，明确“主题色系与构件/版式完全正交、上层 AI 可跨全库自由调用”。
+  - 在 `tests/test_layouts.py` 中新增非学术商业季度复盘（QBR）自由组合渲染验证用例。
+
+---
+
 ## [0.3.0] - 2026-12-26
 
 ### Added

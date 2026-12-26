@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "C10_comparison_table",
-  "name": "学术参数对比表格",
-  "tags": ["表格", "对比", "参数表"],
+  "name": "多维参数对比表格",
+  "tags": ["表格", "对比", "参数表", "数据", "汇报"],
   "render_fn": "comparison_table",
   "slots": ["headers", "rows"],
   "params": {

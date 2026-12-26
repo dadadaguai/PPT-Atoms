@@ -3,8 +3,8 @@
   "components": [
     {
       "id": "C01_cover_hero",
-      "name": "学术封面主视觉区",
-      "tags": ["封面", "封底", "标题", "致谢", "答辩"],
+      "name": "居中主视觉封面区",
+      "tags": ["封面", "封底", "标题", "致谢", "汇报", "通用"],
       "render_fn": "cover_hero",
       "thumbnail": "components/thumbnails/C01_cover_hero.png"
     },
@@ -66,8 +66,8 @@
     },
     {
       "id": "C10_comparison_table",
-      "name": "学术参数对比表格",
-      "tags": ["表格", "对比", "参数表"],
+      "name": "多维参数对比表格",
+      "tags": ["表格", "对比", "参数表", "数据", "汇报"],
       "render_fn": "comparison_table",
       "thumbnail": "components/thumbnails/C10_comparison_table.png"
     },
@@ -95,7 +95,7 @@
     {
       "id": "C14_banner_cover_hero",
       "name": "通栏横幅封面主视觉",
-      "tags": ["封面", "封底", "横幅", "致谢", "基金答辩"],
+      "tags": ["封面", "封底", "横幅", "致谢", "汇报", "通用"],
       "render_fn": "banner_cover_hero",
       "thumbnail": "components/thumbnails/C14_banner_cover_hero.png"
     },

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "C14_banner_cover_hero",
   "name": "通栏横幅封面主视觉",
-  "tags": ["封面", "封底", "横幅", "致谢", "基金答辩"],
+  "tags": ["封面", "封底", "横幅", "致谢", "汇报", "通用"],
   "render_fn": "banner_cover_hero",
   "slots": ["kicker", "emblem", "title", "subtitle", "presenter", "meta_lines"],
   "params": {

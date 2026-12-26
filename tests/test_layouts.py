@@ -106,8 +106,12 @@ def test_tag_search_across_all_three_layers() -> None:
     red_themes = search_themes(["红色"])
     assert [t["id"] for t in red_themes] == ["red-annual-report"]
 
-    blue_research_themes = search_themes(["蓝色", "科研"], match_all=True)
-    assert {t["id"] for t in blue_research_themes} == {"blue-academic", "azure-horizon"}
+    # Every theme supports general "汇报" queries without domain lock-in
+    report_themes = search_themes(["汇报"])
+    assert {t["id"] for t in report_themes} == {"blue-academic", "azure-horizon", "red-annual-report"}
+
+    blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
+    assert {t["id"] for t in blue_themes} == {"blue-academic", "azure-horizon"}
 
     gantt_comps = search_components(["甘特图"])
     assert [c["id"] for c in gantt_comps] == ["C17_gantt_timeline"]
@@ -260,3 +264,55 @@ def test_cross_theme_and_free_composition_remix(tmp_path: Path) -> None:
     res_hybrid = compose_page("red-annual-report", hybrid_spec, hybrid_content, str(tmp_path / "hybrid_red.pptx"))
     assert res_hybrid.qa_report and res_hybrid.qa_report.passed
     assert not res_hybrid.text_overflows
+
+    # 3. Non-academic Business/Product Quarterly Review using the exact same universal atoms
+    biz_spec = compose_layout_spec(
+        layout_id="L95_business_qbr_hybrid",
+        name="业务季度复盘：对比表+甘特排期+行动清单",
+        include_header=True,
+        header_params={"variant": "pill"},
+        include_lead=True,
+        row_weights=[0.58, 0.42],
+        rows=[
+            [
+                {"key": "kpi_table", "component": "C10_comparison_table", "weight": 0.45},
+                {"key": "q_gantt", "component": "C17_gantt_timeline", "weight": 0.55},
+            ],
+            [
+                {"key": "actions", "component": "C12_badge_rows", "weight": 1.0},
+            ],
+        ],
+    )
+    biz_content = {
+        "header": {"badge": "Q4", "title": "华东区商业化运营复盘与下季度排期"},
+        "lead": {"points": ["核心续费率提升至 {{92%}}，重点推进企业版交付自动化与渠道扩容"]},
+        "kpi_table": {
+            "headers": ["核心指标", "上季度", "本季度"],
+            "rows": [
+                ["新增签约客户", "128 家", "196 家"],
+                ["客单价均值", "4.2 万元", "5.8 万元"],
+                ["交付周期", "14 天", "6 天"],
+            ],
+        },
+        "q_gantt": {
+            "groups": [{"label": "Q1 交付冲刺", "start_col": 0, "end_col": 2}],
+            "periods": [
+                {"super": "2027", "label": "1月", "active": False},
+                {"super": "2027", "label": "2月", "active": True},
+                {"super": "2027", "label": "3月", "active": True},
+            ],
+            "tasks": [
+                {"row": 0, "start_col": 0, "span_cols": 1.8, "date": "1月-2月", "title": "完成大客户标准包上线", "active": False},
+                {"row": 1, "start_col": 1.0, "span_cols": 2.0, "date": "2月-3月", "title": "华南/西南渠道联合推广", "active": True},
+            ],
+        },
+        "actions": {
+            "rows": [
+                {"badge": "获客增长", "description": "聚焦高净值行业标杆案例复制，提升线索转化效率。"},
+                {"badge": "交付提效", "description": "上线自动化配置向导，将平均实施周期压降至 5 个工作日内。"},
+            ]
+        },
+    }
+    res_biz = compose_page("azure-horizon", biz_spec, biz_content, str(tmp_path / "biz_qbr.pptx"))
+    assert res_biz.qa_report and res_biz.qa_report.passed
+    assert not res_biz.text_overflows

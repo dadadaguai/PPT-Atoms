@@ -27,30 +27,37 @@ from .engine import (
 )
 
 
-def _matches_tags(entry_tags: list[str], query_tags: list[str] | None, match_all: bool) -> bool:
+def _matches_tags(
+    entry: dict[str, Any], query_tags: list[str] | None, match_all: bool
+) -> bool:
     if not query_tags:
         return True
-    tag_set = {t.lower() for t in entry_tags}
-    q_set = [t.lower() for t in query_tags]
-    return all(q in tag_set for q in q_set) if match_all else any(q in tag_set for q in q_set)
+    tags = [t.lower() for t in entry.get("tags", [])]
+    haystack = " ".join([entry.get("name", ""), entry.get("description", ""), *tags]).lower()
+
+    def _hit(q: str) -> bool:
+        ql = q.lower()
+        return ql in tags or ql in haystack
+
+    return all(_hit(q) for q in query_tags) if match_all else any(_hit(q) for q in query_tags)
 
 
 def search_themes(tags: list[str] | None = None, match_all: bool = False) -> list[dict[str, Any]]:
     """Return theme entries matching any (or all) of `tags`."""
     index = _load_json(THEMES_DIR / "index.json")
-    return [t for t in index.get("themes", []) if _matches_tags(t.get("tags", []), tags, match_all)]
+    return [t for t in index.get("themes", []) if _matches_tags(t, tags, match_all)]
 
 
 def search_components(tags: list[str] | None = None, match_all: bool = False) -> list[dict[str, Any]]:
     """Return component entries matching any (or all) of `tags`."""
     index = _load_json(COMPONENTS_DIR / "index.json")
-    return [c for c in index.get("components", []) if _matches_tags(c.get("tags", []), tags, match_all)]
+    return [c for c in index.get("components", []) if _matches_tags(c, tags, match_all)]
 
 
 def search_layouts(tags: list[str] | None = None, match_all: bool = False) -> list[dict[str, Any]]:
     """Return layout entries matching any (or all) of `tags`."""
     index = _load_json(LAYOUTS_DIR / "index.json")
-    return [l for l in index.get("layouts", []) if _matches_tags(l.get("tags", []), tags, match_all)]
+    return [l for l in index.get("layouts", []) if _matches_tags(l, tags, match_all)]
 
 
 def compose_layout_spec(

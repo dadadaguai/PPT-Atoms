@@ -3,8 +3,8 @@
   "layouts": [
     {
       "id": "L01_cover_title",
-      "name": "学术汇报封面与致谢页",
-      "tags": ["封面", "封底", "致谢", "答辩", "标题页"],
+      "name": "居中主视觉封面与致谢页",
+      "tags": ["封面", "封底", "致谢", "汇报", "标题页", "通用"],
       "components_used": ["C01_cover_hero", "C02_affiliation_footer"],
       "thumbnail": "layouts/thumbnails/L01_cover_title.png"
     },
@@ -88,7 +88,7 @@
     {
       "id": "L13_banner_cover_title",
       "name": "通栏渐变横幅封面与致谢页",
-      "tags": ["封面", "封底", "致谢", "基金答辩", "横幅"],
+      "tags": ["封面", "封底", "致谢", "汇报", "横幅", "通用"],
       "components_used": ["C14_banner_cover_hero"],
       "thumbnail": "layouts/thumbnails/L13_banner_cover_title.png"
     },

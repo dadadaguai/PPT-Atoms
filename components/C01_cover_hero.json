@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "C01_cover_hero",
-  "name": "学术封面主视觉区",
-  "tags": ["封面", "封底", "标题", "致谢", "答辩"],
+  "name": "居中主视觉封面区",
+  "tags": ["封面", "封底", "标题", "致谢", "汇报", "通用"],
   "render_fn": "cover_hero",
   "slots": ["kicker", "title", "subtitle", "role_badge", "event_tag", "authors"],
   "params": {
