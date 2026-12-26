@@ -1,5 +1,312 @@
 {
-  "_comment": "Placeholder demo content payload. Populate once MVP themes, components, and layouts are added.",
-  "theme_id": "template-theme",
-  "pages": []
+  "theme_id": "blue-academic",
+  "pages": [
+    {
+      "layout_id": "L01_cover_title",
+      "content": {
+        "hero": {
+          "kicker": "年度重点科研项目汇报模板（副标题占位）",
+          "title": "项目名称或成果主标题",
+          "subtitle": "研究方向与核心主题副标题占位文本",
+          "role_badge": "汇报人职务",
+          "event_tag": "答辩类别",
+          "authors": "主要成员：成员甲、成员乙、成员丙"
+        },
+        "footer": {
+          "affiliations": ["牵头单位名称占位", "合作单位名称 A", "研究机构名称 B", "联合实验室名称 C"]
+        }
+      }
+    },
+    {
+      "layout_id": "L02_toc_sidebar",
+      "content": {
+        "sidebar": { "title": "汇报提纲", "subtitle_en": "CONTENTS" },
+        "toc": {
+          "items": ["第一部分：研究背景与总体思路", "第二部分：核心方法与关键进展", "第三部分：应用落地与综合效益"],
+          "active_index": 0
+        }
+      }
+    },
+    {
+      "layout_id": "L03_dual_panel_conclusion",
+      "content": {
+        "header": { "badge": "1.1", "title": "背景需求与现状梳理" },
+        "lead": {
+          "points": ["相关规划文件明确提出加强{{前沿方向甲}}、{{关键领域乙}}与{{基础方向丙}}的系统化前瞻布局。"]
+        },
+        "left_panel": {
+          "header": "专项计划要点",
+          "media": [{ "label": "文件或示意图占位（A）" }],
+          "points": ["要点一：围绕核心目标开展结构设计与机制验证。", "要点二：协同配套条件推进跨部门资源整合。"],
+          "footer_note": "聚焦{{重点方向一}}与{{重点方向二}}协同推进"
+        },
+        "right_panel": {
+          "header": "配套支持与政策依据",
+          "media": [
+            { "label": "现场图占位 1" },
+            { "label": "现场图占位 2" },
+            { "label": "现场图占位 3" }
+          ],
+          "callout": ["指导文件明确提出{{核心激励政策}}方向。", "[[将关键模块作为重点任务持续推动落地。]]"]
+        },
+        "conclusion": {
+          "tag": "阶段目标",
+          "text": "将基础能力建设作为强化核心竞争力与工程化能力的重要方向"
+        }
+      }
+    },
+    {
+      "layout_id": "L04_brace_tree_and_split",
+      "content": {
+        "header": { "badge": "1.2", "title": "关键瓶颈与应对策略" },
+        "lead": {
+          "points": ["针对现有方案在{{关键环节}}与{{核心指标}}上的不足，亟需建立自主可控的替代路径。"]
+        },
+        "left_tree": {
+          "root": "核心基础模块",
+          "branches": ["子方向一", "子方向二", "子方向三"],
+          "media": [{ "label": "结构图占位 A" }, { "label": "结构图占位 B" }]
+        },
+        "right_top": {
+          "points": ["通过{{人才培养与团队建设}}，完善核心环节储备并提升自主研发能力。"]
+        },
+        "right_bottom_left": {
+          "header": "协同合作",
+          "points": ["在保障安全合规的前提下，整合外部优势资源。"]
+        },
+        "right_bottom_right": {
+          "media": [{ "label": "合作场景图占位" }]
+        },
+        "bottom_points": {
+          "points": [
+            "坚持外部交流与自主创新轨道并举，规避既有路径中的{{关键卡点}}问题。",
+            "推动上下游环节协同整合，逐步减少对单一外部条件的{{高度依赖}}。"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L05_wide_left_narrow_right",
+      "content": {
+        "header": { "badge": "1.3", "title": "核心机理与实验验证" },
+        "lead": {
+          "points": ["相关研究有望为大规模{{目标系统}}提供可扩展架构，探索新场景下的{{关键规律与现象}}。"]
+        },
+        "left_panel": {
+          "media": [
+            { "label": "实验结果图占位（左）" },
+            { "label": "仿真对比图占位（右）" }
+          ],
+          "points": ["通过参数耦合调控观察到{{关键临界转变过程}}，原有受限通道被打通，形成[[全新的高效传输机制]]。"]
+        },
+        "right_panel": {
+          "header": "阶段性核心结论",
+          "points": ["验证了复杂条件下传输信道的稳定性与可恢复特性。"],
+          "media": [{ "label": "特征曲线图占位" }]
+        }
+      }
+    },
+    {
+      "layout_id": "L06_table_left_figure_right",
+      "content": {
+        "header": { "badge": "1.4", "title": "方案对比与性能评估" },
+        "lead": {
+          "points": ["近年来新方案不断涌现，旨在提升系统整体性能并拓展在{{典型场景}}中的应用边界。"]
+        },
+        "left_table": {
+          "headers": ["评估维度", "传统方案 A", "改进方案 B"],
+          "rows": [
+            ["结构特征", "常规体块结构", "紧凑集成结构"],
+            ["核心指标 1", "≈ 0.1（基础水平）", "≈ 0.7（显著提升）"],
+            ["效率参数", "~10 单位", "~2 单位"],
+            ["尺寸约束", "~10 cm", "0.5–2 cm"],
+            ["工作带宽", "~35 单位", ">67 单位"],
+            ["集成度", "较难大规模集成", "适合规模化集成"]
+          ]
+        },
+        "right_panel": {
+          "points": ["{{核心效率指标}}决定资源利用率，{{品质因子}}直接影响带宽与整体表现。"],
+          "media": [
+            { "label": "结构原理示意图（左）" },
+            { "label": "实测数据对比图（右）" }
+          ]
+        },
+        "conclusion": {
+          "tag": "研究脉络",
+          "text": "完整覆盖基础设计、性能测试与典型系统验证全流程"
+        }
+      }
+    },
+    {
+      "layout_id": "L07_narrow_left_wide_right",
+      "content": {
+        "header": { "badge": "1.5", "title": "科学问题与解决路径" },
+        "lead": {
+          "points": [
+            "问题一：如何在可控条件下实现快速稳定的状态切换？",
+            "问题二：如何在复杂干扰下保持高鲁棒性与高响应速度？"
+          ]
+        },
+        "left_panel": {
+          "media": [{ "label": "问题拆解对照图占位" }]
+        },
+        "right_panel": {
+          "header": "关键突破方向与指标提升",
+          "media": [
+            { "label": "实测图占位 1" },
+            { "label": "实测图占位 2" }
+          ],
+          "points": [
+            "实现保护机制与快速相变结合，构建[[稳定可靠传输通道]]。",
+            "[[通过精细化参数调控实现高速切换，恢复关键输出性能。]]"
+          ],
+          "footer_note": "综合验证新方案鲁棒性显著优于传统对照方案"
+        }
+      }
+    },
+    {
+      "layout_id": "L08_figure_left_cards_steps_right",
+      "content": {
+        "header": { "badge": "2.1", "title": "系统架构与效能增强" },
+        "lead": {
+          "points": ["提出系统效率增强的理论方法，设计兼顾稳定性与自适应能力的{{核心调控架构}}。"]
+        },
+        "left_panel": {
+          "media": [{ "label": "系统原理与测试曲线主图占位" }],
+          "points": ["关键效率指标可提升至 {{90%}} 以上，同时保持复杂输入条件下的[[高保真稳定输出]]。"]
+        },
+        "right_top_card": {
+          "points": ["通过结构优化、防护封装及多轮校准流程，全面确保系统运行性能与长期稳定性。"]
+        },
+        "right_mid_card": {
+          "points": [
+            "为低成本方案提供了高资源利用率的实现路径。",
+            "有效缓解了复杂环境下难以精确控制的核心难题。"
+          ]
+        },
+        "right_steps": {
+          "steps": [
+            { "label": "阶段一：基础态", "media": { "label": "阶段图 1" } },
+            { "label": "阶段二：效率提升", "media": { "label": "阶段图 2" } },
+            { "label": "阶段三：稳定输出", "media": { "label": "阶段图 3" } }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L09_gallery_and_vertical_flow",
+      "content": {
+        "header": { "badge": "2.2", "title": "多维调控与演进流程" },
+        "lead": {
+          "points": ["构建可灵活调节的{{核心实验平台}}，通过多场协同作用实现面向复杂应用的{{可控调节能力}}。"]
+        },
+        "left_figures": {
+          "media": [
+            { "label": "模型示意图（1）" },
+            { "label": "谱图对比（2）" }
+          ]
+        },
+        "left_flow": {
+          "steps": [
+            { "label": "构建受保护的新型结构" },
+            { "label": "在集成平台上实现核心效应" }
+          ]
+        },
+        "right_figure": {
+          "media": [{ "label": "纵向演化对照图占位" }]
+        },
+        "right_steps": {
+          "steps": [
+            { "title": "步骤 1：基础模型" },
+            { "title": "步骤 2：耦合编织" },
+            { "title": "步骤 3：增益调控" },
+            { "title": "步骤 4：原型实现" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L12_tall_media_and_callouts",
+      "content": {
+        "header": { "badge": "2.3", "title": "代表性成果与学术影响" },
+        "left_tall_media": {
+          "media": [{ "label": "代表性论文首页或专利证书占位" }]
+        },
+        "right_headline": {
+          "header": "为相关基础研究与工程转化提供通用验证平台"
+        },
+        "right_media": {
+          "media": [
+            { "label": "发表页面与摘要截图占位" },
+            { "label": "核心数据图表占位" }
+          ]
+        },
+        "bottom_left_callout": {
+          "callout": ["首次在集成平台中验证了{{关键对称性破缺现象}}，相关指标达到领域领先水平。"]
+        },
+        "bottom_right_callout": {
+          "callout": ["利用{{新型功能材料}}实现了等效调控层，并构建出具有强鲁棒性的原型结构。"]
+        }
+      }
+    },
+    {
+      "layout_id": "L10_pills_left_gallery_right",
+      "content": {
+        "header": { "badge": "3.1", "title": "应用推广与场景落地" },
+        "left_pills": {
+          "pills": ["特性一：高传输效率", "特性二：多模式兼容", "特性三：单向鲁棒传输", "特性四：模块化二维结构"],
+          "highlight_box": [
+            "改进型结构关键指标峰值显著高于传统方案，具备更优综合性能。",
+            "以解决工程痛点为目标，深入揭示了结构背后的{{通用物理规律}}。"
+          ]
+        },
+        "right_gallery": {
+          "media": [
+            { "label": "应用场景与样机图占位（主图）" },
+            { "label": "工程测试图占位（辅图）" }
+          ],
+          "points": ["为{{行业传感}}、{{器件设计}}与{{系统防护}}等领域的工程化应用提供了理论支撑与实践指南。"]
+        }
+      }
+    },
+    {
+      "layout_id": "L11_media_row_and_badge_list",
+      "content": {
+        "header": { "badge": "3.2", "title": "经济社会效益总结" },
+        "lead": {
+          "points": ["技术成果有力促进了新型功能系统设计，可广泛应用于{{核心降本增效}}与{{质量提升}}等实际场景。"]
+        },
+        "media_row": {
+          "media": [
+            { "label": "指标曲线占位", "caption": "(a) 性能频响对比" },
+            { "label": "结构拆解占位", "caption": "(b) 核心模块爆炸图" },
+            { "label": "尺寸参数占位", "caption": "(c) 几何参数定义" },
+            { "label": "应用评估占位", "caption": "(d) 综合效益评估" }
+          ]
+        },
+        "badge_list": {
+          "rows": [
+            { "badge": "信息处理", "description": "设计具有特定响应特征的功能模块，实现关键信号的精准筛选与过滤。" },
+            { "badge": "系统集成", "description": "依托既有成果构建更复杂的集成系统，拓展传感、滤波与智能控制应用。" },
+            { "badge": "工程效益", "description": "在紧凑尺寸约束下显著拓宽有效工作区间，表现出优异的实用稳定性。" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L01_cover_title",
+      "content": {
+        "hero": {
+          "kicker": "年度重点科研项目汇报模板（副标题占位）",
+          "title": "感谢各位专家评审\n敬请批评指正！",
+          "role_badge": "汇报人职务",
+          "event_tag": "答辩类别",
+          "authors": "主要成员：成员甲、成员乙、成员丙"
+        },
+        "footer": {
+          "affiliations": ["牵头单位名称占位", "合作单位名称 A", "研究机构名称 B", "联合实验室名称 C"]
+        }
+      }
+    }
+  ]
 }

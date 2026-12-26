@@ -7,18 +7,36 @@ Fixed public interface (PRD 2.5):
 
 from __future__ import annotations
 
+import importlib
 import json
+import pkgutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from .components import get_component_renderer
+from .pptx_helpers import Painter, resolve_theme_ref
+from .qa import QAReport, run_qa
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS_DIR = REPO_ROOT / "schemas"
 THEMES_DIR = REPO_ROOT / "themes"
 COMPONENTS_DIR = REPO_ROOT / "components"
 LAYOUTS_DIR = REPO_ROOT / "layouts"
+
+_COMPONENTS_LOADED = False
+
+
+def _ensure_components_loaded() -> None:
+    """Import all modules under `renderer.components` so decorators register."""
+    global _COMPONENTS_LOADED
+    if _COMPONENTS_LOADED:
+        return
+    import renderer.components as comp_pkg
+
+    for mod_info in pkgutil.iter_modules(comp_pkg.__path__):
+        importlib.import_module(f"renderer.components.{mod_info.name}")
+    _COMPONENTS_LOADED = True
 
 
 @dataclass
@@ -29,6 +47,8 @@ class RenderResult:
     warnings: list[str] = field(default_factory=list)
     shapes_added: int = 0
     out_path: str | None = None
+    qa_report: QAReport | None = None
+    text_overflows: list[str] = field(default_factory=list)
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -79,17 +99,54 @@ def resolve_region_inches(
     }
 
 
-def resolve_theme_ref(value: Any, theme: dict[str, Any]) -> Any:
-    """Resolve `theme.xxx.yyy` references against the loaded theme object."""
-    if not isinstance(value, str) or not value.startswith("theme."):
-        return value
+def _render_slide_into(
+    slide: Any,
+    theme: dict[str, Any],
+    layout: dict[str, Any],
+    content: dict[str, Any],
+    out_path: str,
+) -> RenderResult:
+    """Validate `content`, render every bound region into `slide`, and run QA."""
+    _ensure_components_loaded()
+    validate_against_schema(content, layout["content_schema"])
 
-    current: Any = theme
-    for part in value.split(".")[1:]:
-        if not isinstance(current, dict) or part not in current:
-            raise KeyError(f"Unresolved theme variable reference: {value}")
-        current = current[part]
-    return current
+    painter = Painter(slide, theme)
+    for region_name, region in layout["regions"].items():
+        component_id = region.get("component")
+        if not component_id:
+            continue
+
+        component = load_component(component_id)
+        if region.get("params"):
+            component = {
+                **component,
+                "params": {**component.get("params", {}), **region["params"]},
+            }
+        render_fn = get_component_renderer(component["render_fn"])
+        box = resolve_region_inches(region, theme["content_area"])
+        content_key = region.get("content_key", region_name)
+        slot_data = content.get(content_key, {})
+
+        painter.current_region = region_name
+        comp_result = render_fn(
+            painter=painter,
+            box=box,
+            theme=theme,
+            component=component,
+            slot_data=slot_data,
+        )
+        if isinstance(comp_result, dict):
+            painter.warnings.extend(comp_result.get("warnings", []))
+
+    qa_report = run_qa(painter.shape_boxes, sorted(painter.colors_used), theme)
+    return RenderResult(
+        ok=qa_report.passed and not painter.text_overflows,
+        warnings=painter.warnings,
+        shapes_added=painter.shapes_added,
+        out_path=out_path,
+        qa_report=qa_report,
+        text_overflows=painter.text_overflows,
+    )
 
 
 def render_page(
@@ -106,8 +163,6 @@ def render_page(
     theme = load_theme(theme_id)
     layout = load_layout(layout_id)
 
-    validate_against_schema(content, layout["content_schema"])
-
     try:
         from pptx import Presentation
         from pptx.util import Inches
@@ -119,43 +174,15 @@ def render_page(
     prs = Presentation()
     prs.slide_width = Inches(theme["canvas"]["w_in"])
     prs.slide_height = Inches(theme["canvas"]["h_in"])
-    blank_layout = prs.slide_layouts[6]
-    slide = prs.slides.add_slide(blank_layout)
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
 
-    warnings: list[str] = []
-    shapes_added = 0
-
-    for region_name, region in layout["regions"].items():
-        component_id = region.get("component")
-        if not component_id:
-            continue
-
-        component = load_component(component_id)
-        render_fn = get_component_renderer(component["render_fn"])
-        box = resolve_region_inches(region, theme["content_area"])
-        content_key = region.get("content_key", region_name)
-        slot_data = content.get(content_key, {})
-
-        comp_result = render_fn(
-            slide=slide,
-            box=box,
-            theme=theme,
-            component=component,
-            slot_data=slot_data,
-        )
-        shapes_added += comp_result.get("shapes_added", 0)
-        warnings.extend(comp_result.get("warnings", []))
+    result = _render_slide_into(slide, theme, layout, content, out_path)
 
     output = Path(out_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(output))
-
-    return RenderResult(
-        ok=True,
-        warnings=warnings,
-        shapes_added=shapes_added,
-        out_path=str(output),
-    )
+    result.out_path = str(output)
+    return result
 
 
 def render_deck(
@@ -185,41 +212,9 @@ def render_deck(
 
     for page in pages:
         layout = load_layout(page["layout_id"])
-        content = page["content"]
-        validate_against_schema(content, layout["content_schema"])
-
         slide = prs.slides.add_slide(blank_layout)
-        warnings: list[str] = []
-        shapes_added = 0
-
-        for region_name, region in layout["regions"].items():
-            component_id = region.get("component")
-            if not component_id:
-                continue
-
-            component = load_component(component_id)
-            render_fn = get_component_renderer(component["render_fn"])
-            box = resolve_region_inches(region, theme["content_area"])
-            content_key = region.get("content_key", region_name)
-            slot_data = content.get(content_key, {})
-
-            comp_result = render_fn(
-                slide=slide,
-                box=box,
-                theme=theme,
-                component=component,
-                slot_data=slot_data,
-            )
-            shapes_added += comp_result.get("shapes_added", 0)
-            warnings.extend(comp_result.get("warnings", []))
-
         results.append(
-            RenderResult(
-                ok=True,
-                warnings=warnings,
-                shapes_added=shapes_added,
-                out_path=out_path,
-            )
+            _render_slide_into(slide, theme, layout, page["content"], out_path)
         )
 
     output = Path(out_path)

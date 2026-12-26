@@ -1,4 +1,96 @@
 {
   "schema_version": 1,
-  "components": []
+  "components": [
+    {
+      "id": "C01_cover_hero",
+      "name": "学术封面主视觉区",
+      "tags": ["封面", "封底", "标题", "致谢", "答辩"],
+      "render_fn": "cover_hero",
+      "thumbnail": "components/thumbnails/C01_cover_hero.png"
+    },
+    {
+      "id": "C02_affiliation_footer",
+      "name": "底部多单位信息栏",
+      "tags": ["封面", "封底", "单位栏", "页脚"],
+      "render_fn": "affiliation_footer",
+      "thumbnail": "components/thumbnails/C02_affiliation_footer.png"
+    },
+    {
+      "id": "C03_toc_sidebar",
+      "name": "左侧切角目录竖栏",
+      "tags": ["目录", "侧边栏", "过渡页"],
+      "render_fn": "toc_sidebar",
+      "thumbnail": "components/thumbnails/C03_toc_sidebar.png"
+    },
+    {
+      "id": "C04_toc_list",
+      "name": "编号胶囊目录列表",
+      "tags": ["目录", "列表", "章节导航"],
+      "render_fn": "toc_list",
+      "thumbnail": "components/thumbnails/C04_toc_list.png"
+    },
+    {
+      "id": "C05_section_header",
+      "name": "章节页眉与底边条",
+      "tags": ["页眉", "标题", "编号", "页脚装饰"],
+      "render_fn": "section_header",
+      "thumbnail": "components/thumbnails/C05_section_header.png"
+    },
+    {
+      "id": "C06_lead_banner",
+      "name": "核心导语横幅卡片",
+      "tags": ["导语", "摘要", "高亮框", "要点"],
+      "render_fn": "lead_banner",
+      "thumbnail": "components/thumbnails/C06_lead_banner.png"
+    },
+    {
+      "id": "C07_panel_card",
+      "name": "多功能图文面板卡片",
+      "tags": ["卡片", "图文", "标注框", "要点", "展示"],
+      "render_fn": "panel_card",
+      "thumbnail": "components/thumbnails/C07_panel_card.png"
+    },
+    {
+      "id": "C08_tag_conclusion_bar",
+      "name": "底部标签结论横条",
+      "tags": ["结论", "标签条", "页底摘要"],
+      "render_fn": "tag_conclusion_bar",
+      "thumbnail": "components/thumbnails/C08_tag_conclusion_bar.png"
+    },
+    {
+      "id": "C09_brace_tree",
+      "name": "大括号分解树形构件",
+      "tags": ["层级", "分解", "大括号", "结构图"],
+      "render_fn": "brace_tree",
+      "thumbnail": "components/thumbnails/C09_brace_tree.png"
+    },
+    {
+      "id": "C10_comparison_table",
+      "name": "学术参数对比表格",
+      "tags": ["表格", "对比", "参数表"],
+      "render_fn": "comparison_table",
+      "thumbnail": "components/thumbnails/C10_comparison_table.png"
+    },
+    {
+      "id": "C11_pill_stack",
+      "name": "纵向要点胶囊与深色总结块",
+      "tags": ["要点", "胶囊列表", "总结块"],
+      "render_fn": "pill_stack",
+      "thumbnail": "components/thumbnails/C11_pill_stack.png"
+    },
+    {
+      "id": "C12_badge_rows",
+      "name": "徽章标签与说明行列表",
+      "tags": ["列表", "标签行", "效益", "要点"],
+      "render_fn": "badge_rows",
+      "thumbnail": "components/thumbnails/C12_badge_rows.png"
+    },
+    {
+      "id": "C13_step_flow",
+      "name": "箭头步骤流程链",
+      "tags": ["流程", "步骤", "演进", "对比"],
+      "render_fn": "step_flow",
+      "thumbnail": "components/thumbnails/C13_step_flow.png"
+    }
+  ]
 }

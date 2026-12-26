@@ -74,6 +74,14 @@
           "type": "string",
           "minLength": 1
         },
+        "families": {
+          "type": "object",
+          "description": "Optional font family overrides per role (e.g. display, body, numeral).",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "sizes": {
           "type": "object",
           "required": ["title", "lead", "pill", "body", "caption", "big_number"],

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "C07_panel_card",
+  "name": "多功能图文面板卡片",
+  "tags": ["卡片", "图文", "标注框", "要点", "展示"],
+  "render_fn": "panel_card",
+  "slots": ["header", "media", "points", "callout", "footer_note"],
+  "params": {
+    "show_card_bg": true,
+    "padding_in": 0.14,
+    "header_style": "tint",
+    "header_h_ratio": 0.15,
+    "header_size": "pill",
+    "header_align": "center",
+    "media_h_ratio": 0.52,
+    "show_arrows_below_media": false,
+    "points_divider": false,
+    "points_bold": false,
+    "points_align": "left",
+    "numbered": false,
+    "bullet": "arrow",
+    "callout_bullet": "arrow",
+    "body_size": "body",
+    "footer_style": "tint",
+    "footer_h_ratio": 0.15,
+    "footer_size": "pill"
+  },
+  "text_budget": {
+    "header": { "max_chars": 24, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "media": { "max_chars": 30, "chars_per_line": 15, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
+    "points": { "max_chars": 120, "chars_per_line": 36, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "callout": { "max_chars": 100, "chars_per_line": 30, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "footer_note": { "max_chars": 40, "chars_per_line": 34, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 3, "note": "带顶栏/多图/下箭头/虚线要点框的复合卡片" },
+    { "file": "academic-blue-template.pptx", "page": 5, "note": "多图+分割线+底部结论文字卡片" },
+    { "file": "academic-blue-template.pptx", "page": 7, "note": "双图+要点+深色圆角底栏卡片" }
+  ]
+}

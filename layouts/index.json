@@ -1,4 +1,89 @@
 {
   "schema_version": 1,
-  "layouts": []
+  "layouts": [
+    {
+      "id": "L01_cover_title",
+      "name": "学术汇报封面与致谢页",
+      "tags": ["封面", "封底", "致谢", "答辩", "标题页"],
+      "components_used": ["C01_cover_hero", "C02_affiliation_footer"],
+      "thumbnail": "layouts/thumbnails/L01_cover_title.png"
+    },
+    {
+      "id": "L02_toc_sidebar",
+      "name": "左侧栏目录与章节导航页",
+      "tags": ["目录", "提纲", "过渡页", "导航"],
+      "components_used": ["C03_toc_sidebar", "C04_toc_list"],
+      "thumbnail": "layouts/thumbnails/L02_toc_sidebar.png"
+    },
+    {
+      "id": "L03_dual_panel_conclusion",
+      "name": "导语+双栏复合卡片+底条结论页",
+      "tags": ["对比", "政策", "背景", "双栏", "成效展示"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C08_tag_conclusion_bar"],
+      "thumbnail": "layouts/thumbnails/L03_dual_panel_conclusion.png"
+    },
+    {
+      "id": "L04_brace_tree_and_split",
+      "name": "导语+左括号分解图+右多卡+底要点页",
+      "tags": ["问题分析", "拆解", "对策", "层级"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C09_brace_tree", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L04_brace_tree_and_split.png"
+    },
+    {
+      "id": "L05_wide_left_narrow_right",
+      "name": "导语+左宽右窄双面板页",
+      "tags": ["机理", "实验结果", "图文对比", "双栏"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L05_wide_left_narrow_right.png"
+    },
+    {
+      "id": "L06_table_left_figure_right",
+      "name": "导语+左对比表格+右图卡+底条页",
+      "tags": ["对比", "数据", "表格", "参数评估"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C10_comparison_table", "C07_panel_card", "C08_tag_conclusion_bar"],
+      "thumbnail": "layouts/thumbnails/L06_table_left_figure_right.png"
+    },
+    {
+      "id": "L07_narrow_left_wide_right",
+      "name": "导语+左窄右宽双面板页",
+      "tags": ["研究问题", "原理验证", "目标解决", "双栏"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L07_narrow_left_wide_right.png"
+    },
+    {
+      "id": "L08_figure_left_cards_steps_right",
+      "name": "导语+左图卡+右堆叠卡与递进流程页",
+      "tags": ["创新点", "系统设计", "流程", "实验装置"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C13_step_flow"],
+      "thumbnail": "layouts/thumbnails/L08_figure_left_cards_steps_right.png"
+    },
+    {
+      "id": "L09_gallery_and_vertical_flow",
+      "name": "导语+左图组流向+右纵列步骤页",
+      "tags": ["流程", "演化", "多图", "创新点"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C13_step_flow"],
+      "thumbnail": "layouts/thumbnails/L09_gallery_and_vertical_flow.png"
+    },
+    {
+      "id": "L10_pills_left_gallery_right",
+      "name": "无导语+左胶囊列与总结块+右图库页",
+      "tags": ["应用推广", "成果列表", "图文展示"],
+      "components_used": ["C05_section_header", "C11_pill_stack", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L10_pills_left_gallery_right.png"
+    },
+    {
+      "id": "L11_media_row_and_badge_list",
+      "name": "导语+横排多图+底标签行列表页",
+      "tags": ["效益", "应用", "多图横排", "标签列表"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C12_badge_rows"],
+      "thumbnail": "layouts/thumbnails/L11_media_row_and_badge_list.png"
+    },
+    {
+      "id": "L12_tall_media_and_callouts",
+      "name": "无导语+左长图+右论文/成果标注页",
+      "tags": ["成果", "论文", "代表作", "成效展示"],
+      "components_used": ["C05_section_header", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L12_tall_media_and_callouts.png"
+    }
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "C09_brace_tree",
+  "name": "大括号分解树形构件",
+  "tags": ["层级", "分解", "大括号", "结构图"],
+  "render_fn": "brace_tree",
+  "slots": ["root", "branches", "media"],
+  "params": {
+    "node_size": "pill"
+  },
+  "text_budget": {
+    "root": { "max_chars": 16, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
+    "branches": { "max_chars": 14, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
+    "media": { "max_chars": 24, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 4, "note": "母节点+右大括号+多子节点+右侧配图" }
+  ]
+}

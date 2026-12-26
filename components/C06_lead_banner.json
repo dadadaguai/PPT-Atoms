@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "C06_lead_banner",
+  "name": "核心导语横幅卡片",
+  "tags": ["导语", "摘要", "高亮框", "要点"],
+  "render_fn": "lead_banner",
+  "slots": ["points"],
+  "params": {
+    "text_size": "lead",
+    "bullet": "arrow"
+  },
+  "text_budget": {
+    "points": { "max_chars": 95, "chars_per_line": 44, "overflow_strategy": "shrink_font", "min_font_size_pt": 13 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 3, "note": "全宽浅灰渐变导语框，支持 {{warn}} 标红高亮" }
+  ]
+}

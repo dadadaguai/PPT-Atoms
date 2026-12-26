@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "L12_tall_media_and_callouts",
+  "name": "无导语+左长图+右论文/成果标注页",
+  "tags": ["成果", "论文", "代表作", "成效展示"],
+  "components_used": ["C05_section_header", "C07_panel_card"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header"
+    },
+    "left_tall_media": {
+      "x": 0.0,
+      "y": 0.128,
+      "w": 0.305,
+      "h": 0.655,
+      "component": "C07_panel_card",
+      "content_key": "left_tall_media"
+    },
+    "right_headline": {
+      "x": 0.325,
+      "y": 0.128,
+      "w": 0.675,
+      "h": 0.110,
+      "component": "C07_panel_card",
+      "content_key": "right_headline",
+      "params": {
+        "header_style": "gradient",
+        "header_align": "left"
+      }
+    },
+    "right_media": {
+      "x": 0.325,
+      "y": 0.256,
+      "w": 0.675,
+      "h": 0.527,
+      "component": "C07_panel_card",
+      "content_key": "right_media"
+    },
+    "bottom_left_callout": {
+      "x": 0.0,
+      "y": 0.812,
+      "w": 0.485,
+      "h": 0.188,
+      "component": "C07_panel_card",
+      "content_key": "bottom_left_callout",
+      "params": {
+        "show_card_bg": false,
+        "padding_in": 0.0
+      }
+    },
+    "bottom_right_callout": {
+      "x": 0.515,
+      "y": 0.812,
+      "w": 0.485,
+      "h": 0.188,
+      "component": "C07_panel_card",
+      "content_key": "bottom_right_callout",
+      "params": {
+        "show_card_bg": false,
+        "padding_in": 0.0
+      }
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "left_tall_media", "right_headline", "right_media", "bottom_left_callout", "bottom_right_callout"],
+    "additionalProperties": false,
+    "properties": {
+      "header": {
+        "type": "object",
+        "required": ["badge", "title"],
+        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+      },
+      "left_tall_media": { "type": "object" },
+      "right_headline": { "type": "object" },
+      "right_media": { "type": "object" },
+      "bottom_left_callout": { "type": "object" },
+      "bottom_right_callout": { "type": "object" }
+    }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 13, "note": "左竖长论文首页图+右顶部标题条+中图组+底部双虚线总结框" }
+  ]
+}

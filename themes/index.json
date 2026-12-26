@@ -1,4 +1,11 @@
 {
   "schema_version": 1,
-  "themes": []
+  "themes": [
+    {
+      "id": "blue-academic",
+      "name": "学术答辩蓝",
+      "description": "适用于科研项目汇报、成果评奖、学术答辩及课题组会等正式学术展示场景（16:9 宽屏）。",
+      "file": "themes/blue-academic.json"
+    }
+  ]
 }

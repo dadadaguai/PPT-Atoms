@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "C13_step_flow",
+  "name": "箭头步骤流程链",
+  "tags": ["流程", "步骤", "演进", "对比"],
+  "render_fn": "step_flow",
+  "slots": ["steps"],
+  "params": {
+    "orientation": "horizontal",
+    "step_size": "pill"
+  },
+  "text_budget": {
+    "steps": { "max_chars": 24, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 10, "note": "横向三步示意图+箭头递进" },
+    { "file": "academic-blue-template.pptx", "page": 12, "note": "纵向四步流程节点链" }
+  ]
+}

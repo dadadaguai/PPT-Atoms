@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "blue-academic",
+  "name": "学术答辩蓝",
+  "description": "适用于科研项目汇报、成果评奖、学术答辩及课题组会等正式学术展示场景（16:9 宽屏）。",
+  "colors": {
+    "main": "#0046A5",
+    "mid": "#0B4FA1",
+    "light": "#8FB0DC",
+    "bg_tint": "#E6EDF6",
+    "warn": "#C00000",
+    "deep": "#002F73",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#6B7280",
+    "surface_light": "#F5F6F8",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFFF00",
+    "border_muted": "#D9D9D9"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 60
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

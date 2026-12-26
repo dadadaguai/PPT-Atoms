@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "L01_cover_title",
+  "name": "学术汇报封面与致谢页",
+  "tags": ["封面", "封底", "致谢", "答辩", "标题页"],
+  "components_used": ["C01_cover_hero", "C02_affiliation_footer"],
+  "regions": {
+    "hero": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.8,
+      "component": "C01_cover_hero",
+      "content_key": "hero"
+    },
+    "footer": {
+      "x": 0.0,
+      "y": 0.8,
+      "w": 1.0,
+      "h": 0.2,
+      "component": "C02_affiliation_footer",
+      "content_key": "footer"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["hero", "footer"],
+    "additionalProperties": false,
+    "properties": {
+      "hero": {
+        "type": "object",
+        "required": ["title"],
+        "additionalProperties": false,
+        "properties": {
+          "kicker": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
+          "subtitle": { "type": "string" },
+          "role_badge": { "type": "string" },
+          "event_tag": { "type": "string" },
+          "authors": { "type": "string" }
+        }
+      },
+      "footer": {
+        "type": "object",
+        "required": ["affiliations"],
+        "additionalProperties": false,
+        "properties": {
+          "affiliations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  },
+  "min_items": { "affiliations": 1 },
+  "max_items": { "affiliations": 5 },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 1, "note": "主标题封面" },
+    { "file": "academic-blue-template.pptx", "page": 17, "note": "双行致谢结束页复用同布局" }
+  ]
+}

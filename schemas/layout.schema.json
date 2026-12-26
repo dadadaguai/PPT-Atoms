@@ -31,6 +31,17 @@
         "content_key": {
           "type": "string",
           "description": "Optional key in content payload mapped to this region."
+        },
+        "params": {
+          "type": "object",
+          "description": "Optional parameter overrides for the bound component (no hex colors).",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "string", "not": { "pattern": "^#[0-9A-Fa-f]{3,8}$" } }
+            ]
+          }
         }
       }
     }

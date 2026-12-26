@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "C04_toc_list",
+  "name": "编号胶囊目录列表",
+  "tags": ["目录", "列表", "章节导航"],
+  "render_fn": "toc_list",
+  "slots": ["items", "active_index"],
+  "params": {
+    "use_chinese_numerals": true,
+    "badge_size": "lead",
+    "item_size": "lead"
+  },
+  "text_budget": {
+    "badge": { "max_chars": 2, "chars_per_line": 2, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "items": { "max_chars": 22, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 14 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 2, "note": "圆圈序号与渐隐边框胶囊条，支持高亮当前章节" }
+  ]
+}

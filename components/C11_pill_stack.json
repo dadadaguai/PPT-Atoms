@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "C11_pill_stack",
+  "name": "纵向要点胶囊与深色总结块",
+  "tags": ["要点", "胶囊列表", "总结块"],
+  "render_fn": "pill_stack",
+  "slots": ["pills", "highlight_box"],
+  "params": {
+    "highlight_h_ratio": 0.39,
+    "pill_size": "lead",
+    "highlight_size": "body",
+    "highlight_text_color": "theme.colors.white",
+    "highlight_markup_color": "theme.colors.highlight_on_dark"
+  },
+  "text_budget": {
+    "pills": { "max_chars": 20, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "highlight_box": { "max_chars": 110, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "academic-blue-template.pptx", "page": 15, "note": "左侧四个白色胶囊项+底部深蓝核心结论块" }
+  ]
+}

@@ -6,6 +6,28 @@
 
 ---
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- **主题库**：
+  - 新增 `blue-academic`（`themes/blue-academic.json`）：提取自科研学术答辩汇报模板的学术蓝配色体系（主蓝/次蓝/浅蓝底/强调红/高亮黄）、字体角色映射及 `13.333×7.5` 英寸内容区坐标，并更新 `themes/index.json`。
+- **构件库（13 个正交构件）**：
+  - 新增 `C01_cover_hero`、`C02_affiliation_footer`、`C03_toc_sidebar`、`C04_toc_list`、`C05_section_header`、`C06_lead_banner`、`C07_panel_card`、`C08_tag_conclusion_bar`、`C09_brace_tree`、`C10_comparison_table`、`C11_pill_stack`、`C12_badge_rows`、`C13_step_flow`，同步更新 `components/index.json`。
+- **布局库（12 个通用学术版式）**：
+  - 新增 `L01_cover_title` 至 `L12_tall_media_and_callouts`，完整覆盖 17 页汇报模板的封面、目录、双栏对比、大括号分解、参数表格、流程演化、图文展示、效益列表与致谢结束页结构，生成 `layouts/thumbnails/*.png` 并更新 `layouts/index.json`。
+- **渲染器与测试增强**：
+  - 完善 `renderer/pptx_helpers.py`、`renderer/text_budget.py` 与 `renderer/engine.py`（支持 `Painter` 主题感知绘图、`{{warn}}`/`[[main]]` 内联高亮、自动运行 `QAReport` 与 `region.params` 参数覆写）。
+  - 新增构件渲染模块 `renderer/components/{cover_and_toc,chrome,panels,diagrams}.py`。
+  - 扩充 `examples/demo_content.json` 与 `examples/demo_academic.pptx`（纯通用占位内容），并在 `tests/test_layouts.py` 中加入零硬编码色值审计、索引一致性校验、全部 12 版式正常长度与极限长度压力测试。
+- **分析归档**：
+  - 新增 `analysis/archive/academic-blue-template_2026-12-26.md`。
+
+### Changed
+- `schemas/theme.schema.json` 新增可选字段 `font.families`（向后兼容 `schema_version: 1`）。
+- `schemas/layout.schema.json` 在 `region` 中新增可选 `params` 覆写字段（仍严格禁止十六进制色值）。
+
+---
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
