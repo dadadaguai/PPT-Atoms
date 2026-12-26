@@ -1,0 +1,149 @@
+{
+  "theme_id": "emerald-green",
+  "pages": [
+    {
+      "layout_id": "L13_banner_cover_title",
+      "content": {
+        "hero": {
+          "title": "项目汇报通用主标题占位",
+          "subtitle": "核心机制与系统解决方案副标题占位",
+          "presenter": "汇报人：姓名占位 | 汇报类别",
+          "meta_lines": [
+            "主要完成人：成员甲、成员乙、成员丙",
+            "单位甲  |  单位乙  |  单位丙  |  单位丁"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L02_toc_sidebar",
+      "content": {
+        "sidebar": { "title": "汇报提纲", "subtitle_en": "CONTENTS" },
+        "toc": {
+          "items": ["第一部分：背景与总体需求", "第二部分：核心方案与关键指标", "第三部分：应用落地与综合效益"],
+          "active_index": 0
+        }
+      }
+    },
+    {
+      "layout_id": "L22_two_by_two_cards",
+      "content": {
+        "header": { "badge": "1.1", "title": "总体需求与核心维度梳理" },
+        "lead": {
+          "points": ["通过{{系统化创新}}持续提升整体运行效率与资源配置能力，促进可持续发展。"]
+        },
+        "top_left": {
+          "header": "维度一：战略导向与质量提升",
+          "points": [
+            "推进绿色低碳协同机制，建立良性闭环体系。",
+            "完善服务体系与平台协同能力建设。"
+          ]
+        },
+        "top_right": {
+          "header": "维度二：核心调控机制落地",
+          "points": [
+            "加强基础设施与标准化流程覆盖率。",
+            "提升多场景自适应调度与抗风险能力。"
+          ]
+        },
+        "bottom_left": {
+          "header": "重点任务支撑依据",
+          "points": [
+            "依托多方协同平台明确阶段性实施路线与责任分工。"
+          ]
+        },
+        "bottom_right": {
+          "header": "技术创新支撑方向",
+          "media": [
+            { "label": "场景图 1" },
+            { "label": "场景图 2" }
+          ],
+          "footer_note": "聚焦核心质量、智能装备与体系化能力协同"
+        }
+      }
+    },
+    {
+      "layout_id": "L23_kpi_and_media_showcase",
+      "content": {
+        "header": { "badge": "2.2", "title": "核心数据指标与机制验证" },
+        "left_panel": {
+          "header": "方案分类与性能对照",
+          "points": [
+            "系统对比不同参数配置下的响应规律与稳定性边界。",
+            "明确关键指标在复杂工况下的变化幅度。"
+          ],
+          "media": [
+            { "label": "时序变化曲线图占位" },
+            { "label": "分组对照柱状图占位" }
+          ]
+        },
+        "right_top_card": {
+          "header": "关键调控环节验证",
+          "points": [
+            "1) 优化内部通道与分布均匀性。",
+            "2) 显著提升关键指标达标率。"
+          ],
+          "footer_note": "核心指标提升幅度达到 {{39%}}"
+        },
+        "right_kpi": {
+          "header": "关键实测指标",
+          "metrics": [
+            { "value": "80 单位", "label": "有效作用范围", "highlight": false },
+            { "value": "1.5 倍", "label": "效率提升倍数", "highlight": true },
+            { "value": "2.9 倍", "label": "关键峰值增益", "highlight": true },
+            { "value": "17%", "label": "波动收敛幅度", "highlight": false }
+          ]
+        },
+        "right_note": {
+          "header": "核心机制",
+          "points": [
+            "抑制负面因素累计并增强正向响应。",
+            "显著提高整体系统稳定性。"
+          ]
+        },
+        "bottom_steps": {
+          "steps": [
+            { "label": "步骤 1：基础积累" },
+            { "label": "步骤 2：异常清除" },
+            { "label": "步骤 3：正向调控" },
+            { "label": "步骤 4：稳态保持" },
+            { "label": "步骤 5：综合提升" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L21_three_column_cards",
+      "content": {
+        "header": { "badge": "2.3", "title": "三大协同模块与调控策略" },
+        "lead": {
+          "points": ["结合多维调控手段，进一步提升{{核心环节协同效率}}，形成可复制的标准模块。"]
+        },
+        "col_left": {
+          "header": "模块 A（前置调控）",
+          "points": [
+            "主要作用：在外部扰动下快速响应并调整核心通道状态。",
+            "形成条件：关键指标达到设定阈值时触发协同机制。"
+          ],
+          "footer_note": "实现整体响应水平的稳定提升"
+        },
+        "col_mid": {
+          "header": "模块 B（结构增强）",
+          "points": [
+            "核心优势：优化资源分配结构并增强抗干扰能力。",
+            "实测效果：显著提升核心节点产出效率。"
+          ],
+          "media": [{ "label": "模块结构示意图占位" }]
+        },
+        "col_right": {
+          "header": "模块 C（协同放大）",
+          "points": [
+            "增加有效覆盖范围，促进整体系统平稳运转。",
+            "持续增强关键指标的稳定性与冗余度。"
+          ],
+          "media": [{ "label": "协同效应对比图占位" }]
+        }
+      }
+    }
+  ]
+}

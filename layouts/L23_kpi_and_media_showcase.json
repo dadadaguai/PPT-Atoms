@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "L23_kpi_and_media_showcase",
+  "name": "数据指标网格+图文对照+底步骤条页",
+  "tags": ["数据", "KPI", "大数字", "图文对比", "步骤", "汇报"],
+  "components_used": ["C05_section_header", "C07_panel_card", "C20_kpi_grid", "C13_step_flow"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "full_bar" }
+    },
+    "left_panel": {
+      "x": 0.0,
+      "y": 0.128,
+      "w": 0.450,
+      "h": 0.720,
+      "component": "C07_panel_card",
+      "content_key": "left_panel",
+      "params": { "header_style": "solid", "media_h_ratio": 0.45 }
+    },
+    "right_top_card": {
+      "x": 0.470,
+      "y": 0.128,
+      "w": 0.530,
+      "h": 0.310,
+      "component": "C07_panel_card",
+      "content_key": "right_top_card",
+      "params": { "header_style": "tint", "footer_style": "tint" }
+    },
+    "right_kpi": {
+      "x": 0.470,
+      "y": 0.464,
+      "w": 0.285,
+      "h": 0.384,
+      "component": "C20_kpi_grid",
+      "content_key": "right_kpi"
+    },
+    "right_note": {
+      "x": 0.775,
+      "y": 0.464,
+      "w": 0.225,
+      "h": 0.384,
+      "component": "C07_panel_card",
+      "content_key": "right_note",
+      "params": { "header_style": "solid", "header_h_ratio": 0.22 }
+    },
+    "bottom_steps": {
+      "x": 0.0,
+      "y": 0.876,
+      "w": 1.0,
+      "h": 0.124,
+      "component": "C13_step_flow",
+      "content_key": "bottom_steps",
+      "params": { "orientation": "horizontal" }
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "left_panel", "right_top_card", "right_kpi", "right_note", "bottom_steps"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "left_panel": { "type": "object" },
+      "right_top_card": { "type": "object" },
+      "right_kpi": {
+        "type": "object",
+        "required": ["metrics"],
+        "properties": {
+          "header": { "type": "string" },
+          "metrics": { "type": "array", "minItems": 2, "maxItems": 6 }
+        }
+      },
+      "right_note": { "type": "object" },
+      "bottom_steps": {
+        "type": "object",
+        "required": ["steps"],
+        "properties": { "steps": { "type": "array", "minItems": 3, "maxItems": 5 } }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "emerald-green-template.pptx", "page": 10, "note": "左图文对比+右要点卡+2×2大数字KPI网格+底五步流程" }
+  ]
+}

@@ -28,106 +28,137 @@ def render_section_header(
     pill_h = min(0.46, box["h"] * 0.68)
     pill_y = box["y"] + 0.02
 
-    if variant == "open_numeral":
-        painter.text(
-            box["x"],
-            box["y"] - 0.04,
-            pill_w,
-            pill_h + 0.14,
-            badge,
-            size=params.get("badge_size", "title"),
-            color=params.get("badge_fill", "main"),
-            font="numeral",
-            bold=True,
-            align="left",
-            budget=budgets.get("badge"),
-            slot="badge",
-            name="header_badge_text",
-        )
-    else:
+    if variant == "full_bar":
+        canvas = theme["canvas"]
+        cw = float(canvas["w_in"])
+        bar_h = box["y"] + pill_h + 0.14
         painter.shape(
-            "round",
-            box["x"],
-            pill_y,
-            pill_w,
-            pill_h,
+            "rect",
+            0.0,
+            0.0,
+            cw,
+            bar_h,
             fill=params.get("badge_fill", "main"),
-            radius=0.5,
-            name="header_badge_bg",
+            name="header_full_bar_bg",
             background=True,
         )
         painter.text(
             box["x"],
-            pill_y,
-            pill_w,
-            pill_h,
-            badge,
-            size=params.get("badge_size", "lead"),
+            box["y"] - 0.02,
+            box["w"],
+            pill_h + 0.10,
+            f"{badge}  {title}".strip(),
+            size=params.get("title_size", "title"),
             color="white",
-            font="numeral",
+            font="display",
             bold=True,
-            align="center",
-            budget=budgets.get("badge"),
-            slot="badge",
-            name="header_badge_text",
+            align="left",
+            anchor="middle",
+            budget=budgets.get("title"),
+            slot="title",
+            name="header_title_text",
+        )
+    else:
+        if variant == "open_numeral":
+            painter.text(
+                box["x"],
+                box["y"] - 0.04,
+                pill_w,
+                pill_h + 0.14,
+                badge,
+                size=params.get("badge_size", "title"),
+                color=params.get("badge_fill", "main"),
+                font="numeral",
+                bold=True,
+                align="left",
+                budget=budgets.get("badge"),
+                slot="badge",
+                name="header_badge_text",
+            )
+        else:
+            painter.shape(
+                "round",
+                box["x"],
+                pill_y,
+                pill_w,
+                pill_h,
+                fill=params.get("badge_fill", "main"),
+                radius=0.5,
+                name="header_badge_bg",
+                background=True,
+            )
+            painter.text(
+                box["x"],
+                pill_y,
+                pill_w,
+                pill_h,
+                badge,
+                size=params.get("badge_size", "lead"),
+                color="white",
+                font="numeral",
+                bold=True,
+                align="center",
+                budget=budgets.get("badge"),
+                slot="badge",
+                name="header_badge_text",
+            )
+
+        title_x = box["x"] + pill_w + 0.12
+        title_w = max(1.0, box["w"] - pill_w - 0.12)
+        painter.text(
+            title_x,
+            box["y"] - 0.03,
+            title_w,
+            pill_h + 0.14,
+            title,
+            size=params.get("title_size", "title"),
+            color=params.get("title_color", "main"),
+            font="display",
+            bold=True,
+            align="left",
+            anchor="middle",
+            budget=budgets.get("title"),
+            slot="title",
+            name="header_title_text",
         )
 
-    title_x = box["x"] + pill_w + 0.12
-    title_w = max(1.0, box["w"] - pill_w - 0.12)
-    painter.text(
-        title_x,
-        box["y"] - 0.03,
-        title_w,
-        pill_h + 0.14,
-        title,
-        size=params.get("title_size", "title"),
-        color=params.get("title_color", "main"),
-        font="display",
-        bold=True,
-        align="left",
-        anchor="middle",
-        budget=budgets.get("title"),
-        slot="title",
-        name="header_title_text",
-    )
+        # Segmented horizontal line beneath header
+        rule_y = box["y"] + pill_h + 0.11
+        cap_w = min(0.32, box["w"] * 0.024)
+        gap = 0.09
+        main_start = box["x"] + cap_w + gap
+        main_end = box["x"] + box["w"] - cap_w - gap
 
-    # Segmented horizontal line beneath header
-    rule_y = box["y"] + pill_h + 0.11
-    cap_w = min(0.32, box["w"] * 0.024)
-    gap = 0.09
-    main_start = box["x"] + cap_w + gap
-    main_end = box["x"] + box["w"] - cap_w - gap
-
-    painter.line(
-        box["x"],
-        rule_y,
-        box["x"] + cap_w,
-        rule_y,
-        color="border_muted",
-        width_pt=2.5,
-        cap="rnd",
-        name="header_rule_left",
-    )
-    painter.line(
-        main_start,
-        rule_y,
-        main_end,
-        rule_y,
-        color="main",
-        width_pt=2.5,
-        cap="rnd",
-        name="header_rule_main",
-    )
-    painter.line(
-        main_end + gap,
-        rule_y,
-        box["x"] + box["w"],
-        rule_y,
-        color="border_muted",
-        width_pt=2.5,
-        cap="rnd",
-        name="header_rule_right",
-    )
+        painter.line(
+            box["x"],
+            rule_y,
+            box["x"] + cap_w,
+            rule_y,
+            color="border_muted",
+            width_pt=2.5,
+            cap="rnd",
+            name="header_rule_left",
+        )
+        painter.line(
+            main_start,
+            rule_y,
+            main_end,
+            rule_y,
+            color="main",
+            width_pt=2.5,
+            cap="rnd",
+            name="header_rule_main",
+        )
+        painter.line(
+            main_end + gap,
+            rule_y,
+            box["x"] + box["w"],
+            rule_y,
+            color="border_muted",
+            width_pt=2.5,
+            cap="rnd",
+            name="header_rule_right",
+        )
 
     # Slide bottom accent strip (consistent across all content slides)
     if params.get("draw_bottom_bar", True):

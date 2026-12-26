@@ -6,6 +6,20 @@
 
 ---
 
+## [0.4.0] - 2026-12-26
+
+### Added
+- **PPT-1（翠绿高密度模板）提炼与入库**：
+  - 新增通用绿色主题 `emerald-green`（`themes/emerald-green.json`）。
+  - 新增 `C20_kpi_grid` 大数字关键指标网格卡（`renderer/components/kpi_and_timeline.py`）及缩略图。
+  - 新增 3 个通用版式：`L21_three_column_cards`、`L22_two_by_two_cards`、`L23_kpi_and_media_showcase` 及缩略图。
+  - 新增通用示例 `examples/demo_p1_content.json`、`examples/demo_p1.pptx` 与分析归档 `analysis/archive/emerald-green-template_2026-12-26.md`。
+
+### Changed
+- 扩展 `C05_section_header` 支持 `variant="full_bar"`（全宽实色顶栏页眉）。
+
+---
+
 ## [0.3.1] - 2026-12-26
 
 ### Changed

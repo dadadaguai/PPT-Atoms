@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "emerald-green",
+  "name": "翠绿生机",
+  "description": "高信息密度翠绿配色体系，适用于项目汇报、生态环保、农业科技、业务复盘与多维分析展示（16:9 宽屏）。",
+  "tags": ["绿色", "翠绿", "汇报", "通用", "生态", "高密度"],
+  "colors": {
+    "main": "#11754F",
+    "mid": "#029676",
+    "light": "#7CC4A8",
+    "bg_tint": "#EAF4EF",
+    "warn": "#C00000",
+    "deep": "#0B5237",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F4F7F5",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FECC16",
+    "border_muted": "#D3E0D9"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 58
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

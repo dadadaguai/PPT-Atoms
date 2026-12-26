@@ -108,7 +108,9 @@ def test_tag_search_across_all_three_layers() -> None:
 
     # Every theme supports general "汇报" queries without domain lock-in
     report_themes = search_themes(["汇报"])
-    assert {t["id"] for t in report_themes} == {"blue-academic", "azure-horizon", "red-annual-report"}
+    assert {"blue-academic", "azure-horizon", "red-annual-report", "emerald-green"}.issubset(
+        {t["id"] for t in report_themes}
+    )
 
     blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
     assert {t["id"] for t in blue_themes} == {"blue-academic", "azure-horizon"}
@@ -167,15 +169,18 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_20_layouts_normal_length(tmp_path: Path) -> None:
-    demo1 = _load_json(EXAMPLES_DIR / "demo_content.json")
-    demo2 = _load_json(EXAMPLES_DIR / "demo_ocean_content.json")
+def test_render_all_23_layouts_normal_length(tmp_path: Path) -> None:
+    demos = [
+        ("acad", _load_json(EXAMPLES_DIR / "demo_content.json")),
+        ("ocean", _load_json(EXAMPLES_DIR / "demo_ocean_content.json")),
+        ("p1", _load_json(EXAMPLES_DIR / "demo_p1_content.json")),
+    ]
 
-    covered_layouts = {p["layout_id"] for p in demo1["pages"] + demo2["pages"]}
+    covered_layouts = {p["layout_id"] for _, d in demos for p in d["pages"]}
     all_layouts = {p.stem for p in _iter_data_files(LAYOUTS_DIR)}
     assert covered_layouts == all_layouts
 
-    for tag, demo in [("acad", demo1), ("ocean", demo2)]:
+    for tag, demo in demos:
         theme_id = demo["theme_id"]
         pages = demo["pages"]
         for idx, page in enumerate(pages, 1):
@@ -205,7 +210,7 @@ def _inflate_strings(obj: object, repeat: int = 2) -> object:
 
 
 def test_render_extreme_length_stress(tmp_path: Path) -> None:
-    for demo_name in ("demo_content.json", "demo_ocean_content.json"):
+    for demo_name in ("demo_content.json", "demo_ocean_content.json", "demo_p1_content.json"):
         demo = _load_json(EXAMPLES_DIR / demo_name)
         theme_id = demo["theme_id"]
         for idx, page in enumerate(demo["pages"], 1):

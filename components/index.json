@@ -133,6 +133,13 @@
       "tags": ["网格卡片", "指标体系", "矩阵", "预期成果"],
       "render_fn": "grid_cards",
       "thumbnail": "components/thumbnails/C19_grid_cards.png"
+    },
+    {
+      "id": "C20_kpi_grid",
+      "name": "大数字关键指标网格卡",
+      "tags": ["数据", "指标", "大数字", "KPI", "网格", "汇报"],
+      "render_fn": "kpi_grid",
+      "thumbnail": "components/thumbnails/C20_kpi_grid.png"
     }
   ]
 }
