@@ -5,7 +5,22 @@
       "id": "blue-academic",
       "name": "学术答辩蓝",
       "description": "适用于科研项目汇报、成果评奖、学术答辩及课题组会等正式学术展示场景（16:9 宽屏）。",
+      "tags": ["蓝色", "深蓝", "科研", "学术", "答辩", "庄重"],
       "file": "themes/blue-academic.json"
+    },
+    {
+      "id": "azure-horizon",
+      "name": "基金生态青蓝",
+      "description": "适用于自然科学基金申报、生态/地学/工程类科研汇报与阶段进度答辩的现代青蓝配色体系。",
+      "tags": ["蓝色", "湖蓝", "青蓝", "科研", "自然基金", "现代", "生态"],
+      "file": "themes/azure-horizon.json"
+    },
+    {
+      "id": "red-annual-report",
+      "name": "年终汇报红",
+      "description": "适用于年终总结、工作复盘、政企汇报与重点成果展示的高对比中国红主题（16:9 宽屏）。",
+      "tags": ["红色", "年终汇报", "总结", "政企", "高亮"],
+      "file": "themes/red-annual-report.json"
     }
   ]
 }

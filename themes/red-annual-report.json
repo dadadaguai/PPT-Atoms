@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "red-annual-report",
+  "name": "年终汇报红",
+  "description": "适用于年终总结、工作复盘、政企汇报与重点成果展示的高对比中国红主题（16:9 宽屏）。",
+  "tags": ["红色", "年终汇报", "总结", "政企", "高亮"],
+  "colors": {
+    "main": "#AB1E21",
+    "mid": "#D0484B",
+    "light": "#F2B8BA",
+    "bg_tint": "#FDF5F5",
+    "warn": "#D93025",
+    "deep": "#7A1215",
+    "text_dark": "#1F2328",
+    "text_mid": "#59636E",
+    "surface_light": "#F6F8FA",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFE566",
+    "border_muted": "#E5D6D7"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 58
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

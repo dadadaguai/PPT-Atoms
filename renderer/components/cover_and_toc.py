@@ -333,21 +333,45 @@ def render_toc_sidebar(
         background=True,
     )
 
-    # Angled notched left sidebar polygon (matches original freeform geometry)
+    # Angled notched or clean rectangular left sidebar
     sb_w = cw * float(params.get("sidebar_width_ratio", 0.303))
-    tip_w = cw * 0.020
-    mid_y = ch * 0.50
-    notch_dy = ch * 0.033
-    pts = [
-        (0.0, 0.0),
-        (sb_w, 0.0),
-        (sb_w, mid_y - notch_dy),
-        (sb_w + tip_w, mid_y),
-        (sb_w, mid_y + notch_dy),
-        (sb_w, ch),
-        (0.0, ch),
-    ]
-    painter.polygon(pts, fill="main", name="toc_sidebar_bg", background=True)
+    variant = params.get("variant", "notched")
+    if variant == "clean":
+        painter.shape(
+            "rect",
+            0.0,
+            0.0,
+            sb_w,
+            ch,
+            gradient=[(0.0, "main", 1.0), (1.0, "deep", 1.0)],
+            angle=135,
+            name="toc_sidebar_bg",
+            background=True,
+        )
+        # Right chevron tab pointing into TOC card
+        tab_w = cw * 0.015
+        tab_h = ch * 0.60
+        painter.polygon(
+            [(sb_w, ch * 0.20), (sb_w + tab_w, ch * 0.26), (sb_w + tab_w, ch * 0.74), (sb_w, ch * 0.80)],
+            fill="main",
+            alpha=0.12,
+            name="toc_sidebar_tab",
+            background=True,
+        )
+    else:
+        tip_w = cw * 0.020
+        mid_y = ch * 0.50
+        notch_dy = ch * 0.033
+        pts = [
+            (0.0, 0.0),
+            (sb_w, 0.0),
+            (sb_w, mid_y - notch_dy),
+            (sb_w + tip_w, mid_y),
+            (sb_w, mid_y + notch_dy),
+            (sb_w, ch),
+            (0.0, ch),
+        ]
+        painter.polygon(pts, fill="main", name="toc_sidebar_bg", background=True)
 
     # Subtle translucent geometric parallelograms inside sidebar
     painter.shape(
@@ -449,6 +473,7 @@ def render_toc_list(
     active_idx = int(slot_data.get("active_index", 0))
     cn_nums = ["一", "二", "三", "四", "五", "六", "七", "八"]
     use_cn = bool(params.get("use_chinese_numerals", True))
+    zero_pad = bool(params.get("zero_pad", False))
 
     n = len(items)
     row_h = min(0.98, box["h"] / max(n, 1) * 0.68)
@@ -495,7 +520,12 @@ def render_toc_list(
             background=True,
         )
 
-        num_str = cn_nums[idx] if (use_cn and idx < len(cn_nums)) else str(idx + 1)
+        if use_cn and idx < len(cn_nums):
+            num_str = cn_nums[idx]
+        elif zero_pad:
+            num_str = f"{idx + 1:02d}"
+        else:
+            num_str = str(idx + 1)
         painter.text(
             box["x"],
             cy,

@@ -84,6 +84,62 @@
       "tags": ["成果", "论文", "代表作", "成效展示"],
       "components_used": ["C05_section_header", "C07_panel_card"],
       "thumbnail": "layouts/thumbnails/L12_tall_media_and_callouts.png"
+    },
+    {
+      "id": "L13_banner_cover_title",
+      "name": "通栏渐变横幅封面与致谢页",
+      "tags": ["封面", "封底", "致谢", "基金答辩", "横幅"],
+      "components_used": ["C14_banner_cover_hero"],
+      "thumbnail": "layouts/thumbnails/L13_banner_cover_title.png"
+    },
+    {
+      "id": "L14_numbered_list_and_split",
+      "name": "导语+编号要点条+左右不对称图卡页",
+      "tags": ["立项意义", "背景", "编号要点", "图文对比"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C15_numbered_callout_list", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L14_numbered_list_and_split.png"
+    },
+    {
+      "id": "L15_two_case_cards",
+      "name": "导语+双栏对称案例对比页",
+      "tags": ["对比", "案例", "双栏", "区域差异"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L15_two_case_cards.png"
+    },
+    {
+      "id": "L16_roadmap_matrix",
+      "name": "实色导语+技术路线三柱矩阵页",
+      "tags": ["技术路线", "矩阵", "规划", "研究方案", "对比"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C16_roadmap_matrix"],
+      "thumbnail": "layouts/thumbnails/L16_roadmap_matrix.png"
+    },
+    {
+      "id": "L17_tabbed_points_and_split",
+      "name": "导语+角标要点卡+底部双栏分解页",
+      "tags": ["创新点", "特色", "层级", "分解"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C09_brace_tree"],
+      "thumbnail": "layouts/thumbnails/L17_tabbed_points_and_split.png"
+    },
+    {
+      "id": "L18_gantt_and_progress",
+      "name": "甘特进度时间轴与环形里程碑页",
+      "tags": ["研究进度", "时间轴", "甘特图", "规划", "占比"],
+      "components_used": ["C05_section_header", "C17_gantt_timeline", "C18_progress_cards"],
+      "thumbnail": "layouts/thumbnails/L18_gantt_and_progress.png"
+    },
+    {
+      "id": "L19_figure_left_grid_right",
+      "name": "导语+左图卡+右指标网格矩阵页",
+      "tags": ["预期成果", "指标体系", "网格卡片", "图文展示", "矩阵"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C19_grid_cards"],
+      "thumbnail": "layouts/thumbnails/L19_figure_left_grid_right.png"
+    },
+    {
+      "id": "L20_vertical_media_and_flow",
+      "name": "实色导语+左纵列图组+右流程结论页",
+      "tags": ["研究思路", "多图纵列", "因果机制", "流程"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L20_vertical_media_and_flow.png"
     }
   ]
 }

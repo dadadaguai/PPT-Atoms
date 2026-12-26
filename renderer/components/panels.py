@@ -118,68 +118,99 @@ def render_panel_card(
     inner_x = box["x"] + pad
     inner_w = max(0.4, box["w"] - 2 * pad)
 
-    # 1) Optional Header Bar (solid_main | tint | gradient)
+    # 1) Optional Header Bar (solid | tint | gradient | corner_tab)
     header_text = slot_data.get("header")
     if header_text:
         has_body = any(slot_data.get(k) for k in ("media", "points", "callout", "footer_note"))
         hh = box["h"] if not has_body else min(0.62, box["h"] * float(params.get("header_h_ratio", 0.15)))
         h_style = params.get("header_style", "tint")
-        if h_style == "solid":
+        if h_style == "corner_tab":
+            hh = min(0.48, box["h"] * 0.24)
+            tab_w = min(2.2, max(1.3, box["w"] * 0.20))
             painter.shape(
-                "round_top",
+                "round",
                 box["x"],
                 cur_y,
-                box["w"],
+                tab_w,
                 hh,
                 fill="main",
-                radius=0.05,
-                name="panel_hdr_bg",
+                radius=0.14,
+                name="panel_hdr_tab",
                 background=True,
             )
-            h_color = params.get("header_text_color", "highlight_on_dark")
-        elif h_style == "gradient":
-            painter.shape(
-                "rect",
-                box["x"],
-                cur_y,
-                box["w"],
-                hh,
-                gradient=[(0.0, "main", 1.0), (0.7, "mid", 0.9), (1.0, "light", 0.7)],
-                angle=0,
-                name="panel_hdr_bg",
-                background=True,
+            painter.text(
+                box["x"] + 0.08,
+                cur_y + 0.02,
+                tab_w - 0.16,
+                hh - 0.04,
+                header_text,
+                size=params.get("header_size", "pill"),
+                color="white",
+                font="display",
+                bold=True,
+                align="center",
+                budget=budgets.get("header"),
+                slot="header",
+                name="panel_hdr_text",
             )
-            h_color = "white"
+            cur_y += hh + 0.08
         else:
-            painter.shape(
-                "round_top",
-                box["x"],
-                cur_y,
-                box["w"],
-                hh,
-                fill="bg_tint",
-                radius=0.05,
-                name="panel_hdr_bg",
-                background=True,
-            )
-            h_color = "main"
+            if h_style == "solid":
+                painter.shape(
+                    "round_top",
+                    box["x"],
+                    cur_y,
+                    box["w"],
+                    hh,
+                    fill="main",
+                    radius=0.05,
+                    name="panel_hdr_bg",
+                    background=True,
+                )
+                h_color = params.get("header_text_color", "highlight_on_dark")
+            elif h_style == "gradient":
+                painter.shape(
+                    "rect",
+                    box["x"],
+                    cur_y,
+                    box["w"],
+                    hh,
+                    gradient=[(0.0, "main", 1.0), (0.7, "mid", 0.9), (1.0, "light", 0.7)],
+                    angle=0,
+                    name="panel_hdr_bg",
+                    background=True,
+                )
+                h_color = "white"
+            else:
+                painter.shape(
+                    "round_top",
+                    box["x"],
+                    cur_y,
+                    box["w"],
+                    hh,
+                    fill="bg_tint",
+                    radius=0.05,
+                    name="panel_hdr_bg",
+                    background=True,
+                )
+                h_color = "main"
 
-        painter.text(
-            inner_x,
-            cur_y + 0.03,
-            inner_w,
-            hh - 0.06,
-            header_text,
-            size=params.get("header_size", "pill"),
-            color=h_color,
-            font="display",
-            bold=True,
-            align=params.get("header_align", "center"),
-            budget=budgets.get("header"),
-            slot="header",
-            name="panel_hdr_text",
-        )
-        cur_y += hh + 0.10
+            painter.text(
+                inner_x,
+                cur_y + 0.03,
+                inner_w,
+                hh - 0.06,
+                header_text,
+                size=params.get("header_size", "pill"),
+                color=h_color,
+                font="display",
+                bold=True,
+                align=params.get("header_align", "center"),
+                budget=budgets.get("header"),
+                slot="header",
+                name="panel_hdr_text",
+            )
+            cur_y += hh + 0.10
     else:
         cur_y += pad
 
@@ -206,13 +237,19 @@ def render_panel_card(
 
         n_m = len(media)
         gap_m = 0.12
-        mw = (inner_w - gap_m * (n_m - 1)) / n_m
-        for idx, item in enumerate(media):
-            mx = inner_x + idx * (mw + gap_m)
-            _draw_media_slot(painter, mx, cur_y, mw, media_h, item, idx, budgets.get("media"))
+        if params.get("media_layout", "row") == "column":
+            mh_each = (media_h - gap_m * (n_m - 1)) / n_m
+            for idx, item in enumerate(media):
+                my = cur_y + idx * (mh_each + gap_m)
+                _draw_media_slot(painter, inner_x, my, inner_w, mh_each, item, idx, budgets.get("media"))
+        else:
+            mw = (inner_w - gap_m * (n_m - 1)) / n_m
+            for idx, item in enumerate(media):
+                mx = inner_x + idx * (mw + gap_m)
+                _draw_media_slot(painter, mx, cur_y, mw, media_h, item, idx, budgets.get("media"))
 
         cur_y += media_h + 0.08
-        if params.get("show_arrows_below_media", False) and has_text_below:
+        if params.get("show_arrows_below_media", False) and has_text_below and params.get("media_layout", "row") == "row":
             ah = 0.16
             aw = 0.18
             for idx in range(n_m):

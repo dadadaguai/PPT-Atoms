@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "L16_roadmap_matrix",
+  "name": "实色导语+技术路线三柱矩阵页",
+  "tags": ["技术路线", "矩阵", "规划", "研究方案", "对比"],
+  "components_used": ["C05_section_header", "C06_lead_banner", "C16_roadmap_matrix"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "lead": {
+      "x": 0.0,
+      "y": 0.125,
+      "w": 1.0,
+      "h": 0.105,
+      "component": "C06_lead_banner",
+      "content_key": "lead",
+      "params": { "banner_style": "solid" }
+    },
+    "matrix": {
+      "x": 0.0,
+      "y": 0.258,
+      "w": 1.0,
+      "h": 0.742,
+      "component": "C16_roadmap_matrix",
+      "content_key": "matrix"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "lead", "matrix"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "lead": { "type": "object", "required": ["points"] },
+      "matrix": {
+        "type": "object",
+        "required": ["columns"],
+        "properties": {
+          "row_labels": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+          "columns": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["title", "cells"],
+              "properties": {
+                "title": { "type": "string" },
+                "cells": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "ocean-blue-fund-template.pptx", "page": 10, "note": "实色横幅+问题/思路/技术三列技术路线矩阵" }
+  ]
+}

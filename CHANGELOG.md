@@ -6,6 +6,27 @@
 
 ---
 
+## [0.3.0] - 2026-12-26
+
+### Added
+- **主题库扩展与标签化**：
+  - 新增 `azure-horizon`（`themes/azure-horizon.json`，基金生态青蓝）与 `red-annual-report`（`themes/red-annual-report.json`，年终汇报红），为全部主题补充颜色/风格/场景 `tags`。
+- **构件库复用增强与新增（`C14`–`C19`）**：
+  - 新增 6 个结构正交构件：`C14_banner_cover_hero`、`C15_numbered_callout_list`、`C16_roadmap_matrix`、`C17_gantt_timeline`、`C18_progress_cards`、`C19_grid_cards`，并生成对应缩略图 `components/thumbnails/C14..C19.png`。
+- **通用版式库扩展（`L13`–`L20`）**：
+  - 新增 8 个通用学术版式：`L13_banner_cover_title` 至 `L20_vertical_media_and_flow`（同时复用 `L02_toc_sidebar` 与 `L06_table_left_figure_right`），生成 `layouts/thumbnails/L13..L20.png`。
+- **标签检索与跨模板自由组合引擎**：
+  - 新增 `renderer/composer.py`（`search_themes`、`search_components`、`search_layouts`、`compose_layout_spec`、`compose_page`、`compose_deck`），支持按 `tags` 筛选并实时将不同来源构件自由拼装为新样式与跨主题混搭输出。
+  - 新增纯通用示例 `examples/demo_ocean_content.json`、`examples/demo_ocean.pptx` 及跨模板混搭红版示例 `examples/demo_remix.pptx`。
+  - 新增分析归档 `analysis/archive/ocean-blue-fund-template_2026-12-26.md`。
+
+### Changed
+- `schemas/theme.schema.json` 新增可选 `tags` 数组（兼容 `schema_version: 1`）。
+- 扩展 `C03_toc_sidebar`（`variant: clean`）、`C04_toc_list`（`zero_pad`）、`C05_section_header`（`variant: open_numeral`）、`C06_lead_banner`（`banner_style: solid`）与 `C07_panel_card`（`header_style: corner_tab`、`media_layout: column`），最大化构件跨 PPT 复用。
+- 更新 `SKILL.md` 与 `tests/test_layouts.py`（覆盖 20 个版式正常/极限渲染、标签检索与跨模板自由组合测试）。
+
+---
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

@@ -91,6 +91,48 @@
       "tags": ["流程", "步骤", "演进", "对比"],
       "render_fn": "step_flow",
       "thumbnail": "components/thumbnails/C13_step_flow.png"
+    },
+    {
+      "id": "C14_banner_cover_hero",
+      "name": "通栏横幅封面主视觉",
+      "tags": ["封面", "封底", "横幅", "致谢", "基金答辩"],
+      "render_fn": "banner_cover_hero",
+      "thumbnail": "components/thumbnails/C14_banner_cover_hero.png"
+    },
+    {
+      "id": "C15_numbered_callout_list",
+      "name": "序号徽章分点列表卡",
+      "tags": ["编号列表", "分点", "要点", "导语扩展"],
+      "render_fn": "numbered_callout_list",
+      "thumbnail": "components/thumbnails/C15_numbered_callout_list.png"
+    },
+    {
+      "id": "C16_roadmap_matrix",
+      "name": "行标签×多柱技术路线矩阵",
+      "tags": ["技术路线", "矩阵", "三栏", "对比", "规划"],
+      "render_fn": "roadmap_matrix",
+      "thumbnail": "components/thumbnails/C16_roadmap_matrix.png"
+    },
+    {
+      "id": "C17_gantt_timeline",
+      "name": "季度月份甘特进度图",
+      "tags": ["时间轴", "甘特图", "研究进度", "规划"],
+      "render_fn": "gantt_timeline",
+      "thumbnail": "components/thumbnails/C17_gantt_timeline.png"
+    },
+    {
+      "id": "C18_progress_cards",
+      "name": "里程碑配图与环形进度卡",
+      "tags": ["进度环", "占比", "指标卡", "里程碑", "数据"],
+      "render_fn": "progress_cards",
+      "thumbnail": "components/thumbnails/C18_progress_cards.png"
+    },
+    {
+      "id": "C19_grid_cards",
+      "name": "分栏标题网格卡片矩阵",
+      "tags": ["网格卡片", "指标体系", "矩阵", "预期成果"],
+      "render_fn": "grid_cards",
+      "thumbnail": "components/thumbnails/C19_grid_cards.png"
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "azure-horizon",
+  "name": "基金生态青蓝",
+  "description": "适用于自然科学基金申报、生态/地学/工程类科研汇报与阶段进度答辩的现代青蓝配色体系。",
+  "tags": ["蓝色", "湖蓝", "青蓝", "科研", "自然基金", "现代", "生态"],
+  "colors": {
+    "main": "#0249A1",
+    "mid": "#2E75B6",
+    "light": "#9DC3E6",
+    "bg_tint": "#EAF2FA",
+    "warn": "#C00000",
+    "deep": "#012A63",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F4F7FA",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFC000",
+    "border_muted": "#D6E0EB"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 56
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

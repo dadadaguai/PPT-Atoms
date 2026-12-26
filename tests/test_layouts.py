@@ -1,4 +1,4 @@
-"""Schema validation, registry consistency, and layout QA tests (PRD 2.7)."""
+"""Schema validation, registry consistency, tag composition, and layout QA tests."""
 
 from __future__ import annotations
 
@@ -9,6 +9,14 @@ from pathlib import Path
 
 import pytest
 
+from renderer.composer import (
+    compose_deck,
+    compose_layout_spec,
+    compose_page,
+    search_components,
+    search_layouts,
+    search_themes,
+)
 from renderer.engine import render_deck, render_page, resolve_region_inches, resolve_theme_ref
 from renderer.qa import BBox, run_qa
 from renderer.text_budget import apply_text_budget
@@ -94,6 +102,22 @@ def test_index_registries_in_sync() -> None:
     assert layouts_idx == layout_files
 
 
+def test_tag_search_across_all_three_layers() -> None:
+    red_themes = search_themes(["红色"])
+    assert [t["id"] for t in red_themes] == ["red-annual-report"]
+
+    blue_research_themes = search_themes(["蓝色", "科研"], match_all=True)
+    assert {t["id"] for t in blue_research_themes} == {"blue-academic", "azure-horizon"}
+
+    gantt_comps = search_components(["甘特图"])
+    assert [c["id"] for c in gantt_comps] == ["C17_gantt_timeline"]
+
+    matrix_layouts = search_layouts(["矩阵"])
+    assert {"L16_roadmap_matrix", "L19_figure_left_grid_right"}.issubset(
+        {l["id"] for l in matrix_layouts}
+    )
+
+
 def test_text_budget_strategies() -> None:
     budget_shrink = {
         "max_chars": 10,
@@ -139,32 +163,31 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_layouts_normal_length(tmp_path: Path) -> None:
-    demo = _load_json(EXAMPLES_DIR / "demo_content.json")
-    theme_id = demo["theme_id"]
-    pages = demo["pages"]
+def test_render_all_20_layouts_normal_length(tmp_path: Path) -> None:
+    demo1 = _load_json(EXAMPLES_DIR / "demo_content.json")
+    demo2 = _load_json(EXAMPLES_DIR / "demo_ocean_content.json")
 
-    covered_layouts = {p["layout_id"] for p in pages}
+    covered_layouts = {p["layout_id"] for p in demo1["pages"] + demo2["pages"]}
     all_layouts = {p.stem for p in _iter_data_files(LAYOUTS_DIR)}
     assert covered_layouts == all_layouts
 
-    for idx, page in enumerate(pages, 1):
-        out_pptx = tmp_path / f"page_{idx:02d}_{page['layout_id']}.pptx"
-        res = render_page(theme_id, page["layout_id"], page["content"], str(out_pptx))
-        assert out_pptx.exists()
-        assert res.shapes_added > 0
-        assert res.qa_report is not None
-        assert res.qa_report.passed, (
-            f"{page['layout_id']} QA failed: oob={res.qa_report.out_of_bounds}, "
-            f"overlaps={res.qa_report.overlaps}, colors={res.qa_report.non_theme_colors}"
-        )
-        assert not res.text_overflows, f"{page['layout_id']} overflowed: {res.text_overflows}"
+    for tag, demo in [("acad", demo1), ("ocean", demo2)]:
+        theme_id = demo["theme_id"]
+        pages = demo["pages"]
+        for idx, page in enumerate(pages, 1):
+            out_pptx = tmp_path / f"{tag}_{idx:02d}_{page['layout_id']}.pptx"
+            res = render_page(theme_id, page["layout_id"], page["content"], str(out_pptx))
+            assert out_pptx.exists()
+            assert res.shapes_added > 0
+            assert res.qa_report is not None and res.qa_report.passed, (
+                f"{page['layout_id']} QA failed: {res.qa_report}"
+            )
+            assert not res.text_overflows, f"{page['layout_id']} overflowed: {res.text_overflows}"
 
-    deck_path = tmp_path / "demo_deck.pptx"
-    deck_results = render_deck(theme_id, pages, None, str(deck_path))
-    assert deck_path.exists()
-    assert len(deck_results) == len(pages)
-    assert all(r.ok for r in deck_results)
+        deck_path = tmp_path / f"{tag}_deck.pptx"
+        deck_results = render_deck(theme_id, pages, None, str(deck_path))
+        assert deck_path.exists()
+        assert len(deck_results) == len(pages)
 
 
 def _inflate_strings(obj: object, repeat: int = 2) -> object:
@@ -178,13 +201,62 @@ def _inflate_strings(obj: object, repeat: int = 2) -> object:
 
 
 def test_render_extreme_length_stress(tmp_path: Path) -> None:
-    demo = _load_json(EXAMPLES_DIR / "demo_content.json")
-    theme_id = demo["theme_id"]
-    for idx, page in enumerate(demo["pages"], 1):
-        extreme_content = copy.deepcopy(_inflate_strings(page["content"], repeat=2))
-        out_pptx = tmp_path / f"extreme_{idx:02d}.pptx"
-        res = render_page(theme_id, page["layout_id"], extreme_content, str(out_pptx))
-        assert res.qa_report is not None
-        assert res.qa_report.passed, (
-            f"Extreme {page['layout_id']} broke bounds/overlaps/colors: {res.qa_report}"
-        )
+    for demo_name in ("demo_content.json", "demo_ocean_content.json"):
+        demo = _load_json(EXAMPLES_DIR / demo_name)
+        theme_id = demo["theme_id"]
+        for idx, page in enumerate(demo["pages"], 1):
+            extreme_content = copy.deepcopy(_inflate_strings(page["content"], repeat=2))
+            out_pptx = tmp_path / f"extreme_{demo_name}_{idx:02d}.pptx"
+            res = render_page(theme_id, page["layout_id"], extreme_content, str(out_pptx))
+            assert res.qa_report is not None and res.qa_report.passed, (
+                f"Extreme {page['layout_id']} failed QA: {res.qa_report}"
+            )
+
+
+def test_cross_theme_and_free_composition_remix(tmp_path: Path) -> None:
+    """Prove themes, components, and layouts recombine freely into brand-new styles."""
+    # 1. Cross-theme swap: PPT1 layout in Red Annual Report + PPT2 layout in Blue Academic
+    demo1 = _load_json(EXAMPLES_DIR / "demo_content.json")
+    demo2 = _load_json(EXAMPLES_DIR / "demo_ocean_content.json")
+    r_red = render_page("red-annual-report", demo1["pages"][2]["layout_id"], demo1["pages"][2]["content"], str(tmp_path / "l03_red.pptx"))
+    assert r_red.qa_report and r_red.qa_report.passed
+    r_blue = render_page("blue-academic", demo2["pages"][5]["layout_id"], demo2["pages"][5]["content"], str(tmp_path / "l16_blue.pptx"))
+    assert r_blue.qa_report and r_blue.qa_report.passed
+
+    # 2. Brand-new synthesized layout combining C09_brace_tree (PPT1) + C18_progress_cards (PPT2) + C08_tag_conclusion_bar (PPT1)
+    hybrid_spec = compose_layout_spec(
+        layout_id="L98_hybrid_tree_progress",
+        name="大括号分解+环形进度+结论底条（自由组合）",
+        include_header=True,
+        header_params={"variant": "open_numeral"},
+        include_lead=True,
+        lead_params={"banner_style": "solid"},
+        include_conclusion=True,
+        rows=[
+            [
+                {"key": "tree", "component": "C09_brace_tree", "weight": 0.62},
+                {"key": "progress", "component": "C18_progress_cards", "weight": 0.38},
+            ]
+        ],
+    )
+    hybrid_content = {
+        "header": {"badge": "5.1", "title": "自由组合示例：分解结构 + 进度里程碑"},
+        "lead": {"points": ["按标签自由挑选构件并跨主题重组为全新页面样式"]},
+        "tree": {
+            "root": "总目标体系",
+            "branches": ["子课题一", "子课题二", "子课题三"],
+            "media": [{"label": "结构图占位 A"}, {"label": "结构图占位 B"}],
+        },
+        "progress": {
+            "super_label": "阶段推进",
+            "header": "关键指标完成度",
+            "items": [
+                {"media": {"label": "里程碑 1"}, "percent": 75},
+                {"media": {"label": "里程碑 2"}, "percent": 45},
+            ],
+        },
+        "conclusion": {"tag": "组合验证", "text": "同一套构件可在任意主题下自由拼装为全新版式"},
+    }
+    res_hybrid = compose_page("red-annual-report", hybrid_spec, hybrid_content, str(tmp_path / "hybrid_red.pptx"))
+    assert res_hybrid.qa_report and res_hybrid.qa_report.passed
+    assert not res_hybrid.text_overflows

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "L20_vertical_media_and_flow",
+  "name": "实色导语+左纵列图组+右流程结论页",
+  "tags": ["研究思路", "多图纵列", "因果机制", "流程"],
+  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "lead": {
+      "x": 0.0,
+      "y": 0.125,
+      "w": 1.0,
+      "h": 0.105,
+      "component": "C06_lead_banner",
+      "content_key": "lead",
+      "params": { "banner_style": "solid" }
+    },
+    "left_media_col": {
+      "x": 0.0,
+      "y": 0.258,
+      "w": 0.275,
+      "h": 0.742,
+      "component": "C07_panel_card",
+      "content_key": "left_media_col",
+      "params": { "media_layout": "column" }
+    },
+    "right_panel": {
+      "x": 0.295,
+      "y": 0.258,
+      "w": 0.705,
+      "h": 0.742,
+      "component": "C07_panel_card",
+      "content_key": "right_panel",
+      "params": { "header_style": "tint", "media_h_ratio": 0.62, "footer_style": "solid" }
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "lead", "left_media_col", "right_panel"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "lead": { "type": "object", "required": ["points"] },
+      "left_media_col": { "type": "object" },
+      "right_panel": { "type": "object" }
+    }
+  },
+  "source_examples": [
+    { "file": "ocean-blue-fund-template.pptx", "page": 6, "note": "实色横幅+左三连竖图+右机理展示与实色结论底条" }
+  ]
+}

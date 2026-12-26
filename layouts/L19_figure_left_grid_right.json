@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "L19_figure_left_grid_right",
+  "name": "导语+左图卡+右指标网格矩阵页",
+  "tags": ["预期成果", "指标体系", "网格卡片", "图文展示", "矩阵"],
+  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C19_grid_cards"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "lead": {
+      "x": 0.0,
+      "y": 0.125,
+      "w": 1.0,
+      "h": 0.105,
+      "component": "C06_lead_banner",
+      "content_key": "lead"
+    },
+    "left_panel": {
+      "x": 0.0,
+      "y": 0.258,
+      "w": 0.456,
+      "h": 0.742,
+      "component": "C07_panel_card",
+      "content_key": "left_panel",
+      "params": { "media_h_ratio": 0.78, "points_bold": true }
+    },
+    "right_grid": {
+      "x": 0.476,
+      "y": 0.258,
+      "w": 0.524,
+      "h": 0.742,
+      "component": "C19_grid_cards",
+      "content_key": "right_grid"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "lead", "left_panel", "right_grid"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "lead": { "type": "object", "required": ["points"] },
+      "left_panel": { "type": "object" },
+      "right_grid": {
+        "type": "object",
+        "required": ["columns"],
+        "properties": {
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "columns": { "type": "array", "minItems": 2, "maxItems": 3 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "ocean-blue-fund-template.pptx", "page": 15, "note": "左图集与总结+右双柱多行指标卡片矩阵" }
+  ]
+}

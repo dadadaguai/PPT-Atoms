@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "C17_gantt_timeline",
+  "name": "季度月份甘特进度图",
+  "tags": ["时间轴", "甘特图", "研究进度", "规划"],
+  "render_fn": "gantt_timeline",
+  "slots": ["groups", "periods", "tasks"],
+  "params": {},
+  "text_budget": {
+    "groups": { "max_chars": 12, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "periods": { "max_chars": 10, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
+    "task_date": { "max_chars": 18, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 8 },
+    "task_title": { "max_chars": 38, "chars_per_line": 16, "overflow_strategy": "shrink_font", "min_font_size_pt": 8 }
+  },
+  "source_examples": [
+    { "file": "ocean-blue-fund-template.pptx", "page": 14, "note": "季度分组+月份头+错落任务时间块" }
+  ]
+}

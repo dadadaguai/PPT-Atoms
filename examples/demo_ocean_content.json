@@ -1,0 +1,256 @@
+{
+  "theme_id": "azure-horizon",
+  "pages": [
+    {
+      "layout_id": "L13_banner_cover_title",
+      "content": {
+        "hero": {
+          "kicker": "指南方向：XX领域关键机制与多尺度耦合研究（占位）",
+          "emblem": "依托单位徽标占位",
+          "title": "科研基金项目名称占位标题",
+          "subtitle": "项目答辩汇报副标题占位",
+          "presenter": "汇报人（方向类别）：姓名占位",
+          "meta_lines": [
+            "依托单位：研究机构名称占位（简称）",
+            "联合单位：合作单位甲、合作单位乙",
+            "202X年X月"
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L02_toc_sidebar",
+      "content": {
+        "sidebar": { "title": "汇报提纲", "subtitle_en": "CONTENTS" },
+        "toc": {
+          "items": ["立项意义及科学问题", "研究内容与技术方案", "项目特色与研究创新", "研究进度及预期成果", "工作基础与平台条件"],
+          "active_index": 0
+        }
+      }
+    },
+    {
+      "layout_id": "L14_numbered_list_and_split",
+      "content": {
+        "header": { "badge": "1.1", "title": "立项意义及科学问题（占位）" },
+        "lead": {
+          "points": ["针对{{典型系统}}在复杂外部条件下的响应差异，阐明其对系统功能与稳定性的影响机制。"]
+        },
+        "numbered_list": {
+          "items": [
+            "策略维度一：不同类别样本在极端条件下采取差异化的资源利用与调节策略。",
+            "策略维度二：在长期胁迫下表现出差异化的结构适应性与关键指标变化规律。"
+          ]
+        },
+        "left_panel": {
+          "media": [{ "label": "区域空间分布示意图占位", "caption": "典型研究区结构示意" }],
+          "points": ["揭示差异化响应规律，为保护与管理提供科学依据。"]
+        },
+        "right_panel": {
+          "media": [{ "label": "全局对比分布图与子区标注占位" }],
+          "points": [
+            "子区分析要点 A：资源分配与需求平衡关系。",
+            "子区分析要点 B：面向可持续管理提供理论依据。",
+            "子区分析要点 C：应对长期变化趋势的影响。"
+          ],
+          "footer_note": "为相关领域的科学决策与工程实践提供技术指导"
+        }
+      }
+    },
+    {
+      "layout_id": "L20_vertical_media_and_flow",
+      "content": {
+        "header": { "badge": "2.1", "title": "研究内容与技术方案——总体思路" },
+        "lead": {
+          "points": ["探究长期变化与短期波动事件中的响应差异，及其对系统恢复能力的影响"]
+        },
+        "left_media_col": {
+          "media": [
+            { "label": "观测尺度 1 示意图" },
+            { "label": "观测尺度 2 示意图" },
+            { "label": "观测尺度 3 示意图" }
+          ]
+        },
+        "right_panel": {
+          "header": "多级传导机制与关键耦合关系",
+          "media": [{ "label": "因果传导路径与分层框图占位" }],
+          "points": [
+            "一级传导：外部条件变化驱动基础过程参数偏移。",
+            "二级传导：影响中间环节平衡并波及下游应用指标。"
+          ],
+          "footer_note": "引起区域关键通量变化，重构整体调控平衡"
+        }
+      }
+    },
+    {
+      "layout_id": "L15_two_case_cards",
+      "content": {
+        "header": { "badge": "2.4", "title": "区域差异与典型案例分析" },
+        "lead": {
+          "points": ["构建更全面的评估框架，结合{{多维因子}}与{{外部条件}}开展跨区域综合对比"]
+        },
+        "left_case": {
+          "header": "案例一：典型区域样本组 A",
+          "points": [
+            "背景概述：该区域样本在核心功能评价中具有代表性，稳定度受关键周期因素调控。",
+            "核心发现：在胁迫条件下去表现出较高的安全冗余，但单一指标尚不能全面反映抗逆能力。"
+          ],
+          "media": [{ "label": "案例 A 机制路径图占位" }]
+        },
+        "right_case": {
+          "header": "案例二：对比区域样本组 B",
+          "points": [
+            "背景概述：该对照样本具备高多样性特征，但系统稳定性受局部扰动与条件变化的显著制约。",
+            "对照结论：多指标耦合分析揭示出显著的区域分异规律。"
+          ],
+          "media": [{ "label": "案例 B 实测统计散点图占位" }]
+        }
+      }
+    },
+    {
+      "layout_id": "L16_roadmap_matrix",
+      "content": {
+        "header": { "badge": "2.5", "title": "研究内容与技术方案——技术路线" },
+        "lead": {
+          "points": ["围绕核心研究对象构建三路并行的系统化技术路线"]
+        },
+        "matrix": {
+          "row_labels": ["问题", "思路", "技术"],
+          "columns": [
+            {
+              "title": "方向一",
+              "cells": [
+                "外部条件复杂，关键指标在时空维度上分布极不均衡",
+                "构建综合监测模型，记录关键状态参数并评估发生强度与持续时间",
+                "构建综合指数以显著提高动态监测精度"
+              ]
+            },
+            {
+              "title": "方向二",
+              "cells": [
+                "部分样本基础承载力较弱，更容易受到外部扰动影响",
+                "分析效率与关键性状指标，对比不同类别样本间的响应差异",
+                "模拟响应机制并预测未来演变趋势"
+              ]
+            },
+            {
+              "title": "方向三",
+              "cells": [
+                "不同结构单元内部组成与传导路径存在显著差异",
+                "解析内部结构发育特征并开展多情景动态模拟验证",
+                "建立核心指标与系统响应之间的定量关联模型"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L17_tabbed_points_and_split",
+      "content": {
+        "header": { "badge": "3.1", "title": "项目特色与研究创新" },
+        "lead": {
+          "points": ["为目标系统的长期保护与科学管理提供系统性的理论支撑与工具方法"]
+        },
+        "top_card": {
+          "header": "核心创新点",
+          "points": [
+            "理论视角创新：揭示不同类型对象在关键资源依赖路径上的本质差异。",
+            "研究尺度创新：采用{{多时间尺度}}与{{多空间尺度}}协同分析框架，全面解析动态响应过程。",
+            "技术方法创新：融合{{先进混合模型}}与长期观测数据，实现关键参数的精准定量拆解。"
+          ]
+        },
+        "bottom_left": {
+          "header": "项目特色",
+          "media": [
+            { "label": "精细化对比示意图", "caption": "精细化差异对照" },
+            { "label": "模型实测结合图", "caption": "模型与实测结合" }
+          ]
+        },
+        "bottom_right": {
+          "root": "差异化响应规律",
+          "branches": ["支撑系统恢复与优化重构", "结合多维因子揭示深层机制"]
+        }
+      }
+    },
+    {
+      "layout_id": "L18_gantt_and_progress",
+      "content": {
+        "header": { "badge": "4.1", "title": "研究进度及预期成果——研究进度" },
+        "gantt": {
+          "groups": [
+            { "label": "第1阶段", "start_col": 0, "end_col": 2 },
+            { "label": "第2阶段", "start_col": 3, "end_col": 5 }
+          ],
+          "periods": [
+            { "super": "年份", "label": "1月", "active": false },
+            { "super": "年份", "label": "2月", "active": false },
+            { "super": "年份", "label": "3月", "active": false },
+            { "super": "年份", "label": "4月", "active": true },
+            { "super": "年份", "label": "5月", "active": true },
+            { "super": "年份", "label": "6月", "active": true }
+          ],
+          "tasks": [
+            { "row": 0, "start_col": 0, "span_cols": 1.6, "date": "第1月 - 第2月", "title": "完成调研方案与团队搭建", "active": false },
+            { "row": 0, "start_col": 3, "span_cols": 2.4, "date": "第4月 - 第5月", "title": "开展控制实验与长期数据监测", "active": true },
+            { "row": 1, "start_col": 0, "span_cols": 2.0, "date": "第1月 - 第2月中", "title": "确定典型对比研究区域", "active": false },
+            { "row": 1, "start_col": 3.5, "span_cols": 2.2, "date": "第4月中 - 第6月", "title": "跟踪恢复过程中的关键参数适应", "active": true },
+            { "row": 2, "start_col": 1.0, "span_cols": 2.0, "date": "第2月 - 第3月", "title": "布设监测站点与采集样本", "active": false },
+            { "row": 2, "start_col": 4.0, "span_cols": 2.0, "date": "第5月 - 第6月", "title": "分析动态演化与综合评估模型", "active": true }
+          ]
+        },
+        "progress": {
+          "super_label": "规划中",
+          "header": "重点推进项目",
+          "items": [
+            { "media": { "label": "子课题一图" }, "percent": 50 },
+            { "media": { "label": "子课题二图" }, "percent": 30 },
+            { "media": { "label": "子课题三图" }, "percent": 20 }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L19_figure_left_grid_right",
+      "content": {
+        "header": { "badge": "4.2", "title": "研究进度及预期成果——预期成果" },
+        "lead": {
+          "points": ["发表高水平学术成果，系统总结核心规律并推动学术与应用发展"]
+        },
+        "left_panel": {
+          "media": [{ "label": "核心数据与多维度分析图组占位" }],
+          "points": ["1. 制定标准化监测与评估技术指南，为行业提供可操作流程。"]
+        },
+        "right_grid": {
+          "title": "评估系统综合服务能力的影响",
+          "subtitle": "根据研究结果提出针对性的管理与优化措施",
+          "columns": [
+            {
+              "header": "方案类别一",
+              "items": ["指标维度 A1", "指标维度 A2", "指标维度 A3", "指标维度 A4"]
+            },
+            {
+              "header": "方案类别二",
+              "items": ["指标维度 B1", "指标维度 B2", "指标维度 B3", "指标维度 B4"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L13_banner_cover_title",
+      "content": {
+        "hero": {
+          "kicker": "指南方向：XX领域关键机制与多尺度耦合研究（占位）",
+          "emblem": "依托单位徽标占位",
+          "title": "感谢各位专家评审\n敬请批评指正！",
+          "presenter": "汇报人（方向类别）：姓名占位",
+          "meta_lines": [
+            "依托单位：研究机构名称占位（简称）",
+            "联合单位：合作单位甲、合作单位乙",
+            "202X年X月"
+          ]
+        }
+      }
+    }
+  ]
+}

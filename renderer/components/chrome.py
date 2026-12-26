@@ -22,37 +22,55 @@ def render_section_header(
 
     badge = slot_data.get("badge", "1.1")
     title = slot_data.get("title", "")
+    variant = params.get("variant", "pill")
 
     pill_w = min(1.10, box["w"] * float(params.get("badge_w_ratio", 0.072)))
     pill_h = min(0.46, box["h"] * 0.68)
     pill_y = box["y"] + 0.02
 
-    painter.shape(
-        "round",
-        box["x"],
-        pill_y,
-        pill_w,
-        pill_h,
-        fill=params.get("badge_fill", "main"),
-        radius=0.5,
-        name="header_badge_bg",
-        background=True,
-    )
-    painter.text(
-        box["x"],
-        pill_y,
-        pill_w,
-        pill_h,
-        badge,
-        size=params.get("badge_size", "lead"),
-        color="white",
-        font="numeral",
-        bold=True,
-        align="center",
-        budget=budgets.get("badge"),
-        slot="badge",
-        name="header_badge_text",
-    )
+    if variant == "open_numeral":
+        painter.text(
+            box["x"],
+            box["y"] - 0.04,
+            pill_w,
+            pill_h + 0.14,
+            badge,
+            size=params.get("badge_size", "title"),
+            color=params.get("badge_fill", "main"),
+            font="numeral",
+            bold=True,
+            align="left",
+            budget=budgets.get("badge"),
+            slot="badge",
+            name="header_badge_text",
+        )
+    else:
+        painter.shape(
+            "round",
+            box["x"],
+            pill_y,
+            pill_w,
+            pill_h,
+            fill=params.get("badge_fill", "main"),
+            radius=0.5,
+            name="header_badge_bg",
+            background=True,
+        )
+        painter.text(
+            box["x"],
+            pill_y,
+            pill_w,
+            pill_h,
+            badge,
+            size=params.get("badge_size", "lead"),
+            color="white",
+            font="numeral",
+            bold=True,
+            align="center",
+            budget=budgets.get("badge"),
+            slot="badge",
+            name="header_badge_text",
+        )
 
     title_x = box["x"] + pill_w + 0.12
     title_w = max(1.0, box["w"] - pill_w - 0.12)
@@ -153,21 +171,40 @@ def render_lead_banner(
     params = component.get("params", {})
     budgets = component.get("text_budget", {})
 
-    painter.shape(
-        "round",
-        box["x"],
-        box["y"],
-        box["w"],
-        box["h"],
-        gradient=[(0.0, "surface_light", 0.75), (0.5, "white", 0.9), (1.0, "surface_light", 0.75)],
-        angle=90,
-        line="border_muted",
-        line_w=0.6,
-        radius=0.04,
-        shadow={"color": "text_dark", "alpha": 0.06, "blur_pt": 18, "dist_pt": 2},
-        name="lead_banner_bg",
-        background=True,
-    )
+    banner_style = params.get("banner_style", "light")
+    if banner_style == "solid":
+        painter.shape(
+            "round",
+            box["x"],
+            box["y"],
+            box["w"],
+            box["h"],
+            fill="main",
+            radius=0.05,
+            shadow={"color": "main", "alpha": 0.12, "blur_pt": 18, "dist_pt": 2},
+            name="lead_banner_bg",
+            background=True,
+        )
+        txt_color = "white"
+        hl_color = "highlight_on_dark"
+    else:
+        painter.shape(
+            "round",
+            box["x"],
+            box["y"],
+            box["w"],
+            box["h"],
+            gradient=[(0.0, "surface_light", 0.75), (0.5, "white", 0.9), (1.0, "surface_light", 0.75)],
+            angle=90,
+            line="border_muted",
+            line_w=0.6,
+            radius=0.04,
+            shadow={"color": "text_dark", "alpha": 0.06, "blur_pt": 18, "dist_pt": 2},
+            name="lead_banner_bg",
+            background=True,
+        )
+        txt_color = "text_dark"
+        hl_color = "warn"
 
     raw_points = slot_data.get("points", [])
     points = [raw_points] if isinstance(raw_points, str) else list(raw_points)
@@ -179,12 +216,13 @@ def render_lead_banner(
             max(0.3, box["h"] - 0.08),
             points,
             size=params.get("text_size", "lead"),
-            color="text_dark",
+            color=txt_color,
+            highlight=hl_color,
             font="body",
             bold=True,
-            align="left",
+            align="center" if banner_style == "solid" else "left",
             anchor="middle",
-            bullet=params.get("bullet", "arrow"),
+            bullet=None if banner_style == "solid" else params.get("bullet", "arrow"),
             line_spacing=1.18,
             budget=budgets.get("points"),
             slot="points",

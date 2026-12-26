@@ -149,6 +149,38 @@ def _render_slide_into(
     )
 
 
+def render_page_from_spec(
+    theme_id: str,
+    layout_spec: dict[str, Any],
+    content: dict[str, Any],
+    out_path: str,
+) -> RenderResult:
+    """Render a single slide from an in-memory `layout_spec` dict (validated against layout schema)."""
+    validate_against_schema(layout_spec, _load_json(SCHEMAS_DIR / "layout.schema.json"))
+    theme = load_theme(theme_id)
+
+    try:
+        from pptx import Presentation
+        from pptx.util import Inches
+    except ImportError as exc:
+        raise RuntimeError(
+            "python-pptx is required to render slides. Install via `pip install -e .`."
+        ) from exc
+
+    prs = Presentation()
+    prs.slide_width = Inches(theme["canvas"]["w_in"])
+    prs.slide_height = Inches(theme["canvas"]["h_in"])
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+
+    result = _render_slide_into(slide, theme, layout_spec, content, out_path)
+
+    output = Path(out_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(str(output))
+    result.out_path = str(output)
+    return result
+
+
 def render_page(
     theme_id: str,
     layout_id: str,
@@ -211,7 +243,13 @@ def render_deck(
     results: list[RenderResult] = []
 
     for page in pages:
-        layout = load_layout(page["layout_id"])
+        layout = (
+            page["layout_spec"]
+            if "layout_spec" in page
+            else load_layout(page["layout_id"])
+        )
+        if "layout_spec" in page:
+            validate_against_schema(layout, _load_json(SCHEMAS_DIR / "layout.schema.json"))
         slide = prs.slides.add_slide(blank_layout)
         results.append(
             _render_slide_into(slide, theme, layout, page["content"], out_path)

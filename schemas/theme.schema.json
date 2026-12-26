@@ -34,6 +34,14 @@
       "type": "string",
       "description": "One-sentence description of applicable scenarios."
     },
+    "tags": {
+      "type": "array",
+      "description": "Color, mood, and scenario tags for theme discovery (e.g. ['蓝色', '科研', '生态']).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "colors": {
       "type": "object",
       "required": [
