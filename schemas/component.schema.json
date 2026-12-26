@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ppt-atoms.local/schemas/component.schema.json",
+  "title": "PPT-Atoms Component Schema",
+  "description": "Defines a reusable visual component. Hardcoded hex colors and absolute inch coordinates are prohibited.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "tags",
+    "render_fn",
+    "slots",
+    "params",
+    "text_budget"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "paramValue": {
+      "oneOf": [
+        { "type": "number" },
+        { "type": "boolean" },
+        {
+          "type": "string",
+          "not": {
+            "pattern": "^#[0-9A-Fa-f]{3,8}$"
+          }
+        },
+        {
+          "type": "array",
+          "items": { "$ref": "#/definitions/paramValue" }
+        },
+        {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/paramValue" }
+        }
+      ]
+    },
+    "slotBudget": {
+      "type": "object",
+      "required": ["max_chars", "chars_per_line", "overflow_strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chars_per_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "overflow_strategy": {
+          "type": "string",
+          "enum": ["shrink_font", "truncate_ellipsis", "wrap_more_lines"]
+        },
+        "min_font_size_pt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[Cc][0-9]{2,}_[a-z0-9_]+$",
+      "description": "Unique component identifier, e.g. 'C03_header_box'."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "render_fn": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Function name registered in renderer/components/."
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "params": {
+      "type": "object",
+      "description": "Component parameters using relative ratios, literals, or theme.* references (no hex colors).",
+      "additionalProperties": {
+        "$ref": "#/definitions/paramValue"
+      }
+    },
+    "text_budget": {
+      "type": "object",
+      "description": "Per-slot text budget rules.",
+      "additionalProperties": {
+        "$ref": "#/definitions/slotBudget"
+      }
+    },
+    "source_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "properties": {
+          "file": { "type": "string" },
+          "page": { "type": "integer", "minimum": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

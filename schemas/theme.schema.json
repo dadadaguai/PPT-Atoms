@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ppt-atoms.local/schemas/theme.schema.json",
+  "title": "PPT-Atoms Theme Schema",
+  "description": "Defines color palette, typography, canvas dimensions, and content area bounds for a PPT theme.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "colors",
+    "font",
+    "canvas",
+    "content_area"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version used when this theme file was created."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "Unique theme identifier, e.g. 'red-annual-report'."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable theme name."
+    },
+    "description": {
+      "type": "string",
+      "description": "One-sentence description of applicable scenarios."
+    },
+    "colors": {
+      "type": "object",
+      "required": [
+        "main",
+        "mid",
+        "light",
+        "bg_tint",
+        "warn",
+        "deep",
+        "text_dark",
+        "text_mid",
+        "surface_light",
+        "white"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      },
+      "properties": {
+        "main": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "mid": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "light": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "bg_tint": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "warn": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "deep": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_dark": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_mid": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface_light": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "white": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": ["family", "sizes"],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sizes": {
+          "type": "object",
+          "required": ["title", "lead", "pill", "body", "caption", "big_number"],
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "properties": {
+            "title": { "type": "number", "exclusiveMinimum": 0 },
+            "lead": { "type": "number", "exclusiveMinimum": 0 },
+            "pill": { "type": "number", "exclusiveMinimum": 0 },
+            "body": { "type": "number", "exclusiveMinimum": 0 },
+            "caption": { "type": "number", "exclusiveMinimum": 0 },
+            "big_number": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["w_in", "h_in"],
+      "additionalProperties": false,
+      "properties": {
+        "w_in": { "type": "number", "exclusiveMinimum": 0 },
+        "h_in": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "content_area": {
+      "type": "object",
+      "required": ["x0", "y0", "x1", "y1"],
+      "additionalProperties": false,
+      "properties": {
+        "x0": { "type": "number", "minimum": 0 },
+        "y0": { "type": "number", "minimum": 0 },
+        "x1": { "type": "number", "exclusiveMinimum": 0 },
+        "y1": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "source_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file"],
+        "properties": {
+          "file": { "type": "string" },
+          "page": { "type": "integer", "minimum": 1 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

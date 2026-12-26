@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "template-theme",
+  "name": "主题模板（新建主题请复制本文件修改）",
+  "description": "16:9 默认主题模板，填入具体色值、字体与实测内容区后重命名使用。",
+  "colors": {
+    "main": "#AB1E21",
+    "mid": "#D0484B",
+    "light": "#F2B8BA",
+    "bg_tint": "#FDF5F5",
+    "warn": "#D93025",
+    "deep": "#7A1215",
+    "text_dark": "#1F2328",
+    "text_mid": "#59636E",
+    "surface_light": "#F6F8FA",
+    "white": "#FFFFFF"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "sizes": {
+      "title": 24,
+      "lead": 16,
+      "pill": 12,
+      "body": 13,
+      "caption": 10,
+      "big_number": 32
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.6,
+    "y0": 1.1,
+    "x1": 12.733,
+    "y1": 6.9
+  }
+}
