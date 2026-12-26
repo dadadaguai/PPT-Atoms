@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C21_timeline_milestones",
+  "name": "多阶段里程碑时间轴与底标卡",
+  "tags": ["时间轴", "里程碑", "阶段演进", "三栏", "指标", "汇报"],
+  "render_fn": "timeline_milestones",
+  "slots": ["milestones", "bottom_kpis"],
+  "params": {},
+  "text_budget": {
+    "period": { "max_chars": 16, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "title": { "max_chars": 28, "chars_per_line": 16, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "bottom_kpis": { "max_chars": 26, "chars_per_line": 24, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 4, "note": "三年阶段配图+箭头时间轴+双实色关键指标卡" }
+  ]
+}

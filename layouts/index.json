@@ -161,6 +161,41 @@
       "tags": ["数据", "KPI", "大数字", "图文对比", "步骤", "汇报"],
       "components_used": ["C05_section_header", "C07_panel_card", "C20_kpi_grid", "C13_step_flow"],
       "thumbnail": "layouts/thumbnails/L23_kpi_and_media_showcase.png"
+    },
+    {
+      "id": "L24_timeline_and_kpis",
+      "name": "导语+多阶段里程碑时间轴与底标卡页",
+      "tags": ["时间轴", "里程碑", "发展历程", "指标", "汇报"],
+      "components_used": ["C05_section_header", "C06_lead_banner", "C21_timeline_milestones"],
+      "thumbnail": "layouts/thumbnails/L24_timeline_and_kpis.png"
+    },
+    {
+      "id": "L25_full_table_and_summary",
+      "name": "全宽对比/预算数据表格与结论条页",
+      "tags": ["表格", "数据", "考核指标", "预算", "对比", "汇报"],
+      "components_used": ["C05_section_header", "C10_comparison_table", "C08_tag_conclusion_bar"],
+      "thumbnail": "layouts/thumbnails/L25_full_table_and_summary.png"
+    },
+    {
+      "id": "L26_numbered_rows_full",
+      "name": "全幅序号分点结论列表页",
+      "tags": ["结论", "总结", "编号列表", "要点", "汇报"],
+      "components_used": ["C05_section_header", "C15_numbered_callout_list"],
+      "thumbnail": "layouts/thumbnails/L26_numbered_rows_full.png"
+    },
+    {
+      "id": "L27_arrow_pair_matrix",
+      "name": "左右箭头成对映射展望/对策页",
+      "tags": ["对比", "展望", "对策", "问题解决", "汇报"],
+      "components_used": ["C05_section_header", "C22_arrow_pair_rows"],
+      "thumbnail": "layouts/thumbnails/L27_arrow_pair_matrix.png"
+    },
+    {
+      "id": "L28_exhibit_wall",
+      "name": "多宫格成果/证书展陈画廊页",
+      "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
+      "components_used": ["C05_section_header", "C23_exhibit_wall"],
+      "thumbnail": "layouts/thumbnails/L28_exhibit_wall.png"
     }
   ]
 }

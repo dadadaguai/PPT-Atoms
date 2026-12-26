@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "C23_exhibit_wall",
+  "name": "多宫格成果展陈画廊墙",
+  "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
+  "render_fn": "exhibit_wall",
+  "slots": ["items", "summary"],
+  "params": {
+    "cols": 5
+  },
+  "text_budget": {
+    "items": { "max_chars": 24, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
+    "summary": { "max_chars": 24, "chars_per_line": 24, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 14, "note": "单排多证书展陈墙+底计数胶囊" },
+    { "file": "forest-pine-template.pptx", "page": 15, "note": "2×5双排成果画廊墙" }
+  ]
+}

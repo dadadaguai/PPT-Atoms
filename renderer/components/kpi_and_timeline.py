@@ -6,6 +6,7 @@ import math
 from typing import Any
 
 from . import register_component
+from .panels import _draw_media_slot
 from ..pptx_helpers import Painter
 
 
@@ -131,5 +132,150 @@ def render_kpi_grid(
             slot=f"label_{idx + 1}",
             name=f"kpi_lbl_{idx + 1}",
         )
+
+    return {"warnings": []}
+
+
+@register_component("timeline_milestones")
+def render_timeline_milestones(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render N-column horizontal milestone cards with year tags and optional bottom KPI pills."""
+    budgets = component.get("text_budget", {})
+    milestones = list(slot_data.get("milestones", []))
+    kpis = list(slot_data.get("bottom_kpis", []))
+
+    kpi_h = 0.72 if kpis else 0.0
+    body_h = box["h"] - (kpi_h + 0.18 if kpis else 0.0)
+
+    if milestones:
+        n = len(milestones)
+        gap = 0.24
+        col_w = (box["w"] - gap * (n - 1)) / n
+        img_h = body_h * 0.54
+        year_h = 0.36
+        title_h = max(0.45, body_h - img_h - year_h - 0.24)
+
+        for idx, ms in enumerate(milestones):
+            mx = box["x"] + idx * (col_w + gap)
+            _draw_media_slot(
+                painter,
+                mx,
+                box["y"],
+                col_w,
+                img_h,
+                ms.get("media", ms.get("title", f"阶段图 {idx + 1}")),
+                idx,
+                budgets.get("title"),
+            )
+            yy = box["y"] + img_h + 0.10
+            painter.shape("rect", mx, yy, col_w, year_h, fill="bg_tint", line="light", line_w=0.5, name=f"tm_yr_bg_{idx + 1}", background=True)
+            painter.text(mx + 0.06, yy, col_w - 0.12, year_h, ms.get("period", ""), size="body", color="main", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"tm_yr_txt_{idx + 1}")
+
+            if idx < n - 1:
+                painter.shape("triangle", mx + col_w + 0.04, yy + 0.08, 0.16, 0.20, fill="main", rotation=90, name=f"tm_arr_{idx + 1}", background=True)
+
+            ty = yy + year_h + 0.10
+            painter.shape("round", mx, ty, col_w, title_h, fill="white", line="main", line_w=0.75, radius=0.14, name=f"tm_ttl_bg_{idx + 1}", background=True)
+            painter.text(mx + 0.08, ty + 0.04, col_w - 0.16, title_h - 0.08, ms.get("title", ""), size="body", color="text_dark", font="body", bold=True, align="center", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"tm_ttl_txt_{idx + 1}")
+
+    if kpis:
+        ky = box["y"] + box["h"] - kpi_h
+        nk = len(kpis)
+        kgap = 0.22
+        kw = (box["w"] - kgap * (nk - 1)) / nk
+        for idx, k in enumerate(kpis):
+            kx = box["x"] + idx * (kw + kgap)
+            painter.shape("round", kx, ky, kw, kpi_h, fill="main", radius=0.12, name=f"tm_kpi_bg_{idx + 1}", background=True)
+            painter.text(kx + 0.12, ky + 0.04, kw - 0.24, kpi_h - 0.08, k, size="lead", color="white", highlight="highlight_on_dark", font="display", bold=True, align="center", budget=budgets.get("bottom_kpis"), slot=f"kpi_{idx + 1}", name=f"tm_kpi_txt_{idx + 1}")
+
+    return {"warnings": []}
+
+
+@register_component("arrow_pair_rows")
+def render_arrow_pair_rows(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render N rows of `[Left Card] -> [Right Card]` pairs (problem->trend / question->action)."""
+    budgets = component.get("text_budget", {})
+    rows = list(slot_data.get("rows", []))
+    if not rows:
+        return {"warnings": []}
+
+    n = len(rows)
+    gap_y = 0.20
+    row_h = (box["h"] - gap_y * (n - 1)) / n
+    arrow_w = 0.56
+    card_w = (box["w"] - arrow_w) / 2.0
+
+    for idx, row in enumerate(rows):
+        ry = box["y"] + idx * (row_h + gap_y)
+        for side, col_key, fill_bg, title_col in [
+            (0.0, "left", "surface_light", "main"),
+            (card_w + arrow_w, "right", "bg_tint", "main"),
+        ]:
+            cx = box["x"] + side
+            item = row.get(col_key, {})
+            title = item.get("title", "") if isinstance(item, dict) else ""
+            body = item.get("body", str(item)) if isinstance(item, dict) else str(item)
+
+            painter.shape("round", cx, ry, card_w, row_h, fill=fill_bg, line="border_muted", line_w=0.6, radius=0.05, name=f"apr_{col_key}_bg_{idx + 1}", background=True)
+            cur_y = ry + 0.08
+            if title:
+                painter.text(cx + 0.14, cur_y, card_w - 0.28, 0.34, title, size="body", color=title_col, font="display", bold=True, align="left", budget=budgets.get("title"), slot=f"{col_key}_title_{idx + 1}", name=f"apr_{col_key}_ttl_{idx + 1}")
+                cur_y += 0.36
+            painter.text(cx + 0.14, cur_y, card_w - 0.28, max(0.3, ry + row_h - cur_y - 0.06), body, size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"{col_key}_body_{idx + 1}", name=f"apr_{col_key}_body_{idx + 1}")
+
+        ax = box["x"] + card_w + 0.10
+        ay = ry + (row_h - 0.28) / 2.0
+        painter.shape("down_arrow", ax, ay, arrow_w - 0.20, 0.28, fill="main", rotation=-90, name=f"apr_arr_{idx + 1}", background=True)
+
+    return {"warnings": []}
+
+
+@register_component("exhibit_wall")
+def render_exhibit_wall(
+    painter: Painter,
+    box: dict[str, float],
+    theme: dict[str, Any],
+    component: dict[str, Any],
+    slot_data: dict[str, Any],
+) -> dict[str, Any]:
+    """Render an N×M framed exhibit/certificate gallery wall with optional bottom summary banner."""
+    params = component.get("params", {})
+    budgets = component.get("text_budget", {})
+    items = list(slot_data.get("items", []))
+    summary = slot_data.get("summary")
+
+    sum_h = 0.56 if summary else 0.0
+    grid_h = box["h"] - (sum_h + 0.18 if summary else 0.0)
+
+    if items:
+        cols = int(params.get("cols", min(5, max(2, len(items)))))
+        rows = max(1, math.ceil(len(items) / cols))
+        gap_x, gap_y = 0.18, 0.18
+        cw = (box["w"] - gap_x * (cols - 1)) / cols
+        ch = (grid_h - gap_y * (rows - 1)) / rows
+        for idx, item in enumerate(items):
+            r, c = divmod(idx, cols)
+            ix = box["x"] + c * (cw + gap_x)
+            iy = box["y"] + r * (ch + gap_y)
+            painter.shape("round", ix, iy, cw, ch, fill="white", line="border_muted", line_w=0.6, radius=0.04, shadow={"color": "text_dark", "alpha": 0.06, "blur_pt": 12, "dist_pt": 2}, name=f"ew_frame_{idx + 1}", background=True)
+            _draw_media_slot(painter, ix + 0.08, iy + 0.08, cw - 0.16, ch - 0.16, item, idx, budgets.get("items"))
+
+    if summary:
+        sy = box["y"] + box["h"] - sum_h
+        sw = min(box["w"], box["w"] * 0.45)
+        sx = box["x"] + (box["w"] - sw) / 2.0
+        painter.shape("round", sx, sy, sw, sum_h, fill="main", radius=0.14, name="ew_sum_bg", background=True)
+        painter.text(sx + 0.12, sy + 0.04, sw - 0.24, sum_h - 0.08, summary, size="pill", color="white", font="display", bold=True, align="center", budget=budgets.get("summary"), slot="summary", name="ew_sum_txt")
 
     return {"warnings": []}

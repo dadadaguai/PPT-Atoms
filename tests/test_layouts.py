@@ -169,11 +169,12 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_23_layouts_normal_length(tmp_path: Path) -> None:
+def test_render_all_28_layouts_normal_length(tmp_path: Path) -> None:
     demos = [
         ("acad", _load_json(EXAMPLES_DIR / "demo_content.json")),
         ("ocean", _load_json(EXAMPLES_DIR / "demo_ocean_content.json")),
         ("p1", _load_json(EXAMPLES_DIR / "demo_p1_content.json")),
+        ("p2", _load_json(EXAMPLES_DIR / "demo_p2_content.json")),
     ]
 
     covered_layouts = {p["layout_id"] for _, d in demos for p in d["pages"]}
@@ -210,7 +211,7 @@ def _inflate_strings(obj: object, repeat: int = 2) -> object:
 
 
 def test_render_extreme_length_stress(tmp_path: Path) -> None:
-    for demo_name in ("demo_content.json", "demo_ocean_content.json", "demo_p1_content.json"):
+    for demo_name in ("demo_content.json", "demo_ocean_content.json", "demo_p1_content.json", "demo_p2_content.json"):
         demo = _load_json(EXAMPLES_DIR / demo_name)
         theme_id = demo["theme_id"]
         for idx, page in enumerate(demo["pages"], 1):

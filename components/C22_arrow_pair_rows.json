@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C22_arrow_pair_rows",
+  "name": "左右箭头成对映射行列表",
+  "tags": ["对比", "因果", "问题对策", "演进", "列表", "汇报"],
+  "render_fn": "arrow_pair_rows",
+  "slots": ["rows"],
+  "params": {},
+  "text_budget": {
+    "title": { "max_chars": 22, "chars_per_line": 20, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
+    "body": { "max_chars": 65, "chars_per_line": 30, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 19, "note": "三行关键问题->发展趋势左右箭头对照卡" },
+    { "file": "cobalt-tech-template.pptx", "page": 16, "note": "研究不足->解决对策左右映射" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "L28_exhibit_wall",
+  "name": "多宫格成果/证书展陈画廊页",
+  "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
+  "components_used": ["C05_section_header", "C23_exhibit_wall"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "full_bar" }
+    },
+    "wall": {
+      "x": 0.0,
+      "y": 0.145,
+      "w": 1.0,
+      "h": 0.855,
+      "component": "C23_exhibit_wall",
+      "content_key": "wall"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "wall"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "wall": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": { "type": "array", "minItems": 2, "maxItems": 10 },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 14, "note": "单排多证书展陈墙" },
+    { "file": "forest-pine-template.pptx", "page": 15, "note": "双排成果画廊墙" }
+  ]
+}

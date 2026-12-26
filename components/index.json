@@ -140,6 +140,27 @@
       "tags": ["数据", "指标", "大数字", "KPI", "网格", "汇报"],
       "render_fn": "kpi_grid",
       "thumbnail": "components/thumbnails/C20_kpi_grid.png"
+    },
+    {
+      "id": "C21_timeline_milestones",
+      "name": "多阶段里程碑时间轴与底标卡",
+      "tags": ["时间轴", "里程碑", "阶段演进", "三栏", "指标", "汇报"],
+      "render_fn": "timeline_milestones",
+      "thumbnail": "components/thumbnails/C21_timeline_milestones.png"
+    },
+    {
+      "id": "C22_arrow_pair_rows",
+      "name": "左右箭头成对映射行列表",
+      "tags": ["对比", "因果", "问题对策", "演进", "列表", "汇报"],
+      "render_fn": "arrow_pair_rows",
+      "thumbnail": "components/thumbnails/C22_arrow_pair_rows.png"
+    },
+    {
+      "id": "C23_exhibit_wall",
+      "name": "多宫格成果展陈画廊墙",
+      "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
+      "render_fn": "exhibit_wall",
+      "thumbnail": "components/thumbnails/C23_exhibit_wall.png"
     }
   ]
 }

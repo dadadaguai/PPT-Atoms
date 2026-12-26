@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "L25_full_table_and_summary",
+  "name": "全宽对比/预算数据表格与结论条页",
+  "tags": ["表格", "数据", "考核指标", "预算", "对比", "汇报"],
+  "components_used": ["C05_section_header", "C10_comparison_table", "C08_tag_conclusion_bar"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "full_bar" }
+    },
+    "main_table": {
+      "x": 0.0,
+      "y": 0.128,
+      "w": 1.0,
+      "h": 0.745,
+      "component": "C10_comparison_table",
+      "content_key": "main_table"
+    },
+    "conclusion": {
+      "x": 0.0,
+      "y": 0.904,
+      "w": 1.0,
+      "h": 0.096,
+      "component": "C08_tag_conclusion_bar",
+      "content_key": "conclusion"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "main_table", "conclusion"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "main_table": {
+        "type": "object",
+        "required": ["headers", "rows"],
+        "properties": {
+          "headers": { "type": "array", "minItems": 2, "maxItems": 6 },
+          "rows": { "type": "array", "minItems": 2, "maxItems": 10 }
+        }
+      },
+      "conclusion": { "type": "object", "required": ["tag", "text"] }
+    }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 9, "note": "全宽指标完成对比表+底部总结横条" },
+    { "file": "forest-pine-template.pptx", "page": 17, "note": "全宽经费预算明细表" }
+  ]
+}

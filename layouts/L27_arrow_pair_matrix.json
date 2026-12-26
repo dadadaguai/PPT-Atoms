@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "L27_arrow_pair_matrix",
+  "name": "左右箭头成对映射展望/对策页",
+  "tags": ["对比", "展望", "对策", "问题解决", "汇报"],
+  "components_used": ["C05_section_header", "C22_arrow_pair_rows"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "full_bar" }
+    },
+    "pairs": {
+      "x": 0.0,
+      "y": 0.145,
+      "w": 1.0,
+      "h": 0.855,
+      "component": "C22_arrow_pair_rows",
+      "content_key": "pairs"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "pairs"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "pairs": {
+        "type": "object",
+        "required": ["rows"],
+        "properties": {
+          "rows": { "type": "array", "minItems": 2, "maxItems": 4 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 19, "note": "三行关键问题->发展趋势展望卡" }
+  ]
+}

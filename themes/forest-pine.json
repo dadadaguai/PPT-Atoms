@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "forest-pine",
+  "name": "松林墨绿",
+  "description": "沉稳高对比墨绿配色体系，适用于工程结题、医疗医药汇报、年度经营复盘与成果展陈（16:9 宽屏）。",
+  "tags": ["绿色", "墨绿", "深绿", "汇报", "通用", "稳重", "工程", "高密度"],
+  "colors": {
+    "main": "#005826",
+    "mid": "#2E7D32",
+    "light": "#84B996",
+    "bg_tint": "#ECF4EE",
+    "warn": "#C00000",
+    "deep": "#003918",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F3F5F9",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFC000",
+    "border_muted": "#D4DDD7"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 58
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}

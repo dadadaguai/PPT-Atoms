@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "L26_numbered_rows_full",
+  "name": "全幅序号分点结论列表页",
+  "tags": ["结论", "总结", "编号列表", "要点", "汇报"],
+  "components_used": ["C05_section_header", "C15_numbered_callout_list"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "full_bar" }
+    },
+    "numbered_list": {
+      "x": 0.0,
+      "y": 0.145,
+      "w": 1.0,
+      "h": 0.855,
+      "component": "C15_numbered_callout_list",
+      "content_key": "numbered_list"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "numbered_list"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "numbered_list": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": { "type": "array", "minItems": 2, "maxItems": 6 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "forest-pine-template.pptx", "page": 18, "note": "01/02/03 全幅总结要点行列表" }
+  ]
+}
