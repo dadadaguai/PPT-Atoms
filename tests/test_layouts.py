@@ -113,7 +113,14 @@ def test_tag_search_across_all_three_layers() -> None:
     )
 
     blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
-    assert {"blue-academic", "azure-horizon", "navy-slate", "cobalt-tech", "steel-indigo"}.issubset({t["id"] for t in blue_themes})
+    assert {
+        "blue-academic",
+        "azure-horizon",
+        "navy-slate",
+        "cobalt-tech",
+        "steel-indigo",
+        "sky-internet-blue",
+    }.issubset({t["id"] for t in blue_themes})
 
     gantt_comps = search_components(["甘特图"])
     assert {"C17_gantt_timeline", "C30_gantt_bar_table"}.issubset({c["id"] for c in gantt_comps})
@@ -169,7 +176,7 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_39_layouts_normal_length(tmp_path: Path) -> None:
+def test_render_all_45_layouts_normal_length(tmp_path: Path) -> None:
     demos = [
         ("acad", _load_json(EXAMPLES_DIR / "demo_content.json")),
         ("ocean", _load_json(EXAMPLES_DIR / "demo_ocean_content.json")),
@@ -178,6 +185,7 @@ def test_render_all_39_layouts_normal_length(tmp_path: Path) -> None:
         ("p3", _load_json(EXAMPLES_DIR / "demo_p3_content.json")),
         ("p4", _load_json(EXAMPLES_DIR / "demo_p4_content.json")),
         ("pA", _load_json(EXAMPLES_DIR / "demo_pA_content.json")),
+        ("pB", _load_json(EXAMPLES_DIR / "demo_pB_content.json")),
     ]
 
     covered_layouts = {p["layout_id"] for _, d in demos for p in d["pages"]}
@@ -222,6 +230,7 @@ def test_render_extreme_length_stress(tmp_path: Path) -> None:
         "demo_p3_content.json",
         "demo_p4_content.json",
         "demo_pA_content.json",
+        "demo_pB_content.json",
     ):
         demo = _load_json(EXAMPLES_DIR / demo_name)
         theme_id = demo["theme_id"]
@@ -363,6 +372,42 @@ def test_cross_theme_and_free_composition_remix(tmp_path: Path) -> None:
             "right_items": ["需补充更多行业图标", "持续扩充图谱模板"],
         },
     }
-    for tid in ("emerald-green", "forest-pine", "navy-slate", "cobalt-tech", "red-annual-report"):
+    for tid in ("emerald-green", "forest-pine", "navy-slate", "cobalt-tech", "red-annual-report", "steel-indigo", "sky-internet-blue"):
         r_mix = compose_page(tid, mix_all_spec, mix_all_content, str(tmp_path / f"mix_{tid}.pptx"))
         assert r_mix.qa_report and r_mix.qa_report.passed
+
+    # 5. Cross-theme mix combining new logic chart (C32) + pros/cons split (C24) across batch2 & classic themes
+    mix_logic_spec = compose_layout_spec(
+        layout_id="L95_cross_logic_mix",
+        name="跨域逻辑金字塔+优劣势混搭",
+        include_header=True,
+        header_params={"variant": "left_bar"},
+        rows=[
+            [
+                {"key": "pyramid", "component": "C32_pyramid_layers", "weight": 0.56},
+                {"key": "swot", "component": "C24_pros_cons_split", "weight": 0.44},
+            ]
+        ],
+    )
+    mix_logic_content = {
+        "header": {"badge": "Cross-Theme Remix", "title": "五层架构金字塔与收益对照自由组合"},
+        "pyramid": {
+            "layers": [
+                {"title": "战略顶层", "note": "统一顶层目标与评估准绳。"},
+                {"title": "生态协作", "note": "开放标准接口连接多方节点。"},
+                {"title": "场景应用", "note": "高频业务链路快速拼装交付。"},
+                {"title": "通用中台", "note": "沉淀原子组件与质量校验器。"},
+                {"title": "基础底座", "note": "稳定存储与结构化治理底座。"},
+            ]
+        },
+        "swot": {
+            "left_header": "核心收益",
+            "right_header": "落地约束",
+            "left_items": ["主题色一键切换", "布局比例自由编排"],
+            "right_items": ["控制单页文案上限", "保持结构语义纯粹"],
+        },
+    }
+    for tid in ("steel-indigo", "sky-internet-blue", "red-annual-report"):
+        r_logic = compose_page(tid, mix_logic_spec, mix_logic_content, str(tmp_path / f"mix_logic_{tid}.pptx"))
+        assert r_logic.qa_report and r_logic.qa_report.passed
+        assert not r_logic.text_overflows

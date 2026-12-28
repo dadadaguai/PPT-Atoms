@@ -217,6 +217,48 @@
       "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
       "render_fn": "vertical_timeline",
       "thumbnail": "components/thumbnails/C31_vertical_timeline.png"
+    },
+    {
+      "id": "C32_pyramid_layers",
+      "name": "多层金字塔与说明对齐组",
+      "tags": ["金字塔", "层级", "结构图", "逻辑图", "汇报"],
+      "render_fn": "pyramid_layers",
+      "thumbnail": "components/thumbnails/C32_pyramid_layers.png"
+    },
+    {
+      "id": "C33_concentric_rings",
+      "name": "同心圆环与辐射节点组",
+      "tags": ["同心圆", "圈层", "辐射", "核心逻辑", "汇报"],
+      "render_fn": "concentric_rings",
+      "thumbnail": "components/thumbnails/C33_concentric_rings.png"
+    },
+    {
+      "id": "C34_venn_intersection",
+      "name": "双核维恩交集对比组",
+      "tags": ["维恩图", "交集", "协同", "双核", "对比", "汇报"],
+      "render_fn": "venn_intersection",
+      "thumbnail": "components/thumbnails/C34_venn_intersection.png"
+    },
+    {
+      "id": "C35_lifecycle_stages",
+      "name": "多阶段生命周期柱卡组",
+      "tags": ["生命周期", "阶段演进", "柱状阶梯", "规划", "汇报"],
+      "render_fn": "lifecycle_stages",
+      "thumbnail": "components/thumbnails/C35_lifecycle_stages.png"
+    },
+    {
+      "id": "C36_funnel_conversion",
+      "name": "漏斗转化链路流程组",
+      "tags": ["转化", "漏斗", "流程图", "用户旅程", "汇报"],
+      "render_fn": "funnel_conversion",
+      "thumbnail": "components/thumbnails/C36_funnel_conversion.png"
+    },
+    {
+      "id": "C37_hub_mindmap",
+      "name": "树状逻辑拆解导图组",
+      "tags": ["树状导图", "因果拆解", "思维导图", "逻辑图", "汇报"],
+      "render_fn": "hub_mindmap",
+      "thumbnail": "components/thumbnails/C37_hub_mindmap.png"
     }
   ]
 }

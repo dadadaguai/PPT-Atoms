@@ -1,0 +1,109 @@
+{
+  "theme_id": "sky-internet-blue",
+  "pages": [
+    {
+      "layout_id": "L44_funnel_conversion_page",
+      "content": {
+        "header": { "badge": "Conversion Funnel & Channel Flow", "title": "多渠道流量聚合与私域转化链路" },
+        "funnel": {
+          "sources": ["渠道入口 A", "渠道入口 B", "工具触点 C", "内容矩阵 D"],
+          "hub": "中台\n聚合池",
+          "actions": [
+            { "title": "动作一：高效触达", "body": "围绕核心场景建立统一传递路径，提升首次转化意愿。" },
+            { "title": "动作二：精细运营", "body": "基于分层标签实施差异化承接策略，强化持续活跃度。" },
+            { "title": "动作三：闭环裂变", "body": "构建激励反馈机制，推动高价值样本持续扩散。" }
+          ],
+          "targets": ["核心指标 A", "留存指标 B", "复购指标 C"]
+        }
+      }
+    },
+    {
+      "layout_id": "L41_concentric_rings_page",
+      "content": {
+        "header": { "badge": "Concentric Architecture", "title": "系统核心能力与外围辐射图谱" },
+        "rings": {
+          "core": "核心\n底座",
+          "mid_ring": "协同支撑环",
+          "nodes": [
+            { "title": "模块 01", "desc": "自动化接入" },
+            { "title": "模块 02", "desc": "智能分发" },
+            { "title": "模块 03", "desc": "风险监控" },
+            { "title": "模块 04", "desc": "资产沉淀" },
+            { "title": "模块 05", "desc": "统一门户" },
+            { "title": "模块 06", "desc": "开放接口" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L43_lifecycle_stages_page",
+      "content": {
+        "header": { "badge": "Lifecycle Stages", "title": "全生命周期五阶段演进框架" },
+        "lifecycle": {
+          "stages": [
+            { "code": "A", "title": "探索期", "body": "完成种子样本验证与核心痛点梳理，确立最小可行路径。", "phase": "启动阶段" },
+            { "code": "B", "title": "建设期", "body": "补齐标准组件与自动化流水线，提升交付效率与一致性。", "phase": "成长阶段" },
+            { "code": "C", "title": "扩张期", "body": "打通多场景跨部门复用链路，关键规模指标快速增长。", "phase": "扩张阶段" },
+            { "code": "D", "title": "成熟期", "body": "形成高稳定性标准规范与长效运营机制，持续降本增效。", "phase": "稳态阶段" },
+            { "code": "E", "title": "迭代期", "body": "识别边际瓶颈并孵化下一代架构能力，开启新一轮跃迁。", "phase": "升级阶段" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L40_pyramid_layers_page",
+      "content": {
+        "header": { "badge": "Hierarchical Strategy Pyramid", "title": "五级价值分层与策略映射模型" },
+        "pyramid": {
+          "layers": [
+            { "title": "顶层：战略引领", "note": "明确长期演进愿景与行业定位，牵引全栈能力持续升级。" },
+            { "title": "四层：生态协同", "note": "连接上下游合作伙伴，构建开放共赢的标准化接口体系。" },
+            { "title": "三层：场景赋能", "note": "针对高频业务痛点提供开箱即用的高密度解决方案。" },
+            { "title": "二层：能力中台", "note": "沉淀可复用原子组件、校验引擎与自动化流水线。" },
+            { "title": "底层：数据基座", "note": "确保全链路结构化数据规范、可追溯与高可靠性。" }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L42_venn_intersection_page",
+      "content": {
+        "header": { "badge": "Synergy & Intersection", "title": "双轮驱动与核心协同交集模型" },
+        "venn": {
+          "left": {
+            "title": "能力侧\n资源输出",
+            "points": ["标准化组件沉淀与自动化质量保障。", "降低重复建设成本并提升整体一致性。"]
+          },
+          "right": {
+            "title": "场景侧\n需求牵引",
+            "points": ["围绕真实高频场景快速迭代演进。", "持续反馈优化规则与参数配置基线。"]
+          },
+          "center": "双向赋能\n共赢闭环"
+        }
+      }
+    },
+    {
+      "layout_id": "L45_hub_mindmap_page",
+      "content": {
+        "header": { "badge": "Logic Tree Decomposition", "title": "复杂问题树状拆解与对策映射" },
+        "mindmap": {
+          "root": "转化与体验\n综合提升",
+          "branches": [
+            {
+              "title": "结构优先级梳理",
+              "leaves": ["明确核心路径与主次层级", "减少冗余信息干扰"]
+            },
+            {
+              "title": "表达与层级优化",
+              "leaves": ["增强关键指标视觉对比度", "统一规范标签与说明口径"]
+            },
+            {
+              "title": "闭环反馈机制",
+              "leaves": ["建立自动化边界异常检测", "沉淀可复用模板库"]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

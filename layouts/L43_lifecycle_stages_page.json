@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "L43_lifecycle_stages_page",
+  "name": "竖条页眉+多阶段生命周期柱卡页",
+  "tags": ["生命周期", "阶段演进", "柱状阶梯", "规划", "汇报"],
+  "components_used": ["C05_section_header", "C35_lifecycle_stages"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.110,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+    },
+    "lifecycle": {
+      "x": 0.0,
+      "y": 0.150,
+      "w": 1.0,
+      "h": 0.850,
+      "component": "C35_lifecycle_stages",
+      "content_key": "lifecycle"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "lifecycle"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["title"] },
+      "lifecycle": {
+        "type": "object",
+        "required": ["stages"],
+        "properties": { "stages": { "type": "array", "minItems": 3, "maxItems": 6 } }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 25, "note": "5阶段设计引导柱卡" },
+    { "file": "sky-internet-blue-template.pptx", "page": 27, "note": "A-E生命周期全流程" }
+  ]
+}

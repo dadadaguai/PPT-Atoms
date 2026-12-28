@@ -273,6 +273,48 @@
       "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
       "components_used": ["C05_section_header", "C31_vertical_timeline"],
       "thumbnail": "layouts/thumbnails/L39_vertical_timeline.png"
+    },
+    {
+      "id": "L40_pyramid_layers_page",
+      "name": "竖条页眉+多层金字塔与说明页",
+      "tags": ["金字塔", "层级", "结构图", "策略", "汇报"],
+      "components_used": ["C05_section_header", "C32_pyramid_layers"],
+      "thumbnail": "layouts/thumbnails/L40_pyramid_layers_page.png"
+    },
+    {
+      "id": "L41_concentric_rings_page",
+      "name": "竖条页眉+同心圆环辐射图页",
+      "tags": ["同心圆", "圈层", "辐射", "核心逻辑", "汇报"],
+      "components_used": ["C05_section_header", "C33_concentric_rings"],
+      "thumbnail": "layouts/thumbnails/L41_concentric_rings_page.png"
+    },
+    {
+      "id": "L42_venn_intersection_page",
+      "name": "竖条页眉+双核维恩交集对比页",
+      "tags": ["维恩图", "交集", "协同", "双核", "汇报"],
+      "components_used": ["C05_section_header", "C34_venn_intersection"],
+      "thumbnail": "layouts/thumbnails/L42_venn_intersection_page.png"
+    },
+    {
+      "id": "L43_lifecycle_stages_page",
+      "name": "竖条页眉+多阶段生命周期柱卡页",
+      "tags": ["生命周期", "阶段演进", "柱状阶梯", "规划", "汇报"],
+      "components_used": ["C05_section_header", "C35_lifecycle_stages"],
+      "thumbnail": "layouts/thumbnails/L43_lifecycle_stages_page.png"
+    },
+    {
+      "id": "L44_funnel_conversion_page",
+      "name": "竖条页眉+漏斗转化链路页",
+      "tags": ["转化", "漏斗", "流程图", "用户旅程", "汇报"],
+      "components_used": ["C05_section_header", "C36_funnel_conversion"],
+      "thumbnail": "layouts/thumbnails/L44_funnel_conversion_page.png"
+    },
+    {
+      "id": "L45_hub_mindmap_page",
+      "name": "竖条页眉+树状逻辑拆解导图页",
+      "tags": ["树状导图", "因果拆解", "思维导图", "逻辑图", "汇报"],
+      "components_used": ["C05_section_header", "C37_hub_mindmap"],
+      "thumbnail": "layouts/thumbnails/L45_hub_mindmap_page.png"
     }
   ]
 }

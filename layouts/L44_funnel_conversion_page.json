@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "L44_funnel_conversion_page",
+  "name": "竖条页眉+漏斗转化链路页",
+  "tags": ["转化", "漏斗", "流程图", "用户旅程", "汇报"],
+  "components_used": ["C05_section_header", "C36_funnel_conversion"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.110,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+    },
+    "funnel": {
+      "x": 0.0,
+      "y": 0.150,
+      "w": 1.0,
+      "h": 0.850,
+      "component": "C36_funnel_conversion",
+      "content_key": "funnel"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "funnel"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["title"] },
+      "funnel": {
+        "type": "object",
+        "required": ["sources", "hub", "actions", "targets"]
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 3, "note": "来源渠道->聚合池->核心动作->结果沉淀" }
+  ]
+}

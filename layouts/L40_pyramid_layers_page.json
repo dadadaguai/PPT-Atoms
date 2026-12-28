@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "L40_pyramid_layers_page",
+  "name": "竖条页眉+多层金字塔与说明页",
+  "tags": ["金字塔", "层级", "结构图", "策略", "汇报"],
+  "components_used": ["C05_section_header", "C32_pyramid_layers"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.110,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+    },
+    "pyramid": {
+      "x": 0.0,
+      "y": 0.150,
+      "w": 1.0,
+      "h": 0.850,
+      "component": "C32_pyramid_layers",
+      "content_key": "pyramid"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "pyramid"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["title"] },
+      "pyramid": {
+        "type": "object",
+        "required": ["layers"],
+        "properties": { "layers": { "type": "array", "minItems": 3, "maxItems": 6 } }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 26, "note": "5层需求金字塔与右侧说明" },
+    { "file": "sky-internet-blue-template.pptx", "page": 62, "note": "4层策略金字塔与场景说明" }
+  ]
+}

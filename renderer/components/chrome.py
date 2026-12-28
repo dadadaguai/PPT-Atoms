@@ -28,7 +28,64 @@ def render_section_header(
     pill_h = min(0.46, box["h"] * 0.68)
     pill_y = box["y"] + 0.02
 
-    if variant == "full_bar":
+    if variant == "left_bar":
+        bar_w = 0.09
+        subtitle = slot_data.get("subtitle") or badge
+        has_sub = bool(subtitle)
+        bar_h = min(0.58 if has_sub else 0.46, max(0.36, box["h"] - 0.04))
+        painter.shape(
+            "rect",
+            box["x"],
+            box["y"] + 0.02,
+            bar_w,
+            bar_h,
+            fill=params.get("badge_fill", "main"),
+            name="header_left_bar",
+            background=True,
+        )
+        title_h = min(0.38, box["h"] * 0.58) if has_sub else min(0.52, box["h"])
+        painter.text(
+            box["x"] + bar_w + 0.14,
+            box["y"] - 0.02,
+            box["w"] - bar_w - 0.14,
+            title_h,
+            title,
+            size=params.get("title_size", "title"),
+            color=params.get("title_color", "text_dark"),
+            font="display",
+            bold=True,
+            align="left",
+            anchor="middle" if not has_sub else "top",
+            budget=budgets.get("title"),
+            slot="title",
+            name="header_title_text",
+        )
+        if has_sub:
+            sub_y = box["y"] + title_h
+            sub_h = max(0.22, box["h"] - title_h + 0.02)
+            sub_budget = budgets.get("subtitle") or {
+                "max_chars": 48,
+                "chars_per_line": 48,
+                "overflow_strategy": "shrink_font",
+                "min_font_size_pt": 9,
+            }
+            painter.text(
+                box["x"] + bar_w + 0.14,
+                sub_y,
+                box["w"] - bar_w - 0.14,
+                sub_h,
+                subtitle,
+                size="caption",
+                color="text_mid",
+                font="body",
+                bold=False,
+                align="left",
+                anchor="top",
+                budget=sub_budget,
+                slot="subtitle",
+                name="header_subtitle_text",
+            )
+    elif variant == "full_bar":
         canvas = theme["canvas"]
         cw = float(canvas["w_in"])
         bar_h = box["y"] + pill_h + 0.14

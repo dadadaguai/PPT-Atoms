@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "L42_venn_intersection_page",
+  "name": "竖条页眉+双核维恩交集对比页",
+  "tags": ["维恩图", "交集", "协同", "双核", "汇报"],
+  "components_used": ["C05_section_header", "C34_venn_intersection"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.110,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+    },
+    "venn": {
+      "x": 0.0,
+      "y": 0.150,
+      "w": 1.0,
+      "h": 0.850,
+      "component": "C34_venn_intersection",
+      "content_key": "venn"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "venn"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["title"] },
+      "venn": {
+        "type": "object",
+        "required": ["left", "right", "center"]
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 52, "note": "双主体交集共赢维恩图" },
+    { "file": "sky-internet-blue-template.pptx", "page": 70, "note": "交叉赋能维恩图" }
+  ]
+}

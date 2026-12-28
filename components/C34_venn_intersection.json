@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "C34_venn_intersection",
+  "name": "双核维恩交集对比组",
+  "tags": ["维恩图", "交集", "协同", "双核", "对比", "汇报"],
+  "render_fn": "venn_intersection",
+  "slots": ["left", "right", "center"],
+  "params": {},
+  "text_budget": {
+    "title": { "max_chars": 10, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "center": { "max_chars": 10, "chars_per_line": 6, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "points": { "max_chars": 64, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 52, "note": "双圆交集合作共赢模式" },
+    { "file": "sky-internet-blue-template.pptx", "page": 70, "note": "双主体交叉赋能维恩图" }
+  ]
+}

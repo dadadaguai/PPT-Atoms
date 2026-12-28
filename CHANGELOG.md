@@ -6,6 +6,20 @@
 
 ---
 
+## [0.9.0] - 2026-12-28
+
+### Added
+- **PPT-B（浅蓝互联网逻辑图表风模板）提炼与入库**：
+  - 新增通用商务浅蓝主题 `sky-internet-blue`（`themes/sky-internet-blue.json`）。
+  - 新增 6 个高复用逻辑图谱构件：`C32_pyramid_layers`、`C33_concentric_rings`、`C34_venn_intersection`、`C35_lifecycle_stages`、`C36_funnel_conversion`、`C37_hub_mindmap`（`renderer/components/logic_charts.py`）及缩略图。
+  - 新增 6 个通用版式：`L40_pyramid_layers_page`、`L41_concentric_rings_page`、`L42_venn_intersection_page`、`L43_lifecycle_stages_page`、`L44_funnel_conversion_page`、`L45_hub_mindmap_page` 及缩略图。
+  - 新增通用示例 `examples/demo_pB_content.json`、`examples/demo_pB.pptx` 与分析归档 `analysis/archive/sky-internet-blue-template_2026-12-28.md`。
+
+### Changed
+- 扩展 `C05_section_header`（`renderer/components/chrome.py`）支持 `variant="left_bar"`（左侧竖条页眉+副标题样式），并修复同心圆辐射线连接与防重叠边界。
+
+---
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C33_concentric_rings",
+  "name": "同心圆环与辐射节点组",
+  "tags": ["同心圆", "圈层", "辐射", "核心逻辑", "汇报"],
+  "render_fn": "concentric_rings",
+  "slots": ["core", "mid_ring", "nodes"],
+  "params": {},
+  "text_budget": {
+    "core": { "max_chars": 14, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "nodes": { "max_chars": 24, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+  },
+  "source_examples": [
+    { "file": "sky-internet-blue-template.pptx", "page": 17, "note": "中心圆核+环绕辐射节点卡片" },
+    { "file": "sky-internet-blue-template.pptx", "page": 76, "note": "多层同心圈层辐射分布图" }
+  ]
+}
