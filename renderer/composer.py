@@ -54,10 +54,48 @@ def search_components(tags: list[str] | None = None, match_all: bool = False) ->
     return [c for c in index.get("components", []) if _matches_tags(c, tags, match_all)]
 
 
-def search_layouts(tags: list[str] | None = None, match_all: bool = False) -> list[dict[str, Any]]:
+_MEDIA_HEAVY_COMPONENTS = {
+    "C18_progress_cards",
+    "C21_timeline_milestones",
+    "C23_exhibit_wall",
+    "C26_io_architecture",
+}
+
+
+def layout_has_media_slot(layout_id: str) -> bool:
+    """Return True if a layout relies on image/media slots (requires real image files)."""
+    layout = _load_json(LAYOUTS_DIR / f"{layout_id}.json")
+    if set(layout.get("components_used", [])) & _MEDIA_HEAVY_COMPONENTS:
+        return True
+    props = layout.get("content_schema", {}).get("properties", {})
+    for reg_schema in props.values():
+        if isinstance(reg_schema, dict):
+            req = reg_schema.get("required", [])
+            sub_props = reg_schema.get("properties", {})
+            if "media" in req or "media" in sub_props or "image" in sub_props:
+                return True
+    return False
+
+
+def search_layouts(
+    tags: list[str] | None = None,
+    match_all: bool = False,
+    *,
+    include_media: bool = True,
+) -> list[dict[str, Any]]:
     """Return layout entries matching any (or all) of `tags`."""
     index = _load_json(LAYOUTS_DIR / "index.json")
-    return [l for l in index.get("layouts", []) if _matches_tags(l, tags, match_all)]
+    items = []
+    for entry in index.get("layouts", []):
+        if not _matches_tags(entry, tags, match_all):
+            continue
+        has_media = entry.get("has_media_slot")
+        if has_media is None:
+            has_media = layout_has_media_slot(entry["id"])
+        if not include_media and has_media:
+            continue
+        items.append({**entry, "has_media_slot": bool(has_media)})
+    return items
 
 
 def compose_layout_spec(
@@ -144,6 +182,11 @@ def compose_layout_spec(
     if n_rows > 0:
         r_weights = row_weights if (row_weights and len(row_weights) == n_rows) else [1.0] * n_rows
         total_rw = sum(r_weights)
+        if n_rows > 1 and min(r_weights) / total_rw < (0.18 if n_rows <= 3 else 0.14):
+            raise ValueError(
+                f"compose_layout_spec row_weights {r_weights} produce an overly thin row; "
+                "keep row proportions visually balanced."
+            )
         usable_h = body_h - gap_y * (n_rows - 1)
 
         ry = cur_y
@@ -152,6 +195,11 @@ def compose_layout_spec(
             n_cols = len(row)
             c_weights = [float(col.get("weight", 1.0)) for col in row]
             total_cw = sum(c_weights)
+            if n_cols > 1 and min(c_weights) / total_cw < (0.18 if n_cols <= 3 else 0.14):
+                raise ValueError(
+                    f"compose_layout_spec column weights {c_weights} in row {ri} produce an overly narrow card; "
+                    "keep sibling column proportions visually balanced."
+                )
             usable_w = 1.0 - gap_x * (n_cols - 1)
 
             cx = 0.0
@@ -225,6 +273,8 @@ def compose_deck(
     theme_id: str,
     pages: list[dict[str, Any]],
     out_path: str,
+    *,
+    deck_style: dict[str, Any] | None = None,
 ) -> list[RenderResult]:
     """Render a mixed deck containing `layout_id` and/or `layout_spec` pages."""
-    return render_deck(theme_id, pages, None, out_path)
+    return render_deck(theme_id, pages, None, out_path, deck_style=deck_style)

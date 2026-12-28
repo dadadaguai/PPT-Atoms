@@ -146,15 +146,15 @@ def fit_text(
     warnings: list[str] = []
     truncated = False
 
-    if budget:
+    strategy = (budget or {}).get("overflow_strategy", "shrink_font")
+    if budget and strategy != "shrink_font":
         b_res = apply_text_budget(plain_text, budget, base_font_size_pt, slot_name=slot)
         working_text = b_res.text
         font_size = b_res.font_size_pt
         warnings.extend(b_res.warnings)
-        if budget.get("overflow_strategy") == "truncate_ellipsis" and b_res.overflowed:
+        if strategy == "truncate_ellipsis" and b_res.overflowed:
             truncated = True
 
-    strategy = (budget or {}).get("overflow_strategy", "shrink_font")
     min_pt = float((budget or {}).get("min_font_size_pt", max(8.0, base_font_size_pt * 0.65)))
     needed_h = _estimate_height_in(working_text, avail_w_in, font_size, line_spacing)
 
@@ -166,6 +166,10 @@ def fit_text(
             msg = f"[{slot}] geometry fit shrunk font from {base_font_size_pt}pt to {font_size}pt."
             if msg not in warnings:
                 warnings.append(msg)
+    elif budget and strategy == "shrink_font" and len(plain_text) > int(budget["max_chars"]):
+        warnings.append(
+            f"[{slot}] length {len(plain_text)} > max_chars {int(budget['max_chars'])}; fits box at {font_size}pt."
+        )
 
     fits = needed_h <= avail_h_in + 0.08
     return FitResult(

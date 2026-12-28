@@ -419,6 +419,7 @@ def render_toc_sidebar(
         budget=budgets.get("title"),
         slot="title",
         name="toc_sidebar_title",
+        role="display",
     )
 
     line_x = sb_w * 0.45
@@ -450,6 +451,7 @@ def render_toc_sidebar(
         budget=budgets.get("subtitle_en"),
         slot="subtitle_en",
         name="toc_sidebar_en",
+        role="display",
     )
 
     return {"warnings": []}
@@ -480,6 +482,14 @@ def render_toc_list(
     gap = (box["h"] - n * row_h) / max(n - 1, 1) if n > 1 else 0.0
     circle_d = row_h * 0.90
     pill_h = circle_d * 0.88
+    label_w = max(0.8, box["w"] - circle_d - 0.30)
+    uniform_item_pt = painter.uniform_font_size(
+        items,
+        label_w,
+        row_h,
+        size=params.get("item_size", "lead"),
+        budget=budgets.get("items"),
+    )
 
     for idx, label in enumerate(items):
         is_active = idx == active_idx
@@ -547,10 +557,10 @@ def render_toc_list(
         painter.text(
             box["x"] + circle_d + 0.20,
             ry,
-            max(0.8, box["w"] - circle_d - 0.30),
+            label_w,
             row_h,
             label,
-            size=params.get("item_size", "lead"),
+            size=uniform_item_pt,
             color=text_color,
             font="body",
             bold=is_active,
@@ -558,6 +568,7 @@ def render_toc_list(
             budget=budgets.get("items"),
             slot=f"item_{idx + 1}",
             name=f"toc_label_{idx + 1}",
+            group="toc_items",
         )
 
     return {"warnings": []}

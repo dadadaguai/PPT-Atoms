@@ -6,6 +6,21 @@
 
 ---
 
+## [0.12.0] - 2026-12-28
+
+### Added
+- **同组字号同步与 12–32pt 汇报可读性规范（`renderer/pptx_helpers.py`、`renderer/qa.py`）**：
+  - 在 `Painter` 新增 `uniform_font_size(...)` 与 `TextRecord` / `RegionRecord` 遥测，统一 `toc_list`、`badge_rows`、`numbered_callout_list`、`kpi_grid`、`timeline_milestones`、`arrow_pair_rows`、`pros_cons_split`、`chronicle_columns`、`chevron_banner_steps`、`gantt_bar_table`、`vertical_timeline`、`pyramid_layers`、`concentric_rings`、`lifecycle_stages` 等组件内同级兄弟元素的落盘字号，根治目录页与多栏卡片“一行大字一行小字”问题。
+  - 在 `qa.py` 新增内容字号区间检查（正文 12–32pt、同组字号差 `<= 1.5pt`）、大框空洞/头重脚轻检测（`< 22%` 警告、`< 15%` 严控）、兄弟列密度失衡检测（`>= 2.5x`）、假图占位泄漏检测，以及跨页 `run_deck_qa` 整套审计。
+- **整套页眉样式自动统一与比例护栏（`renderer/engine.py`、`renderer/composer.py`）**：
+  - `render_deck` / `compose_deck` 新增可选 `deck_style`（默认 `header_variant="auto"`，兼容任意主题的 `defaults.header_variant` 或自动对齐首张正文页样式，支持 `per_slide` 关闭），杜绝跨版式混搭导致页眉风格乱跳且绝不锁死单一主题。
+  - `compose_layout_spec` 新增行列权重比例护栏，防止同排多框出现极端瘦长/巨宽失衡。
+- **面向下游 AI 的 CLI 效率升级（`renderer/__main__.py`）**：
+  - 新增 `ppt-atoms catalog [--no-media]` 一键紧凑总览与无图版式过滤（`layout_has_media_slot`）。
+  - `search --all` 命中 0 条时自动附带 `fallback_or_matches`；`inspect` 自动附带来自 `examples/` 的可运行 `example_payload`；`render --strict` 输出完整 `deck_qa` 并接入最终自检阻断门禁。
+
+---
+
 ## [0.11.0] - 2026-12-28
 
 ### Changed

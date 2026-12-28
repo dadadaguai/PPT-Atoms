@@ -37,22 +37,28 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 
 2. **Recommended 5-step workflow (Progressive Disclosure — never load all JSONs at once)**:
    1. **Analyze material relationships first**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
-   2. **Search by tags**: discover matching theme palettes, components, and layouts:
+   2. **Discover catalog & search by tags**: get a compact overview of all available themes/components/layouts (use `--no-media` for pure-text/data decks so you never pick image-placeholder layouts):
       ```bash
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer catalog --no-media
       PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind themes --tags 蓝色 汇报 --all
       PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind components --tags 甘特图 金字塔 对比
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags 架构图 流程
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags 架构图 流程 --no-media
       ```
-   3. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, and `text_budget`:
+   3. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, `text_budget`, AND a verified runnable **`example_payload`**:
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
       PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --component C32_pyramid_layers
       ```
-   4. **Compose dense content & render** (either preset `layout_id`s or multi-component compound `compose_layout_spec` pages in a single `deck.json`):
+   4. **Compose dense content & render with unified deck style** (preset `layout_id`s and/or dynamic `compose_layout_spec` pages in one `deck.json`; `render` automatically unifies `section_header` style across the whole deck unless `--header-variant per_slide` is set):
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
       ```
-   5. **Verify QA output**: confirm `all_qa_passed: true` and `text_overflows: []` for every slide before returning the `.pptx` to the user. Keep generated output files in the user's workspace (never inside `SKILL_DIR` or `ATOMS_DIR`).
+   5. **Mandatory Final Self-Review Gate (最后一道自检判定)**: Inspect the JSON output of `render --strict` before delivering `.pptx`:
+      - Confirm `strict_qa_passed: true`, `all_qa_passed: true`, and `text_overflows: []`.
+      - Inspect `deck_qa.font_issues` (must be `[]`: every content slide stays within **12–32pt** and sibling items share uniform font sizes).
+      - Inspect `deck_qa.hollow_regions`, `deck_qa.severe_hollow_regions`, and `deck_qa.imbalanced_siblings`: if ANY large content card has low text fill (`< 22%`) or one sibling column is much emptier than its neighbors ("头重脚轻 / 大框太空"), **revise content density or swap to a tighter layout and re-render** before returning the deck.
+      - Inspect `deck_qa.header_inconsistency` and `deck_qa.placeholder_leaks` (pure-text decks must have zero dashed missing-image placeholders).
+      - Keep generated output files in the user's workspace (never inside `SKILL_DIR` or `ATOMS_DIR`).
 
 ---
 
@@ -75,10 +81,11 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 6. **Logical Rigor & Material-Relationship Mapping (逻辑通顺与材料关联分析)**:
    - **Match structure to true logic**: Analyze how facts relate *before* selecting components—use trees/pyramids (`C09`, `C32`, `C37`) for hierarchy/decomposition, arrow/comparison/split modules (`C10`, `C22`, `C24`) for contrast or problem-to-action pairs, timelines/Gantts/stages (`C17`, `C30`, `C31`, `C35`) for phasing, I/O/funnels (`C26`, `C27`, `C36`) for workflows, and radial/Venn (`C29`, `C33`, `C34`) for core-satellite synergy.
    - **Close the reasoning loop on every slide & across the deck**: Header states the page's core claim, lead synthesizes the takeaway, body proves it through structured evidence, and the bottom conclusion bar anchors the next step or implication. Across slides, preserve clear narrative flow rather than disconnected fact dumps.
-7. **Deck-Wide Style Consistency & Image Discipline (全套统一性与无图避坑)**:
-   - **Lock one header style per deck**: Pick a single `C05_section_header` `variant` (`full_bar`, `pill`, `open_numeral`, or `left_bar`) for all content slides in a presentation—never mix header styles across content pages.
-   - **Never use image-slot components without real images**: Unless real local `.png`/`.jpg` paths exist (`path`), avoid figure/image-heavy layouts (`C13`–`C15`, `C18` photo cards, `C11` figure slots, `panel_card.media`, `C26.process_media`); choose pure structural/data components (`C07` text mode, `C09`, `C10`, `C12`, `C16`, `C17`, `C20`–`C37`, `C35_lifecycle_stages`).
-   - **Prevent narrow-column wrap fragmentation & orphan lines**: In 4–5 narrow columns, write crisp, dense bullets sized for narrow width without leaving the lower 40% blank; keep `C08_tag_conclusion_bar` takeaways concise (`<= 38` Chinese chars) so a single trailing character never wraps onto line 2.
+7. **Deck-Wide Style Consistency, 12–32pt Readability & Image Discipline (全套统一、12–32pt 字号与无图避坑)**:
+   - **Lock one header style per deck**: `render_deck` / `compose_deck` automatically unifies `C05_section_header` across all content slides (override optionally via `deck_style: {"header_variant": "full_bar" | "pill" | "open_numeral" | "left_bar"}`). Never mix multiple theme palettes or inconsistent module header styles inside one deck.
+   - **Enforce 12–32pt presentation typography**: Keep all content-slide readable text in **12–32pt** (body/bullets/tables `12–18pt`, slide titles `24–32pt`; only cover heroes and KPI big numerals exceed 32pt). Sibling items in the same list/table/row must share uniform font sizes—never ship shrunk `9–10pt` text.
+   - **Never use image-slot components without real images**: Use `catalog --no-media` or `search --kind layouts --no-media` for pure-text/data decks; avoid figure/image-heavy layouts unless actual local `.png`/`.jpg` paths exist.
+   - **Harmonize multi-box proportions & prevent orphan lines**: Keep sibling columns/rows visually balanced in width and height (never pair a huge box with a sliver), fill narrow columns cleanly, and keep `C08_tag_conclusion_bar` takeaways concise (`<= 38` Chinese chars).
 
 ---
 

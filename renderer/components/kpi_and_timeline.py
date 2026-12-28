@@ -84,6 +84,22 @@ def render_kpi_grid(
     cw = (avail_w - gap_x * (cols - 1)) / cols
     ch = (avail_h - gap_y * (rows - 1)) / rows
 
+    val_h_all = ch * 0.56
+    uniform_val_pt = painter.uniform_font_size(
+        [str(m.get("value", "")) for m in metrics],
+        cw - 0.08,
+        val_h_all - 0.04,
+        size=params.get("value_size", "lead"),
+        budget=budgets.get("value"),
+    )
+    uniform_lbl_pt = painter.uniform_font_size(
+        [str(m.get("label", "")) for m in metrics],
+        cw - 0.08,
+        ch - val_h_all - 0.02,
+        size="caption",
+        budget=budgets.get("label"),
+    )
+
     for idx, m in enumerate(metrics):
         r, c = divmod(idx, cols)
         mx = box["x"] + pad_x + c * (cw + gap_x)
@@ -108,7 +124,7 @@ def render_kpi_grid(
             cw - 0.08,
             val_h - 0.04,
             str(m.get("value", "")),
-            size=params.get("value_size", "lead"),
+            size=uniform_val_pt,
             color="warn" if m.get("highlight", False) else "main",
             font="numeral",
             bold=True,
@@ -116,6 +132,8 @@ def render_kpi_grid(
             budget=budgets.get("value"),
             slot=f"value_{idx + 1}",
             name=f"kpi_val_{idx + 1}",
+            group="kpi_values",
+            role="numeral",
         )
         painter.text(
             mx + 0.04,
@@ -123,7 +141,7 @@ def render_kpi_grid(
             cw - 0.08,
             ch - val_h - 0.02,
             str(m.get("label", "")),
-            size="caption",
+            size=uniform_lbl_pt,
             color="text_dark",
             font="body",
             bold=True,
@@ -131,6 +149,8 @@ def render_kpi_grid(
             budget=budgets.get("label"),
             slot=f"label_{idx + 1}",
             name=f"kpi_lbl_{idx + 1}",
+            group="kpi_labels",
+            role="micro",
         )
 
     return {"warnings": []}
@@ -159,6 +179,12 @@ def render_timeline_milestones(
         img_h = body_h * 0.54
         year_h = 0.36
         title_h = max(0.45, body_h - img_h - year_h - 0.24)
+        uniform_yr_pt = painter.uniform_font_size(
+            [ms.get("period", "") for ms in milestones], col_w - 0.12, year_h, size="body", budget=budgets.get("period")
+        )
+        uniform_ttl_pt = painter.uniform_font_size(
+            [ms.get("title", "") for ms in milestones], col_w - 0.16, title_h - 0.08, size="body", budget=budgets.get("title")
+        )
 
         for idx, ms in enumerate(milestones):
             mx = box["x"] + idx * (col_w + gap)
@@ -174,24 +200,27 @@ def render_timeline_milestones(
             )
             yy = box["y"] + img_h + 0.10
             painter.shape("rect", mx, yy, col_w, year_h, fill="bg_tint", line="light", line_w=0.5, name=f"tm_yr_bg_{idx + 1}", background=True)
-            painter.text(mx + 0.06, yy, col_w - 0.12, year_h, ms.get("period", ""), size="body", color="main", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"tm_yr_txt_{idx + 1}")
+            painter.text(mx + 0.06, yy, col_w - 0.12, year_h, ms.get("period", ""), size=uniform_yr_pt, color="main", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"tm_yr_txt_{idx + 1}", group="tm_periods")
 
             if idx < n - 1:
                 painter.shape("triangle", mx + col_w + 0.04, yy + 0.08, 0.16, 0.20, fill="main", rotation=90, name=f"tm_arr_{idx + 1}", background=True)
 
             ty = yy + year_h + 0.10
             painter.shape("round", mx, ty, col_w, title_h, fill="white", line="main", line_w=0.75, radius=0.14, name=f"tm_ttl_bg_{idx + 1}", background=True)
-            painter.text(mx + 0.08, ty + 0.04, col_w - 0.16, title_h - 0.08, ms.get("title", ""), size="body", color="text_dark", font="body", bold=True, align="center", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"tm_ttl_txt_{idx + 1}")
+            painter.text(mx + 0.08, ty + 0.04, col_w - 0.16, title_h - 0.08, ms.get("title", ""), size=uniform_ttl_pt, color="text_dark", font="body", bold=True, align="center", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"tm_ttl_txt_{idx + 1}", group="tm_titles")
 
     if kpis:
         ky = box["y"] + box["h"] - kpi_h
         nk = len(kpis)
         kgap = 0.22
         kw = (box["w"] - kgap * (nk - 1)) / nk
+        uniform_kpi_pt = painter.uniform_font_size(
+            kpis, kw - 0.24, kpi_h - 0.08, size="lead", budget=budgets.get("bottom_kpis")
+        )
         for idx, k in enumerate(kpis):
             kx = box["x"] + idx * (kw + kgap)
             painter.shape("round", kx, ky, kw, kpi_h, fill="main", radius=0.12, name=f"tm_kpi_bg_{idx + 1}", background=True)
-            painter.text(kx + 0.12, ky + 0.04, kw - 0.24, kpi_h - 0.08, k, size="lead", color="white", highlight="highlight_on_dark", font="display", bold=True, align="center", budget=budgets.get("bottom_kpis"), slot=f"kpi_{idx + 1}", name=f"tm_kpi_txt_{idx + 1}")
+            painter.text(kx + 0.12, ky + 0.04, kw - 0.24, kpi_h - 0.08, k, size=uniform_kpi_pt, color="white", highlight="highlight_on_dark", font="display", bold=True, align="center", budget=budgets.get("bottom_kpis"), slot=f"kpi_{idx + 1}", name=f"tm_kpi_txt_{idx + 1}", group="tm_kpis")
 
     return {"warnings": []}
 
@@ -216,6 +245,19 @@ def render_arrow_pair_rows(
     arrow_w = 0.56
     card_w = (box["w"] - arrow_w) / 2.0
 
+    all_titles, all_bodies, body_hs = [], [], []
+    for row in rows:
+        for col_key in ("left", "right"):
+            item = row.get(col_key, {})
+            ttl = item.get("title", "") if isinstance(item, dict) else ""
+            bdy = item.get("body", str(item)) if isinstance(item, dict) else str(item)
+            if ttl:
+                all_titles.append(ttl)
+            all_bodies.append(bdy)
+            body_hs.append(max(0.3, row_h - (0.50 if ttl else 0.14)))
+    uniform_ttl_pt = painter.uniform_font_size(all_titles, card_w - 0.28, 0.34, size="body", budget=budgets.get("title")) if all_titles else painter.size("body")
+    uniform_body_pt = painter.uniform_font_size(all_bodies, card_w - 0.28, body_hs, size="body", budget=budgets.get("body"))
+
     for idx, row in enumerate(rows):
         ry = box["y"] + idx * (row_h + gap_y)
         for side, col_key, fill_bg, title_col in [
@@ -230,9 +272,9 @@ def render_arrow_pair_rows(
             painter.shape("round", cx, ry, card_w, row_h, fill=fill_bg, line="border_muted", line_w=0.6, radius=0.05, name=f"apr_{col_key}_bg_{idx + 1}", background=True)
             cur_y = ry + 0.08
             if title:
-                painter.text(cx + 0.14, cur_y, card_w - 0.28, 0.34, title, size="body", color=title_col, font="display", bold=True, align="left", budget=budgets.get("title"), slot=f"{col_key}_title_{idx + 1}", name=f"apr_{col_key}_ttl_{idx + 1}")
+                painter.text(cx + 0.14, cur_y, card_w - 0.28, 0.34, title, size=uniform_ttl_pt, color=title_col, font="display", bold=True, align="left", budget=budgets.get("title"), slot=f"{col_key}_title_{idx + 1}", name=f"apr_{col_key}_ttl_{idx + 1}", group="apr_titles")
                 cur_y += 0.36
-            painter.text(cx + 0.14, cur_y, card_w - 0.28, max(0.3, ry + row_h - cur_y - 0.06), body, size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"{col_key}_body_{idx + 1}", name=f"apr_{col_key}_body_{idx + 1}")
+            painter.text(cx + 0.14, cur_y, card_w - 0.28, max(0.3, ry + row_h - cur_y - 0.06), body, size=uniform_body_pt, color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"{col_key}_body_{idx + 1}", name=f"apr_{col_key}_body_{idx + 1}", group="apr_bodies")
 
         ax = box["x"] + card_w + 0.10
         ay = ry + (row_h - 0.28) / 2.0
@@ -312,6 +354,23 @@ def render_pros_cons_split(
 
     body_y = box["y"] + hdr_h + 0.20
     body_h = box["h"] - hdr_h - 0.20
+    pill_w = min(1.85, side_w * 0.36)
+
+    all_pc_titles, all_pc_bodies, pc_body_ws, pc_body_hs = [], [], [], []
+    for side_items in (left_items, right_items):
+        if not side_items:
+            continue
+        ih_s = (body_h - 0.16 * (len(side_items) - 1)) / len(side_items)
+        for it in side_items:
+            ttl = it.get("title", "") if isinstance(it, dict) else ""
+            dsc = it.get("body", str(it)) if isinstance(it, dict) else str(it)
+            if ttl:
+                all_pc_titles.append(ttl)
+            all_pc_bodies.append(dsc)
+            pc_body_ws.append((side_w - pill_w - 0.18) if ttl else (side_w - 0.24))
+            pc_body_hs.append(ih_s - 0.08)
+    uniform_pc_ttl = painter.uniform_font_size(all_pc_titles, pill_w - 0.08, min(pc_body_hs or [0.5]) + 0.08, size="body", budget=budgets.get("title")) if all_pc_titles else painter.size("body")
+    uniform_pc_body = painter.uniform_font_size(all_pc_bodies, pc_body_ws, pc_body_hs, size="body", budget=budgets.get("body")) if all_pc_bodies else painter.size("body")
 
     def _draw_stack(sx: float, items: list[Any], is_left: bool) -> None:
         if not items:
@@ -319,7 +378,6 @@ def render_pros_cons_split(
         n = len(items)
         gap = 0.16
         ih = (body_h - gap * (n - 1)) / n
-        pill_w = min(1.85, side_w * 0.36)
         for idx, it in enumerate(items):
             iy = body_y + idx * (ih + gap)
             title = it.get("title", "") if isinstance(it, dict) else ""
@@ -328,11 +386,11 @@ def render_pros_cons_split(
             painter.shape("round", sx, iy, side_w, ih, fill="bg_tint" if is_left else "surface_light", line="light" if is_left else "border_muted", line_w=0.6, radius=0.05, name=f"pc_{'l' if is_left else 'r'}_bg_{idx + 1}", background=True)
             if title:
                 painter.shape("round", sx, iy, pill_w, ih, fill="main" if is_left else "deep", radius=0.05, name=f"pc_{'l' if is_left else 'r'}_pill_{idx + 1}", background=True)
-                painter.text(sx + 0.04, iy, pill_w - 0.08, ih, title, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"{'l' if is_left else 'r'}_title_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_ptxt_{idx + 1}")
+                painter.text(sx + 0.04, iy, pill_w - 0.08, ih, title, size=uniform_pc_ttl, color="white", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"{'l' if is_left else 'r'}_title_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_ptxt_{idx + 1}", group="pc_titles")
                 dx, dw = sx + pill_w + 0.10, side_w - pill_w - 0.18
             else:
                 dx, dw = sx + 0.12, side_w - 0.24
-            painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size="body", color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}")
+            painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size=uniform_pc_body, color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}", group="pc_bodies")
 
     _draw_stack(box["x"], left_items, True)
     _draw_stack(rx, right_items, False)
@@ -366,10 +424,23 @@ def render_chronicle_columns(
     ftr_h = 0.46 if any(c.get("footer") for c in columns) else 0.0
     body_h = box["h"] - hdr_h - (ftr_h + 0.14 if ftr_h else 0.0) - 0.12
 
+    pts_items, pts_hs = [], []
+    for col in columns:
+        pts = col.get("points", [])
+        if pts:
+            pts_items.append(pts)
+            pts_hs.append((body_h - body_h * 0.44 - 0.26) if col.get("media") else (body_h - 0.20))
+    uniform_pts_pt = painter.uniform_font_size(
+        pts_items, col_w - 0.20, pts_hs, size="body", budget=budgets.get("body"), bullet="arrow", line_spacing=1.18
+    ) if pts_items else painter.size("body")
+    uniform_ftr_pt = painter.uniform_font_size(
+        [c["footer"] for c in columns if c.get("footer")], col_w - 0.16, ftr_h, size="caption", budget=budgets.get("footer")
+    ) if ftr_h else painter.size("caption")
+
     for idx, col in enumerate(columns):
         cx = box["x"] + idx * (col_w + gap)
         painter.shape("round", cx, box["y"], col_w, hdr_h, fill="main", radius=0.14, name=f"cc_hdr_bg_{idx + 1}", background=True)
-        painter.text(cx + 0.08, box["y"], col_w - 0.16, hdr_h, col.get("period", ""), size="pill", color="white", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"cc_hdr_txt_{idx + 1}")
+        painter.text(cx + 0.08, box["y"], col_w - 0.16, hdr_h, col.get("period", ""), size="pill", color="white", font="numeral", bold=True, align="center", budget=budgets.get("period"), slot=f"period_{idx + 1}", name=f"cc_hdr_txt_{idx + 1}", group="chronicle_headers")
 
         by = box["y"] + hdr_h + 0.12
         painter.shape("round", cx, by, col_w, body_h, fill="surface_light", line="border_muted", line_w=0.6, radius=0.04, name=f"cc_body_bg_{idx + 1}", background=True)
@@ -382,12 +453,12 @@ def render_chronicle_columns(
         else:
             py, ph = by + 0.10, body_h - 0.20
         if points:
-            painter.text(cx + 0.10, py, col_w - 0.20, ph, points, size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", bullet="arrow", line_spacing=1.18, budget=budgets.get("body"), slot=f"points_{idx + 1}", name=f"cc_pts_txt_{idx + 1}")
+            painter.text(cx + 0.10, py, col_w - 0.20, ph, points, size=uniform_pts_pt, color="text_dark", font="body", bold=False, align="left", anchor="top", bullet="arrow", line_spacing=1.18, budget=budgets.get("body"), slot=f"points_{idx + 1}", name=f"cc_pts_txt_{idx + 1}", group="chronicle_bodies")
 
         if ftr_h and col.get("footer"):
             fy = box["y"] + box["h"] - ftr_h
             painter.shape("round", cx, fy, col_w, ftr_h, fill="deep", radius=0.08, name=f"cc_ftr_bg_{idx + 1}", background=True)
-            painter.text(cx + 0.08, fy, col_w - 0.16, ftr_h, col["footer"], size="caption", color="white", font="body", bold=True, align="center", budget=budgets.get("footer"), slot=f"footer_{idx + 1}", name=f"cc_ftr_txt_{idx + 1}")
+            painter.text(cx + 0.08, fy, col_w - 0.16, ftr_h, col["footer"], size=uniform_ftr_pt, color="white", font="body", bold=True, align="center", budget=budgets.get("footer"), slot=f"footer_{idx + 1}", name=f"cc_ftr_txt_{idx + 1}", group="chronicle_footers", role="micro")
 
     return {"warnings": []}
 
@@ -482,6 +553,9 @@ def render_chevron_banner_steps(
     n = len(steps)
     arr_w = 0.28
     sw = (box["w"] - arr_w * (n - 1)) / n
+    uniform_step_pt = painter.uniform_font_size(
+        [str(st) for st in steps], sw - 0.16, box["h"] - 0.08, size="body", budget=budgets.get("steps")
+    )
     for idx, st in enumerate(steps):
         sx = box["x"] + idx * (sw + arr_w)
         is_last = idx == n - 1
@@ -504,10 +578,11 @@ def render_chevron_banner_steps(
             sw - 0.16,
             box["h"] - 0.08,
             str(st),
-            size="body",
+            size=uniform_step_pt,
             color="white" if is_last else "main",
             font="display",
             bold=True,
+            group="cbs_steps",
             align="center",
             budget=budgets.get("steps"),
             slot=f"step_{idx + 1}",

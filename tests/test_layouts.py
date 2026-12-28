@@ -449,5 +449,128 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
     )
     render_out = json.loads(capsys.readouterr().out)
     assert render_out["all_qa_passed"] is True
+    assert render_out["strict_qa_passed"] is True
     assert render_out["slides"] == 6
     assert out_pptx.exists()
+
+    # Catalog & --no-media filter + fallback search + inspect example_payload
+    assert cli_main(["catalog", "--kind", "layouts", "--no-media"]) == 0
+    cat_out = json.loads(capsys.readouterr().out)
+    assert len(cat_out["layouts"]) >= 20
+    assert all(not item["has_media_slot"] for item in cat_out["layouts"])
+
+    assert cli_main(["search", "--kind", "layouts", "--tags", "金字塔", "甘特图", "--all"]) == 0
+    fb_out = json.loads(capsys.readouterr().out)
+    assert fb_out["count"] == 0
+    assert len(fb_out.get("fallback_or_matches", [])) >= 1
+
+    assert cli_main(["inspect", "--component", "C20_kpi_grid"]) == 0
+    comp_inspect = json.loads(capsys.readouterr().out)
+    assert "example_payload" in comp_inspect and "metrics" in comp_inspect["example_payload"]
+
+
+def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
+    from pptx import Presentation
+    from renderer.qa import run_deck_qa
+
+    # 1. TOC with mixed short & long chapter titles must render ALL items at the exact same font size
+    toc_out = tmp_path / "toc_uniform.pptx"
+    toc_res = render_page(
+        "red-annual-report",
+        "L02_toc_sidebar",
+        {
+            "sidebar": {"title": "汇报目录", "subtitle_en": "CONTENTS"},
+            "toc": {
+                "active_index": 0,
+                "items": [
+                    "一、学习情况总结",
+                    "二、试用期核心工作完成情况：多平台全矩阵验证与工具沉淀复盘",
+                    "三、考核指标达成",
+                    "四、不足与改进方案",
+                    "五、后续重点规划",
+                ],
+            },
+        },
+        str(toc_out),
+    )
+    assert toc_res.qa_report and toc_res.qa_report.passed
+    assert not toc_res.qa_report.font_issues
+    prs = Presentation(str(toc_out))
+    item_pts = [
+        shp.text_frame.paragraphs[0].runs[0].font.size.pt
+        for shp in prs.slides[0].shapes
+        if shp.has_text_frame and shp.text_frame.text.startswith(("一、", "二、", "三、", "四、", "五、"))
+    ]
+    assert len(item_pts) == 5 and len(set(item_pts)) == 1 and item_pts[0] >= 12.0
+
+    # 2. Mixing layouts with different default header variants auto-unifies across any theme
+    p3 = _load_json(EXAMPLES_DIR / "demo_p3_content.json")["pages"]
+    pB = _load_json(EXAMPLES_DIR / "demo_pB_content.json")["pages"]
+    mixed_pages = [p3[0], p3[1], pB[3]]  # full_bar + open_numeral + left_bar
+    for tid in ("red-annual-report", "emerald-green", "sky-internet-blue"):
+        res_auto = compose_deck(tid, mixed_pages, str(tmp_path / f"unified_{tid}.pptx"))
+        dqa = run_deck_qa(res_auto)
+        assert dqa.passed
+        assert dqa.header_inconsistency is None
+        assert len(dqa.header_variants_used) == 1
+
+    # Explicit per_slide mode preserves individual headers and deck_qa flags inconsistency
+    res_per = compose_deck(
+        "red-annual-report",
+        mixed_pages,
+        str(tmp_path / "per_slide.pptx"),
+        deck_style={"header_variant": "per_slide"},
+    )
+    dqa_per = run_deck_qa(res_per)
+    assert len(dqa_per.header_variants_used) >= 2
+    assert dqa_per.header_inconsistency is not None
+
+
+def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
+    # 1. Extreme column imbalance rejected by compose_layout_spec
+    with pytest.raises(ValueError):
+        compose_layout_spec(
+            layout_id="L90_bad_ratio",
+            rows=[
+                [
+                    {"key": "a", "component": "C07_panel_card", "weight": 0.10},
+                    {"key": "b", "component": "C07_panel_card", "weight": 0.90},
+                ]
+            ],
+        )
+
+    # 2. Large half-page card with 1 short line triggers severe_hollow_regions & imbalanced_siblings
+    spec = compose_layout_spec(
+        layout_id="L91_hollow_probe",
+        include_header=True,
+        rows=[
+            [
+                {"key": "left", "component": "C07_panel_card", "weight": 0.5, "params": {"header_style": "solid"}},
+                {"key": "right", "component": "C07_panel_card", "weight": 0.5, "params": {"header_style": "solid"}},
+            ]
+        ],
+    )
+    res = compose_page(
+        "blue-academic",
+        spec,
+        {
+            "header": {"badge": "01", "title": "大框空洞与失衡自检验证"},
+            "left": {"header": "极空卡片", "points": ["只有一句话"]},
+            "right": {
+                "header": "高密度卡片",
+                "points": [
+                    "第一条详实技术机制与关键性能数据验证说明，涵盖多平台对照结果与稳定性评估。",
+                    "第二条完整工具链建设、自动化回归脚本沉淀与跨节点并发执行效率提升 3.2 倍。",
+                    "第三条针对边界异常、内存泄漏与依赖缺失的根因定位方法论与最小复现用例闭环。",
+                    "第四条阶段性交付物清单、里程碑节点达成情况以及下阶段演进路径与风控策略。",
+                    "第五条量化收益汇总：人工排查耗时下降 65%，核心指标达成率达到 120%。",
+                ],
+            },
+        },
+        str(tmp_path / "hollow.pptx"),
+    )
+    assert res.qa_report is not None
+    assert res.qa_report.passed  # geometric bounds/overlaps still clean
+    assert res.qa_report.severe_hollow_regions  # caught severe hollow box!
+    assert res.qa_report.imbalanced_siblings  # caught sibling imbalance!
+    assert res.qa_report.strict_passed is False

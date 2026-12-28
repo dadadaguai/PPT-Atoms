@@ -4,17 +4,23 @@ from .composer import (
     compose_deck,
     compose_layout_spec,
     compose_page,
+    layout_has_media_slot,
     search_components,
     search_layouts,
     search_themes,
 )
 from .engine import RenderResult, render_deck, render_page, render_page_from_spec
+from .qa import DeckQAReport, QAReport, run_deck_qa
 
 __all__ = [
     "RenderResult",
+    "QAReport",
+    "DeckQAReport",
+    "run_deck_qa",
     "render_page",
     "render_page_from_spec",
     "render_deck",
+    "layout_has_media_slot",
     "search_themes",
     "search_components",
     "search_layouts",

@@ -89,6 +89,7 @@ def render_banner_cover_hero(
             budget=budgets.get("emblem"),
             slot="emblem",
             name="cover_emblem_txt",
+            role="micro",
         )
 
     # Full-width horizontal gradient hero band
@@ -260,15 +261,36 @@ def render_numbered_callout_list(
     if not items:
         return {"warnings": []}
 
-    pad_y = 0.10
+    pad_y = 0.14 if box["h"] >= 3.0 else 0.10
     n = len(items)
     row_h = (box["h"] - 2 * pad_y) / n
-    badge_w, badge_h = 0.44, min(0.32, row_h * 0.65)
+    spacious = row_h >= 0.85
+    badge_w = 0.58 if spacious else 0.44
+    badge_h = min(0.44 if spacious else 0.32, row_h * 0.62)
+    badge_sz = "body" if spacious else "caption"
+    item_sz = params.get("item_size", "pill" if spacious else "body")
+    item_budget = budgets.get("items")
+    if spacious and item_budget:
+        item_budget = {
+            **item_budget,
+            "max_chars": max(int(item_budget["max_chars"]), 110),
+            "min_font_size_pt": max(12.0, float(item_budget.get("min_font_size_pt", 12.0))),
+        }
+    bx = box["x"] + (0.18 if spacious else 0.10)
+    txt_x = bx + badge_w + (0.18 if spacious else 0.14)
+    txt_w = max(0.5, box["x"] + box["w"] - txt_x - (0.20 if spacious else 0.14))
+    uniform_item_pt = painter.uniform_font_size(
+        items,
+        txt_w,
+        max(0.25, row_h - 0.08),
+        size=item_sz,
+        budget=item_budget,
+        line_spacing=1.20,
+    )
 
     for idx, text in enumerate(items):
         ry = box["y"] + pad_y + idx * row_h
         by = ry + (row_h - badge_h) / 2.0
-        bx = box["x"] + 0.10
         painter.shape(
             "round",
             bx,
@@ -287,7 +309,7 @@ def render_numbered_callout_list(
             badge_w,
             badge_h,
             f"{idx + 1:02d}",
-            size="caption",
+            size=badge_sz,
             color="white",
             font="numeral",
             bold=True,
@@ -295,21 +317,25 @@ def render_numbered_callout_list(
             budget=budgets.get("badge"),
             slot=f"badge_{idx + 1}",
             name=f"num_badge_txt_{idx + 1}",
+            group="num_badges",
+            role="body" if spacious else "micro",
         )
         painter.text(
-            bx + badge_w + 0.14,
-            ry + 0.02,
-            max(0.5, box["w"] - badge_w - 0.34),
-            max(0.25, row_h - 0.04),
+            txt_x,
+            ry + 0.04,
+            txt_w,
+            max(0.25, row_h - 0.08),
             text,
-            size=params.get("item_size", "body"),
+            size=uniform_item_pt,
             color="text_dark",
             font="body",
-            bold=True,
+            bold=not spacious,
             align="left",
-            budget=budgets.get("items"),
+            line_spacing=1.20,
+            budget=item_budget,
             slot=f"item_{idx + 1}",
             name=f"num_item_txt_{idx + 1}",
+            group="num_list_items",
         )
         if idx < n - 1:
             painter.line(
@@ -577,6 +603,7 @@ def render_gantt_timeline(
             budget=budgets.get("periods"),
             slot=f"per_super_{ci + 1}",
             name=f"gt_per_sup_{ci + 1}",
+            role="micro",
         )
         painter.text(
             cx + 0.04,
@@ -640,6 +667,7 @@ def render_gantt_timeline(
             budget=budgets.get("task_date"),
             slot=f"task_date_{ti + 1}",
             name=f"gt_task_dt_{ti + 1}",
+            role="micro",
         )
         painter.text(
             tx + 0.08,
@@ -656,6 +684,7 @@ def render_gantt_timeline(
             budget=budgets.get("task_title"),
             slot=f"task_title_{ti + 1}",
             name=f"gt_task_tt_{ti + 1}",
+            role="micro",
         )
 
     return {"warnings": []}
@@ -677,7 +706,7 @@ def render_progress_cards(
 
     hdr_h = min(0.96, box["h"] * 0.20)
     painter.shape("rect", box["x"], box["y"], box["w"], hdr_h, fill="main", name="pc_hdr_bg", background=True)
-    painter.text(box["x"] + 0.1, box["y"] + 0.10, box["w"] - 0.2, 0.28, super_lbl, size="caption", color="white", font="body", bold=True, align="center", budget=budgets.get("header"), slot="super_label", name="pc_sup_txt")
+    painter.text(box["x"] + 0.1, box["y"] + 0.10, box["w"] - 0.2, 0.28, super_lbl, size="caption", color="white", font="body", bold=True, align="center", budget=budgets.get("header"), slot="super_label", name="pc_sup_txt", role="micro")
     painter.text(box["x"] + 0.1, box["y"] + 0.40, box["w"] - 0.2, hdr_h - 0.46, hdr, size="pill", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot="header", name="pc_hdr_txt")
 
     if not items:
@@ -755,6 +784,7 @@ def render_progress_cards(
             budget=budgets.get("percent"),
             slot=f"percent_{idx + 1}",
             name=f"pc_pct_txt_{idx + 1}",
+            role="micro",
         )
 
     return {"warnings": []}

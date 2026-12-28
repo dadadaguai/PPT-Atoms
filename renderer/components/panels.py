@@ -37,6 +37,8 @@ def _draw_media_slot(
         is_placeholder = len(label.strip()) <= 18 and any(
             kw in label for kw in ("示意图", "配图", "图例", "图片", "Figure", "Diagram", "Chart")
         )
+        if is_placeholder:
+            painter.record_placeholder(label)
         painter.shape(
             "round",
             x,
@@ -66,6 +68,7 @@ def _draw_media_slot(
             budget=budget,
             slot=f"media_{idx + 1}",
             name=f"media_label_{idx + 1}",
+            role="micro" if is_placeholder else "body",
         )
 
     if caption:
@@ -84,6 +87,7 @@ def _draw_media_slot(
             budget=budget,
             slot=f"caption_{idx + 1}",
             name=f"media_cap_{idx + 1}",
+            role="micro",
         )
 
 
@@ -528,14 +532,36 @@ def render_badge_rows(
     else:
         badge_w = min(2.0, box["w"] * float(params.get("badge_w_ratio", 0.13)))
     badge_h = min(0.48, row_h * 0.62)
+    desc_x = box["x"] + pad_x + badge_w + 0.22
+    desc_w = max(0.5, box["x"] + box["w"] - pad_x - desc_x)
+    full_descs = [
+        f"{r.get('title', '')}：{r.get('description', '')}"
+        if r.get("title") and r.get("description")
+        else (r.get("title") or r.get("description", ""))
+        for r in rows
+    ]
+    uniform_badge_pt = painter.uniform_font_size(
+        [str(r.get("badge", "")) for r in rows],
+        badge_w - 0.08,
+        badge_h,
+        size=params.get("badge_size", "pill"),
+        budget=budgets.get("badge"),
+    )
+    uniform_desc_pt = painter.uniform_font_size(
+        full_descs,
+        desc_w,
+        max(0.32, row_h - 0.04),
+        size=params.get("desc_size", "pill"),
+        budget=budgets.get("description"),
+        line_spacing=1.22,
+    )
 
     for idx, row in enumerate(rows):
         ry = box["y"] + pad_y + idx * (row_h + gap)
         by = ry + (row_h - badge_h) / 2.0
         badge_txt = row.get("badge", "")
         title_txt = row.get("title", "")
-        desc_txt = row.get("description", "")
-        full_desc = f"{title_txt}：{desc_txt}" if title_txt and desc_txt else (title_txt or desc_txt)
+        full_desc = full_descs[idx]
 
         painter.shape(
             "round",
@@ -555,7 +581,7 @@ def render_badge_rows(
             badge_w - 0.08,
             badge_h,
             badge_txt,
-            size=params.get("badge_size", "pill"),
+            size=uniform_badge_pt,
             color="white",
             font="display",
             bold=True,
@@ -563,16 +589,16 @@ def render_badge_rows(
             budget=budgets.get("badge"),
             slot=f"badge_{idx + 1}",
             name=f"row_badge_txt_{idx + 1}",
+            group="badge_pills",
         )
 
-        desc_x = box["x"] + pad_x + badge_w + 0.22
         painter.text(
             desc_x,
             ry + 0.02,
-            max(0.5, box["x"] + box["w"] - pad_x - desc_x),
+            desc_w,
             max(0.32, row_h - 0.04),
             full_desc,
-            size=params.get("desc_size", "pill"),
+            size=uniform_desc_pt,
             color="text_dark",
             font="body",
             bold=not bool(title_txt and len(full_desc) > 28),
@@ -582,6 +608,7 @@ def render_badge_rows(
             budget=budgets.get("description"),
             slot=f"description_{idx + 1}",
             name=f"row_desc_txt_{idx + 1}",
+            group="badge_descriptions",
         )
 
         if idx < n - 1 and gap > 0.04:

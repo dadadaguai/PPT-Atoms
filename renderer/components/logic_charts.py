@@ -35,6 +35,13 @@ def render_pyramid_layers(
     layer_h = (box["h"] - gap_y * (n - 1)) / n
     min_w = pyr_w * 0.34
     fills = ["deep", "main", "mid", "light", "bg_tint"]
+    layer_titles = [l.get("title", "") if isinstance(l, dict) else str(l) for l in layers]
+    layer_widths = [min_w + (pyr_w - min_w) * ((i + 1) / n) - 0.16 for i in range(n)]
+    uniform_title_pt = painter.uniform_font_size(layer_titles, layer_widths, layer_h - 0.06, size="body", budget=budgets.get("title"))
+    nx_all = box["x"] + pyr_w + 0.38
+    nw_all = box["x"] + box["w"] - nx_all
+    layer_notes = [l.get("note", "") for l in layers if isinstance(l, dict) and l.get("note")]
+    uniform_note_pt = painter.uniform_font_size(layer_notes, nw_all - 0.24, layer_h - 0.08, size="body", budget=budgets.get("note")) if layer_notes else painter.size("body")
 
     for idx, layer in enumerate(layers):
         ly = box["y"] + idx * (layer_h + gap_y)
@@ -44,7 +51,7 @@ def render_pyramid_layers(
         fill_c = fills[min(idx, len(fills) - 1)]
         txt_c = "white" if fill_c in ("deep", "main", "mid") else "text_dark"
 
-        title = layer.get("title", "") if isinstance(layer, dict) else str(layer)
+        title = layer_titles[idx]
         painter.shape(
             "round",
             lx,
@@ -64,7 +71,7 @@ def render_pyramid_layers(
             lw - 0.16,
             layer_h - 0.06,
             title,
-            size="body",
+            size=uniform_title_pt,
             color=txt_c,
             font="display",
             bold=True,
@@ -72,11 +79,12 @@ def render_pyramid_layers(
             budget=budgets.get("title"),
             slot=f"layer_{idx + 1}",
             name=f"pyr_layer_txt_{idx + 1}",
+            group="pyr_titles",
         )
 
         if has_notes and isinstance(layer, dict) and layer.get("note"):
-            nx = box["x"] + pyr_w + 0.38
-            nw = box["x"] + box["w"] - nx
+            nx = nx_all
+            nw = nw_all
             painter.line(
                 lx + lw,
                 ly + layer_h / 2.0,
@@ -106,7 +114,7 @@ def render_pyramid_layers(
                 nw - 0.24,
                 layer_h - 0.08,
                 layer["note"],
-                size="body",
+                size=uniform_note_pt,
                 color="text_dark",
                 font="body",
                 bold=False,
@@ -114,6 +122,7 @@ def render_pyramid_layers(
                 budget=budgets.get("note"),
                 slot=f"note_{idx + 1}",
                 name=f"pyr_note_txt_{idx + 1}",
+                group="pyr_notes",
             )
 
     return {"warnings": []}
@@ -142,7 +151,7 @@ def render_concentric_rings(
     painter.shape("oval", cx - outer_d / 2.0, cy - outer_d / 2.0, outer_d, outer_d, fill="surface_light", line="light", line_w=1.2, dash="dash", name="ring_outer", background=True)
     painter.shape("oval", cx - mid_d / 2.0, cy - mid_d / 2.0, mid_d, mid_d, fill="bg_tint", line="mid", line_w=1.0, name="ring_mid", background=True)
     if mid_ring:
-        painter.text(cx - mid_d * 0.35, cy - mid_d * 0.45, mid_d * 0.70, 0.34, mid_ring, size="caption", color="main", font="display", bold=True, align="center", budget=budgets.get("core"), slot="mid_ring", name="ring_mid_txt")
+        painter.text(cx - mid_d * 0.35, cy - mid_d * 0.45, mid_d * 0.70, 0.34, mid_ring, size="body", color="main", font="display", bold=True, align="center", budget=budgets.get("core"), slot="mid_ring", name="ring_mid_txt")
 
     painter.shape("oval", cx - core_d / 2.0, cy - core_d / 2.0, core_d, core_d, fill="main", line="white", line_w=2.5, shadow={"color": "main", "alpha": 0.16, "blur_pt": 14, "dist_pt": 2}, name="ring_core", background=True)
     painter.text(cx - core_d * 0.42, cy - core_d * 0.32, core_d * 0.84, core_d * 0.64, core, size="pill", color="white", font="display", bold=True, align="center", budget=budgets.get("core"), slot="core", name="ring_core_txt")
@@ -153,13 +162,19 @@ def render_concentric_rings(
         nh = 0.72
         rad_x = max(outer_d / 2.0 + nw * 0.35, box["w"] * 0.37)
         rad_y = max(outer_d / 2.0 - 0.15, box["h"] * 0.39)
+        node_txts = [
+            f"{(nd.get('title', '') if isinstance(nd, dict) else str(nd))}\n{nd.get('desc', '')}"
+            if (isinstance(nd, dict) and nd.get("desc"))
+            else (nd.get("title", "") if isinstance(nd, dict) else str(nd))
+            for nd in nodes
+        ]
+        uniform_node_pt = painter.uniform_font_size(
+            node_txts, nw - 0.16, nh - 0.06, size="body", budget=budgets.get("nodes")
+        )
         for idx, node in enumerate(nodes):
             ang = -math.pi / 2.0 + (2.0 * math.pi * idx) / n
             nx = max(box["x"], min(box["x"] + box["w"] - nw, cx + math.cos(ang) * rad_x - nw / 2.0))
             ny = max(box["y"], min(box["y"] + box["h"] - nh, cy + math.sin(ang) * rad_y - nh / 2.0))
-            title = node.get("title", "") if isinstance(node, dict) else str(node)
-            desc = node.get("desc", "") if isinstance(node, dict) else ""
-
             ncx, ncy = nx + nw / 2.0, ny + nh / 2.0
             sx1 = cx + math.cos(ang) * (outer_d / 2.0)
             sy1 = cy + math.sin(ang) * (outer_d / 2.0)
@@ -172,8 +187,7 @@ def render_concentric_rings(
             if (sx2 - cx) * dx + (sy2 - cy) * dy > (sx1 - cx) * dx + (sy1 - cy) * dy:
                 painter.line(sx1, sy1, sx2, sy2, color="light", width_pt=0.9, dash="dash", name=f"ring_spoke_{idx + 1}")
             painter.shape("round", nx, ny, nw, nh, fill="white", line="main", line_w=0.8, radius=0.08, shadow={"color": "main", "alpha": 0.08, "blur_pt": 12, "dist_pt": 2}, name=f"ring_node_bg_{idx + 1}", background=True)
-            txt = f"{title}\n{desc}" if desc else title
-            painter.text(nx + 0.08, ny + 0.03, nw - 0.16, nh - 0.06, txt, size="caption" if desc else "body", color="main", font="body", bold=True, align="center", budget=budgets.get("nodes"), slot=f"node_{idx + 1}", name=f"ring_node_txt_{idx + 1}")
+            painter.text(nx + 0.08, ny + 0.03, nw - 0.16, nh - 0.06, node_txts[idx], size=uniform_node_pt, color="main", font="body", bold=True, align="center", budget=budgets.get("nodes"), slot=f"node_{idx + 1}", name=f"ring_node_txt_{idx + 1}", group="ring_nodes")
 
     return {"warnings": []}
 
@@ -242,6 +256,11 @@ def render_lifecycle_stages(
     footer_h = 0.44 if any(s.get("phase") for s in stages) else 0.0
     card_top = box["y"] + badge_d * 0.48
     card_h = box["h"] - badge_d * 0.48 - (footer_h + 0.14 if footer_h else 0.0)
+    ty_all = box["y"] + badge_d + 0.08
+    body_h_each = max(0.4, card_top + card_h - ty_all - 0.56)
+    uniform_lc_ttl = painter.uniform_font_size([s.get("title", "") for s in stages], cw - 0.16, 0.38, size="pill", budget=budgets.get("title"))
+    uniform_lc_body = painter.uniform_font_size([s.get("body", "") for s in stages], cw - 0.20, body_h_each, size="body", budget=budgets.get("body"), line_spacing=1.18)
+    uniform_lc_ph = painter.uniform_font_size([s["phase"] for s in stages if s.get("phase")], cw - 0.12, footer_h, size="caption", budget=budgets.get("phase")) if footer_h else painter.size("caption")
 
     for idx, st in enumerate(stages):
         cx = box["x"] + idx * (cw + gap)
@@ -249,17 +268,17 @@ def render_lifecycle_stages(
 
         bx = cx + (cw - badge_d) / 2.0
         painter.shape("oval", bx, box["y"], badge_d, badge_d, fill="main" if idx == n // 2 else "mid", line="white", line_w=2.0, name=f"lc_badge_bg_{idx + 1}", background=True)
-        painter.text(bx, box["y"], badge_d, badge_d, st.get("code", str(idx + 1)), size="pill", color="white", font="numeral", bold=True, align="center", budget=budgets.get("code"), slot=f"code_{idx + 1}", name=f"lc_badge_txt_{idx + 1}")
+        painter.text(bx, box["y"], badge_d, badge_d, st.get("code", str(idx + 1)), size="pill", color="white", font="numeral", bold=True, align="center", budget=budgets.get("code"), slot=f"code_{idx + 1}", name=f"lc_badge_txt_{idx + 1}", group="lc_codes")
 
-        ty = box["y"] + badge_d + 0.08
-        painter.text(cx + 0.08, ty, cw - 0.16, 0.38, st.get("title", ""), size="pill", color="main", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"lc_ttl_{idx + 1}")
+        ty = ty_all
+        painter.text(cx + 0.08, ty, cw - 0.16, 0.38, st.get("title", ""), size=uniform_lc_ttl, color="main", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"lc_ttl_{idx + 1}", group="lc_titles")
         painter.line(cx + 0.22, ty + 0.42, cx + cw - 0.22, ty + 0.42, color="light", width_pt=0.8, name=f"lc_div_{idx + 1}")
-        painter.text(cx + 0.10, ty + 0.48, cw - 0.20, max(0.4, card_top + card_h - ty - 0.56), st.get("body", ""), size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", line_spacing=1.18, budget=budgets.get("body"), slot=f"body_{idx + 1}", name=f"lc_body_{idx + 1}")
+        painter.text(cx + 0.10, ty + 0.48, cw - 0.20, body_h_each, st.get("body", ""), size=uniform_lc_body, color="text_dark", font="body", bold=False, align="left", anchor="top", line_spacing=1.18, budget=budgets.get("body"), slot=f"body_{idx + 1}", name=f"lc_body_{idx + 1}", group="lc_bodies")
 
         if footer_h and st.get("phase"):
             fy = box["y"] + box["h"] - footer_h
             painter.shape("round", cx, fy, cw, footer_h, fill="bg_tint", line="main", line_w=0.6, radius=0.08, name=f"lc_ph_bg_{idx + 1}", background=True)
-            painter.text(cx + 0.06, fy, cw - 0.12, footer_h, st["phase"], size="caption", color="main", font="display", bold=True, align="center", budget=budgets.get("phase"), slot=f"phase_{idx + 1}", name=f"lc_ph_txt_{idx + 1}")
+            painter.text(cx + 0.06, fy, cw - 0.12, footer_h, st["phase"], size=uniform_lc_ph, color="main", font="display", bold=True, align="center", budget=budgets.get("phase"), slot=f"phase_{idx + 1}", name=f"lc_ph_txt_{idx + 1}", group="lc_phases", role="micro")
 
     return {"warnings": []}
 

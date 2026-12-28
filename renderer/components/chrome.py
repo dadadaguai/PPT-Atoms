@@ -23,6 +23,7 @@ def render_section_header(
     badge = slot_data.get("badge", "1.1")
     title = slot_data.get("title", "")
     variant = params.get("variant", "pill")
+    painter.header_variant_used = variant
 
     pill_w = min(1.10, box["w"] * float(params.get("badge_w_ratio", 0.072)))
     pill_h = min(0.46, box["h"] * 0.68)
@@ -84,11 +85,13 @@ def render_section_header(
                 budget=sub_budget,
                 slot="subtitle",
                 name="header_subtitle_text",
+                role="micro",
             )
     elif variant == "full_bar":
         canvas = theme["canvas"]
         cw = float(canvas["w_in"])
         bar_h = box["y"] + pill_h + 0.14
+        short_badge = badge.strip() if (badge and len(badge.strip()) <= 6) else ""
         painter.shape(
             "rect",
             0.0,
@@ -104,7 +107,7 @@ def render_section_header(
             box["y"] - 0.02,
             box["w"],
             pill_h + 0.10,
-            f"{badge}  {title}".strip(),
+            f"{short_badge}  {title}".strip() if short_badge else title,
             size=params.get("title_size", "title"),
             color="white",
             font="display",
@@ -116,52 +119,56 @@ def render_section_header(
             name="header_title_text",
         )
     else:
-        if variant == "open_numeral":
-            painter.text(
-                box["x"],
-                box["y"] - 0.04,
-                pill_w,
-                pill_h + 0.14,
-                badge,
-                size=params.get("badge_size", "title"),
-                color=params.get("badge_fill", "main"),
-                font="numeral",
-                bold=True,
-                align="left",
-                budget=budgets.get("badge"),
-                slot="badge",
-                name="header_badge_text",
-            )
+        short_badge = badge.strip() if (badge and len(badge.strip()) <= 6) else ""
+        if short_badge:
+            if variant == "open_numeral":
+                painter.text(
+                    box["x"],
+                    box["y"] - 0.04,
+                    pill_w,
+                    pill_h + 0.14,
+                    short_badge,
+                    size=params.get("badge_size", "title"),
+                    color=params.get("badge_fill", "main"),
+                    font="numeral",
+                    bold=True,
+                    align="left",
+                    budget=budgets.get("badge"),
+                    slot="badge",
+                    name="header_badge_text",
+                )
+            else:
+                painter.shape(
+                    "round",
+                    box["x"],
+                    pill_y,
+                    pill_w,
+                    pill_h,
+                    fill=params.get("badge_fill", "main"),
+                    radius=0.5,
+                    name="header_badge_bg",
+                    background=True,
+                )
+                painter.text(
+                    box["x"],
+                    pill_y,
+                    pill_w,
+                    pill_h,
+                    short_badge,
+                    size=params.get("badge_size", "lead"),
+                    color="white",
+                    font="numeral",
+                    bold=True,
+                    align="center",
+                    budget=budgets.get("badge"),
+                    slot="badge",
+                    name="header_badge_text",
+                )
+            title_x = box["x"] + pill_w + 0.12
+            title_w = max(1.0, box["w"] - pill_w - 0.12)
         else:
-            painter.shape(
-                "round",
-                box["x"],
-                pill_y,
-                pill_w,
-                pill_h,
-                fill=params.get("badge_fill", "main"),
-                radius=0.5,
-                name="header_badge_bg",
-                background=True,
-            )
-            painter.text(
-                box["x"],
-                pill_y,
-                pill_w,
-                pill_h,
-                badge,
-                size=params.get("badge_size", "lead"),
-                color="white",
-                font="numeral",
-                bold=True,
-                align="center",
-                budget=budgets.get("badge"),
-                slot="badge",
-                name="header_badge_text",
-            )
-
-        title_x = box["x"] + pill_w + 0.12
-        title_w = max(1.0, box["w"] - pill_w - 0.12)
+            title_x = box["x"]
+            title_w = box["w"]
         painter.text(
             title_x,
             box["y"] - 0.03,

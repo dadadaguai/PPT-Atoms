@@ -19,7 +19,7 @@ from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
-from .qa import BBox
+from .qa import BBox, RegionRecord, TextRecord
 from .text_budget import FitResult, fit_text, strip_markup
 
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -80,10 +80,17 @@ class Painter:
         self.theme = theme
         self.colors_used: set[str] = set()
         self.shape_boxes: list[BBox] = []
+        self.text_records: list[TextRecord] = []
+        self.region_records: list[RegionRecord] = []
+        self.picture_regions: set[str] = set()
+        self.placeholder_leaks: list[str] = []
         self.warnings: list[str] = []
         self.text_overflows: list[str] = []
         self.shapes_added = 0
         self.current_region = ""
+        self.current_component_id = ""
+        self.current_render_fn = ""
+        self.header_variant_used: str | None = None
 
     # ------------------------------------------------------------------ theme
     def color(self, ref: str | None) -> str | None:
@@ -118,6 +125,63 @@ class Painter:
     def _record(self, name: str, x: float, y: float, w: float, h: float, background: bool = False) -> None:
         self.shapes_added += 1
         self.shape_boxes.append(BBox(f"{self.current_region}:{name}", x, y, w, h, is_background=background))
+
+    def record_region(self, name: str, component_id: str, render_fn: str, box: dict[str, float]) -> None:
+        self.region_records.append(
+            RegionRecord(
+                name=name,
+                component_id=component_id,
+                render_fn=render_fn,
+                x=float(box["x"]),
+                y=float(box["y"]),
+                w=float(box["w"]),
+                h=float(box["h"]),
+            )
+        )
+
+    def record_placeholder(self, note: str) -> None:
+        self.placeholder_leaks.append(f"{self.current_region}: {note}")
+
+    def uniform_font_size(
+        self,
+        items: Iterable[str | list[str]],
+        widths: float | Iterable[float],
+        heights: float | Iterable[float],
+        *,
+        size: Any = "body",
+        budget: dict | None = None,
+        line_spacing: float = 1.0,
+        inset: tuple[float, float] = (0.05, 0.03),
+        bullet: str | None = None,
+        numbered: bool = False,
+        min_floor_pt: float | None = None,
+    ) -> float:
+        """Pre-compute one consistent font size across sibling items so no item shrinks alone."""
+        item_list = list(items)
+        base_pt = self.size(size)
+        if not item_list:
+            return base_pt
+        w_list = [float(widths)] * len(item_list) if isinstance(widths, (int, float)) else [float(v) for v in widths]
+        h_list = [float(heights)] * len(item_list) if isinstance(heights, (int, float)) else [float(v) for v in heights]
+        ix, iy = inset
+        indent_in = 0.375 if bullet else 0.0
+        best_pt = base_pt
+        for idx, raw in enumerate(item_list):
+            paragraphs = [raw] if isinstance(raw, str) else list(raw)
+            paragraphs = [str(p) for p in paragraphs if p is not None]
+            if numbered:
+                marks = "①②③④⑤⑥⑦⑧⑨⑩"
+                paragraphs = [f"{marks[i] if i < len(marks) else str(i + 1)} {t}" for i, t in enumerate(paragraphs)]
+            plain = "\n".join(strip_markup(p) for p in paragraphs)
+            if not plain.strip():
+                continue
+            avail_w = max(0.05, w_list[min(idx, len(w_list) - 1)] - 2 * ix - indent_in)
+            avail_h = max(0.05, h_list[min(idx, len(h_list) - 1)] - 2 * iy)
+            fit = fit_text(plain, avail_w, avail_h, budget, base_pt, slot="uniform_probe", line_spacing=line_spacing)
+            best_pt = min(best_pt, fit.font_size_pt)
+        if min_floor_pt is not None:
+            best_pt = max(float(min_floor_pt), best_pt)
+        return round(best_pt * 2.0) / 2.0
 
     # ------------------------------------------------------------------ styling
     def _style(self, shape, fill=None, line=None, effect=None) -> None:
@@ -237,6 +301,7 @@ class Painter:
         except Exception:  # pragma: no cover - cropping is cosmetic
             pass
         self._record(name, x, y, w, h)
+        self.picture_regions.add(self.current_region)
         return True
 
     # -------------------------------------------------------------------- text
@@ -245,7 +310,7 @@ class Painter:
              anchor: str = "middle", highlight: str = "warn", accent: str = "main", bullet: str | None = None,
              numbered: bool = False, line_spacing: float = 1.0, inset: tuple[float, float] = (0.05, 0.03),
              budget: dict | None = None, slot: str = "text", alpha: float | None = None, rotation: float = 0,
-             vertical_stack: bool = False, name: str = "text") -> FitResult:
+             vertical_stack: bool = False, name: str = "text", group: str | None = None, role: str = "body") -> FitResult:
         """Draw text with markup. Applies `budget` (text_budget entry) to fit the box."""
         paragraphs = [content] if isinstance(content, str) else list(content)
         paragraphs = [str(p) for p in paragraphs if p is not None]
@@ -310,6 +375,26 @@ class Painter:
                 run.text = chunk
                 self._font(run, family, fit.font_size_pt, bold, run_hex, alpha)
         self._record(name, x, y, w, h)
+        self.text_records.append(
+            TextRecord(
+                region=self.current_region,
+                component_id=self.current_component_id,
+                render_fn=self.current_render_fn,
+                name=name,
+                slot=slot,
+                x=x,
+                y=y,
+                w=w,
+                h=h,
+                font_size_pt=fit.font_size_pt,
+                base_font_size_pt=base_pt,
+                needed_h_in=fit.needed_h_in,
+                avail_h_in=avail_h,
+                char_count=len(raw_plain.strip()),
+                group=group,
+                role=role,
+            )
+        )
         return fit
 
     def _font(self, run, family: str, size_pt: float, bold: bool, hexv: str, alpha: float | None) -> None:

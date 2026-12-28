@@ -37,11 +37,11 @@ def render_section_divider(
     logo_label = slot_data.get("logo_label", "")
     footer_note = slot_data.get("footer_note", "")
     if top_tag:
-        painter.text(0.55, 0.14, 5.0, 0.44, top_tag, size="caption", color="main", font="body", bold=True, align="left", budget=budgets.get("meta"), slot="top_tag", name="sd_top_tag")
+        painter.text(0.55, 0.14, 5.0, 0.44, top_tag, size="caption", color="main", font="body", bold=True, align="left", budget=budgets.get("meta"), slot="top_tag", name="sd_top_tag", role="micro")
     if logo_label:
-        painter.text(cw - 3.6, 0.14, 3.05, 0.44, logo_label, size="caption", color="text_mid", font="body", bold=True, align="right", budget=budgets.get("meta"), slot="logo", name="sd_logo")
+        painter.text(cw - 3.6, 0.14, 3.05, 0.44, logo_label, size="caption", color="text_mid", font="body", bold=True, align="right", budget=budgets.get("meta"), slot="logo", name="sd_logo", role="micro")
     if footer_note:
-        painter.text(0.55, ch - 0.48, 6.0, 0.40, footer_note, size="caption", color="main", font="body", bold=True, align="left", budget=budgets.get("meta"), slot="footer_note", name="sd_bot_note")
+        painter.text(0.55, ch - 0.48, 6.0, 0.40, footer_note, size="caption", color="main", font="body", bold=True, align="left", budget=budgets.get("meta"), slot="footer_note", name="sd_bot_note", role="micro")
 
     # Center PART label + giant number + section title
     kicker = slot_data.get("kicker", "PART")
@@ -165,20 +165,26 @@ def render_gantt_bar_table(
         painter.text(px + 0.02, box["y"], per_w - 0.04, hdr_h, ptxt, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"per_{pi + 1}", name=f"gbt_ptxt_{pi + 1}")
 
     # Data rows + horizontal Gantt bars
+    uniform_task_pt = painter.uniform_font_size(
+        [r.get("content", "") for r in rows], col_task_w - 0.16, row_h - 0.06, size="body", budget=budgets.get("cell")
+    )
+    uniform_tag_pt = painter.uniform_font_size(
+        [r.get("tag", "") for r in rows], col_owner_w - 0.16, row_h - 0.06, size="body", budget=budgets.get("cell")
+    )
     for ri, row in enumerate(rows):
         ry = box["y"] + hdr_h + ri * row_h
         bg = "surface_light" if ri % 2 == 0 else "white"
         painter.shape("rect", box["x"], ry, box["w"], row_h, fill=bg, line="border_muted", line_w=0.5, name=f"gbt_row_bg_{ri + 1}", background=True)
 
         cells = [
-            (str(ri + 1), col_idx_w, "center", "numeral"),
-            (row.get("content", ""), col_task_w, "left", "body"),
-            (row.get("tag", ""), col_owner_w, "center", "body"),
+            (str(ri + 1), col_idx_w, "center", "numeral", "body", "gbt_idx"),
+            (row.get("content", ""), col_task_w, "left", "body", uniform_task_pt, "gbt_tasks"),
+            (row.get("tag", ""), col_owner_w, "center", "body", uniform_tag_pt, "gbt_tags"),
         ]
         rx = box["x"]
-        for ci, (ctxt, cw_i, aln, fnt) in enumerate(cells):
+        for ci, (ctxt, cw_i, aln, fnt, sz, grp) in enumerate(cells):
             painter.line(rx + cw_i, ry, rx + cw_i, ry + row_h, color="border_muted", width_pt=0.5, name=f"gbt_vdiv_{ri}_{ci}")
-            painter.text(rx + 0.08, ry + 0.03, cw_i - 0.16, row_h - 0.06, ctxt, size="body", color="main" if ci == 0 else "text_dark", font=fnt, bold=(ci == 0), align=aln, budget=budgets.get("cell"), slot=f"cell_{ri}_{ci}", name=f"gbt_c_{ri}_{ci}")
+            painter.text(rx + 0.08, ry + 0.03, cw_i - 0.16, row_h - 0.06, ctxt, size=sz, color="main" if ci == 0 else "text_dark", font=fnt, bold=(ci == 0), align=aln, budget=budgets.get("cell"), slot=f"cell_{ri}_{ci}", name=f"gbt_c_{ri}_{ci}", group=grp)
             rx += cw_i
 
         # Period grid dividers inside Gantt zone
@@ -221,16 +227,23 @@ def render_vertical_timeline(
     if n > 1:
         painter.line(rail_x, first_cy, rail_x, last_cy, color="main", width_pt=2.0, name="vt_rail_line")
 
+    tx = rail_x + 0.36
+    tw = max(1.0, box["x"] + box["w"] - tx - 0.12)
+    title_h = 0.38
+    uniform_vt_ttl = painter.uniform_font_size(
+        [it.get("title", "") for it in items], tw - 0.28, title_h, size="pill", budget=budgets.get("title")
+    )
+    uniform_vt_body = painter.uniform_font_size(
+        [it.get("body", "") for it in items], tw - 0.28, max(0.3, row_h - 0.24 - title_h), size="body", budget=budgets.get("body")
+    )
+
     for idx, item in enumerate(items):
         ry = box["y"] + idx * row_h
         ny = ry + row_h * 0.28 - node_d / 2.0
         painter.shape("oval", rail_x - node_d / 2.0, ny, node_d, node_d, fill="warn" if idx == n - 1 else "main", line="white", line_w=1.5, name=f"vt_node_{idx + 1}", background=True)
 
-        tx = rail_x + 0.36
-        tw = max(1.0, box["x"] + box["w"] - tx - 0.12)
         painter.shape("round", tx, ry + 0.06, tw, row_h - 0.14, fill="surface_light", line="border_muted", line_w=0.6, radius=0.05, name=f"vt_card_bg_{idx + 1}", background=True)
-        title_h = 0.38
-        painter.text(tx + 0.14, ry + 0.10, tw - 0.28, title_h, item.get("title", ""), size="pill", color="main", font="display", bold=True, align="left", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"vt_ttl_{idx + 1}")
-        painter.text(tx + 0.14, ry + 0.10 + title_h, tw - 0.28, max(0.3, row_h - 0.24 - title_h), item.get("body", ""), size="body", color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"body_{idx + 1}", name=f"vt_body_{idx + 1}")
+        painter.text(tx + 0.14, ry + 0.10, tw - 0.28, title_h, item.get("title", ""), size=uniform_vt_ttl, color="main", font="display", bold=True, align="left", budget=budgets.get("title"), slot=f"title_{idx + 1}", name=f"vt_ttl_{idx + 1}", group="vt_titles")
+        painter.text(tx + 0.14, ry + 0.10 + title_h, tw - 0.28, max(0.3, row_h - 0.24 - title_h), item.get("body", ""), size=uniform_vt_body, color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"body_{idx + 1}", name=f"vt_body_{idx + 1}", group="vt_bodies")
 
     return {"warnings": []}
