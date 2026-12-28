@@ -6,6 +6,19 @@
 
 ---
 
+## [0.12.1] - 2026-12-28
+
+### Fixed
+- 基于 7 类真实业务/学习/架构/项目材料（7 套主题 × 30 页混合预设与自由组合）实测反哺的 6 项原子修复：
+  - `fix(logic_charts)`：为 `Painter.line` 增加可选 `background` 参数并将 `C33_concentric_rings` 辐射连线置底，修复 5 节点等奇数场景下的连线与卡片重叠问题。
+  - `fix(cover)`：`C01_cover_hero` 的 `role_badge` / `event_tag` 改为按视觉字符宽度动态居中伸缩，消除长副标签尴尬断词换行。
+  - `fix(kpi_and_timeline)`：`C24_pros_cons_split` 在自由组合窄栏（`< 4.2"`）下自动切换为纵向顶标题卡片；`C20_kpi_grid` 数字与标签垂直居中紧凑排布。
+  - `fix(gantt_bar_table)`：`C30_gantt_bar_table` 支持自定义 `index_header` / `content_header` / `owner_header`，去除写死的学术表头文案并同步时间列表头字号。
+  - `feat(cli)`：`ppt-atoms catalog` 与 `search --kind layouts` 直接输出 `required_keys`，降低下游 AI 填槽字段名试错成本。
+  - `fix(diagrams)`：`C09_brace_tree` 接入同组分支字号同步。
+
+---
+
 ## [0.12.0] - 2026-12-28
 
 ### Added
