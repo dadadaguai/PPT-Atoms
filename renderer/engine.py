@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import importlib
 import json
+import os
 import pkgutil
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -18,7 +20,22 @@ from .components import get_component_renderer
 from .pptx_helpers import Painter, resolve_theme_ref
 from .qa import DeckQAReport, QAReport, run_deck_qa, run_qa
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+
+def _find_data_root() -> Path:
+    """Resolve the atom library root across git clone, editable install, zip skill, or wheel install."""
+    env_root = os.environ.get("PPT_ATOMS_ROOT")
+    if env_root and (Path(env_root) / "themes").is_dir():
+        return Path(env_root).resolve()
+    local_root = Path(__file__).resolve().parent.parent
+    if (local_root / "themes").is_dir():
+        return local_root
+    shared_root = Path(sys.prefix) / "share" / "ppt-atoms"
+    if (shared_root / "themes").is_dir():
+        return shared_root
+    return local_root
+
+
+REPO_ROOT = _find_data_root()
 SCHEMAS_DIR = REPO_ROOT / "schemas"
 THEMES_DIR = REPO_ROOT / "themes"
 COMPONENTS_DIR = REPO_ROOT / "components"

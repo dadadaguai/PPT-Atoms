@@ -27,6 +27,13 @@ ppt-atoms = "renderer.__main__:main"
 where = ["."]
 include = ["renderer*"]
 
+[tool.setuptools.data-files]
+"share/ppt-atoms" = ["SKILL.md", "LICENSE"]
+"share/ppt-atoms/schemas" = ["schemas/*.json"]
+"share/ppt-atoms/themes" = ["themes/*.json"]
+"share/ppt-atoms/components" = ["components/*.json"]
+"share/ppt-atoms/layouts" = ["layouts/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

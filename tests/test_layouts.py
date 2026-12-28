@@ -537,6 +537,19 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
     decl_res = json.loads(capsys.readouterr().out)
     assert decl_res["strict_qa_passed"] is True and comp_out.exists()
 
+    # pack-skill CLI generates lean root-SKILL.md zip without .git / thumbnails / MRDandPRD.md
+    import zipfile
+
+    zip_out = tmp_path / "ppt-atoms-skill.zip"
+    assert cli_main(["pack-skill", "-o", str(zip_out), "--format", "flat", "--include-examples"]) == 0
+    pack_res = json.loads(capsys.readouterr().out)
+    assert pack_res["files_packed"] >= 100 and pack_res["size_kb"] < 500
+    with zipfile.ZipFile(zip_out, "r") as zf:
+        names = set(zf.namelist())
+        assert "SKILL.md" in names
+        assert "MRDandPRD.md" not in names
+        assert not any("thumbnails/" in n or ".git/" in n for n in names)
+
 
 def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     from pptx import Presentation

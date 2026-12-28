@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -157,6 +158,51 @@ def _cmd_sync_index(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_pack_skill(args: argparse.Namespace) -> int:
+    out_zip = Path(args.out)
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+    prefix = "" if args.format == "flat" else "ppt-atoms/"
+    root_files = ["SKILL.md", "pyproject.toml", "LICENSE"]
+    runtime_dirs = ["schemas", "renderer", "themes", "components", "layouts"]
+
+    added = 0
+    with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+        for fname in root_files:
+            src = REPO_ROOT / fname
+            if src.is_file():
+                zf.write(src, f"{prefix}{fname}")
+                added += 1
+        for dname in runtime_dirs:
+            dpath = REPO_ROOT / dname
+            if not dpath.is_dir():
+                continue
+            for p in sorted(dpath.rglob("*")):
+                if not p.is_file():
+                    continue
+                if "__pycache__" in p.parts or "thumbnails" in p.parts or p.suffix == ".pyc":
+                    continue
+                zf.write(p, f"{prefix}{p.relative_to(REPO_ROOT).as_posix()}")
+                added += 1
+        if args.include_examples and EXAMPLES_DIR.is_dir():
+            for p in sorted(EXAMPLES_DIR.glob("demo*_content.json")):
+                zf.write(p, f"{prefix}examples/{p.name}")
+                added += 1
+
+    print(
+        json.dumps(
+            {
+                "out_path": str(out_zip.resolve()),
+                "format": args.format,
+                "files_packed": added,
+                "size_kb": round(out_zip.stat().st_size / 1024.0, 1),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 0
+
+
 def _cmd_render(args: argparse.Namespace) -> int:
     spec_path = Path(args.input)
     with spec_path.open("r", encoding="utf-8") as fh:
@@ -268,6 +314,21 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sync = sub.add_parser("sync-index", help="Rebuild themes/components/layouts index.json from atom files.")
     p_sync.set_defaults(func=_cmd_sync_index)
+
+    p_pack = sub.add_parser("pack-skill", help="Package a clean, lightweight runtime Skill .zip (root SKILL.md).")
+    p_pack.add_argument("--out", "-o", default="ppt-atoms-skill.zip", help="Output .zip path.")
+    p_pack.add_argument(
+        "--format",
+        choices=("flat", "wrapped"),
+        default="flat",
+        help="'flat' places SKILL.md at zip root (Trae/.skill); 'wrapped' nests under ppt-atoms/.",
+    )
+    p_pack.add_argument(
+        "--include-examples",
+        action="store_true",
+        help="Include examples/demo*_content.json so `inspect` outputs example_payload inside the zip.",
+    )
+    p_pack.set_defaults(func=_cmd_pack_skill)
 
     return parser
 
