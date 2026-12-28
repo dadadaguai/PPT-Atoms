@@ -596,3 +596,29 @@ def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
         str(tmp_path / "rings_5.pptx"),
     )
     assert r5.qa_report and r5.qa_report.passed and r5.qa_report.strict_passed
+
+    # 4. C30_gantt_bar_table honors custom domain-neutral column headers
+    from pptx import Presentation
+
+    g_out = tmp_path / "gantt_custom_hdr.pptx"
+    rg = render_page(
+        "forest-pine",
+        "L38_gantt_bar_table",
+        {
+            "header": {"badge": "03", "title": "自定义排期表头验证"},
+            "schedule": {
+                "index_header": "编号",
+                "content_header": "核心交付事项",
+                "owner_header": "里程碑目标",
+                "periods": ["Q1", "Q2", "Q3"],
+                "rows": [
+                    {"content": "完成框架设计与首轮基线验证", "tag": "方案落地", "start": 0.0, "span": 1.2},
+                    {"content": "推进全量优化与自动化回归验收", "tag": "正式验收", "start": 1.0, "span": 2.0, "highlight": True},
+                ],
+            },
+        },
+        str(g_out),
+    )
+    assert rg.qa_report and rg.qa_report.passed and rg.qa_report.strict_passed
+    g_texts = {s.text_frame.text.strip() for s in Presentation(str(g_out)).slides[0].shapes if s.has_text_frame}
+    assert {"编号", "核心交付事项", "里程碑目标"}.issubset(g_texts)

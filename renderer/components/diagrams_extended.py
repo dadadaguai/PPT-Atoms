@@ -152,17 +152,21 @@ def render_gantt_bar_table(
     n_rows = len(rows)
     row_h = (box["h"] - hdr_h) / n_rows
 
-    # Header row
-    headers = [("序号", col_idx_w), ("研究/工作内容", col_task_w), ("责任/细分模块", col_owner_w)]
+    # Header row (domain-neutral defaults, overridable via slot_data)
+    idx_hdr = str(slot_data.get("index_header", "序号"))
+    content_hdr = str(slot_data.get("content_header", "工作内容 / 任务"))
+    owner_hdr = str(slot_data.get("owner_header", "阶段 / 责任模块"))
+    headers = [(idx_hdr, col_idx_w), (content_hdr, col_task_w), (owner_hdr, col_owner_w)]
     cx = box["x"]
-    for htxt, hw in headers:
-        painter.shape("rect", cx, box["y"], hw, hdr_h, fill="main", line="white", line_w=0.6, name=f"gbt_hdr_{htxt}", background=True)
-        painter.text(cx + 0.04, box["y"], hw - 0.08, hdr_h, htxt, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot="header", name=f"gbt_htxt_{htxt}")
+    for hi, (htxt, hw) in enumerate(headers):
+        painter.shape("rect", cx, box["y"], hw, hdr_h, fill="main", line="white", line_w=0.6, name=f"gbt_hdr_{hi + 1}", background=True)
+        painter.text(cx + 0.04, box["y"], hw - 0.08, hdr_h, htxt, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"header_{hi + 1}", name=f"gbt_htxt_{hi + 1}")
         cx += hw
+    uniform_per_pt = painter.uniform_font_size(periods, per_w - 0.04, hdr_h, size="body", budget=budgets.get("header"))
     for pi, ptxt in enumerate(periods):
         px = cx + pi * per_w
         painter.shape("rect", px, box["y"], per_w, hdr_h, fill="main", line="white", line_w=0.6, name=f"gbt_per_{pi + 1}", background=True)
-        painter.text(px + 0.02, box["y"], per_w - 0.04, hdr_h, ptxt, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"per_{pi + 1}", name=f"gbt_ptxt_{pi + 1}")
+        painter.text(px + 0.02, box["y"], per_w - 0.04, hdr_h, ptxt, size=uniform_per_pt, color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"per_{pi + 1}", name=f"gbt_ptxt_{pi + 1}", group="gbt_periods")
 
     # Data rows + horizontal Gantt bars
     uniform_task_pt = painter.uniform_font_size(
