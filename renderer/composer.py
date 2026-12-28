@@ -89,12 +89,14 @@ def search_layouts(
     for entry in index.get("layouts", []):
         if not _matches_tags(entry, tags, match_all):
             continue
+        layout_doc = _load_json(LAYOUTS_DIR / f"{entry['id']}.json")
         has_media = entry.get("has_media_slot")
         if has_media is None:
             has_media = layout_has_media_slot(entry["id"])
         if not include_media and has_media:
             continue
-        items.append({**entry, "has_media_slot": bool(has_media)})
+        req_keys = list(layout_doc.get("content_schema", {}).get("required", []))
+        items.append({**entry, "has_media_slot": bool(has_media), "required_keys": req_keys})
     return items
 
 

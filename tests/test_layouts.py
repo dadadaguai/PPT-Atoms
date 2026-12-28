@@ -457,7 +457,7 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
     assert cli_main(["catalog", "--kind", "layouts", "--no-media"]) == 0
     cat_out = json.loads(capsys.readouterr().out)
     assert len(cat_out["layouts"]) >= 20
-    assert all(not item["has_media_slot"] for item in cat_out["layouts"])
+    assert all(not item["has_media_slot"] and item["required_keys"] for item in cat_out["layouts"])
 
     assert cli_main(["search", "--kind", "layouts", "--tags", "金字塔", "甘特图", "--all"]) == 0
     fb_out = json.loads(capsys.readouterr().out)

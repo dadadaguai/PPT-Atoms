@@ -99,6 +99,7 @@ def _cmd_catalog(args: argparse.Namespace) -> int:
                 "id": l["id"],
                 "name": l["name"],
                 "has_media_slot": l["has_media_slot"],
+                "required_keys": l.get("required_keys", []),
                 "components_used": l.get("components_used", []),
                 "tags": l.get("tags", []),
             }
