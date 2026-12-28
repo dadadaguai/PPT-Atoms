@@ -51,5 +51,38 @@
       "page": 27,
       "note": "A-E产品生命周期全流程"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "stages"
+    ],
+    "properties": {
+      "stages": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "body"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "phase": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
 }

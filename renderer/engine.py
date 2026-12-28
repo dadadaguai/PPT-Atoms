@@ -153,6 +153,13 @@ def _render_slide_into(
         box = resolve_region_inches(region, theme["content_area"])
         content_key = region.get("content_key", region_name)
         slot_data = content.get(content_key, {})
+        if component.get("slot_schema"):
+            try:
+                validate_against_schema(slot_data, component["slot_schema"])
+            except Exception as exc:
+                raise ValueError(
+                    f"Invalid slot_data for region '{region_name}' ({component_id}): {exc}"
+                ) from exc
 
         painter.current_region = region_name
         painter.current_component_id = component_id

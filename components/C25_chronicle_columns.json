@@ -39,5 +39,34 @@
       "page": 16,
       "note": "四列年份顶胶囊+要点卡+底深色标注条"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "columns"
+    ],
+    "properties": {
+      "columns": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "period"
+          ],
+          "properties": {
+            "period": {
+              "type": "string"
+            },
+            "points": {
+              "type": "array"
+            },
+            "footer": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
 }

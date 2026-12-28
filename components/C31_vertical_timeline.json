@@ -33,5 +33,32 @@
       "page": 33,
       "note": "左侧竖轨圆点节点+右侧时段说明卡片"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "items"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "body"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
 }

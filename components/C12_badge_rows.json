@@ -37,5 +37,35 @@
       "page": 16,
       "note": "横向圆角渐变标签+右侧单行说明"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "rows"
+    ],
+    "properties": {
+      "rows": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "badge",
+            "description"
+          ],
+          "properties": {
+            "badge": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
 }

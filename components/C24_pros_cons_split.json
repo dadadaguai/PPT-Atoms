@@ -48,5 +48,28 @@
       "page": 17,
       "note": "左优势深色卡+右挑战浅色卡"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "left_items",
+      "right_items"
+    ],
+    "properties": {
+      "left_header": {
+        "type": "string"
+      },
+      "right_header": {
+        "type": "string"
+      },
+      "left_items": {
+        "type": "array",
+        "minItems": 1
+      },
+      "right_items": {
+        "type": "array",
+        "minItems": 1
+      }
+    }
+  }
 }

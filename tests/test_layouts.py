@@ -757,3 +757,19 @@ def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
     assert rg.qa_report and rg.qa_report.passed and rg.qa_report.strict_passed
     g_texts = {s.text_frame.text.strip() for s in Presentation(str(g_out)).slides[0].shapes if s.has_text_frame}
     assert {"编号", "核心交付事项", "里程碑目标"}.issubset(g_texts)
+
+    # 5. Component-level slot_schema catches invalid inner payloads cleanly before rendering
+    bad_kpi_spec = compose_layout_spec(
+        layout_id="L92_bad_kpi_slot",
+        rows=[[{"key": "kpis", "component": "C20_kpi_grid", "weight": 1.0}]],
+    )
+    with pytest.raises(ValueError, match="Invalid slot_data for region 'kpis'"):
+        compose_page(
+            "cobalt-tech",
+            bad_kpi_spec,
+            {
+                "header": {"badge": "01", "title": "非法槽位拦截测试"},
+                "kpis": {"metrics": ["99%"]},  # must be [{value, label}], not list[str]
+            },
+            str(tmp_path / "bad_kpi.pptx"),
+        )

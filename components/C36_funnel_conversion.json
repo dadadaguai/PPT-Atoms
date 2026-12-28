@@ -42,5 +42,30 @@
       "page": 3,
       "note": "来源渠道->聚合池->核心动作->沉淀结果"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "sources",
+      "actions",
+      "targets"
+    ],
+    "properties": {
+      "sources": {
+        "type": "array",
+        "minItems": 1
+      },
+      "hub": {
+        "type": "string"
+      },
+      "actions": {
+        "type": "array",
+        "minItems": 1
+      },
+      "targets": {
+        "type": "array",
+        "minItems": 1
+      }
+    }
+  }
 }

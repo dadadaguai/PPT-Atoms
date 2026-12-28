@@ -35,5 +35,61 @@
       "page": 21,
       "note": "序号+内容+细分+多年横向进度条表格"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "periods",
+      "rows"
+    ],
+    "properties": {
+      "index_header": {
+        "type": "string"
+      },
+      "content_header": {
+        "type": "string"
+      },
+      "owner_header": {
+        "type": "string"
+      },
+      "periods": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string"
+        }
+      },
+      "rows": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "content",
+            "start",
+            "span"
+          ],
+          "properties": {
+            "content": {
+              "type": "string"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number",
+              "minimum": 0
+            },
+            "span": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "highlight": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
 }

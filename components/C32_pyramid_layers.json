@@ -38,5 +38,17 @@
       "page": 62,
       "note": "4层策略金字塔+右侧应用场景说明"
     }
-  ]
+  ],
+  "slot_schema": {
+    "type": "object",
+    "required": [
+      "layers"
+    ],
+    "properties": {
+      "layers": {
+        "type": "array",
+        "minItems": 2
+      }
+    }
+  }
 }
