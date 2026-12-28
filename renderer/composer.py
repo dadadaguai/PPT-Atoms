@@ -263,6 +263,8 @@ _MEDIA_HEAVY_COMPONENTS = {
 def layout_has_media_slot(layout_id: str) -> bool:
     """Return True if a layout relies on image/media slots (requires real image files)."""
     layout = _load_json(LAYOUTS_DIR / f"{layout_id}.json")
+    if "media" in layout.get("tags", []):
+        return True
     if set(layout.get("components_used", [])) & _MEDIA_HEAVY_COMPONENTS:
         return True
     props = layout.get("content_schema", {}).get("properties", {})
