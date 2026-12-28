@@ -489,6 +489,7 @@ def render_toc_list(
         return {"warnings": []}
 
     active_idx = int(slot_data.get("active_index", 0))
+    overview_mode = active_idx < 0
     cn_nums = ["一", "二", "三", "四", "五", "六", "七", "八"]
     use_cn = bool(params.get("use_chinese_numerals", True))
     zero_pad = bool(params.get("zero_pad", False))
@@ -508,7 +509,7 @@ def render_toc_list(
     )
 
     for idx, label in enumerate(items):
-        is_active = idx == active_idx
+        is_active = overview_mode or (idx == active_idx)
         ry = box["y"] + idx * (row_h + gap)
         cy = ry + (row_h - circle_d) / 2.0
         pill_y = ry + (row_h - pill_h) / 2.0
@@ -517,7 +518,7 @@ def render_toc_list(
 
         border_color = "main" if is_active else "border_muted"
         badge_fill = "main" if is_active else "border_muted"
-        text_color = "main" if is_active else "text_mid"
+        text_color = ("text_dark" if overview_mode else "main") if is_active else "text_mid"
 
         painter.shape(
             "round",
@@ -528,9 +529,9 @@ def render_toc_list(
             gradient=[(0.0, "white", 1.0), (0.65, "white", 0.95), (1.0, "white", 0.0)],
             angle=0,
             line_gradient=[(0.0, border_color, 1.0), (0.92, border_color, 0.0)],
-            line_w=0.9 if is_active else 0.6,
+            line_w=(0.75 if overview_mode else 0.9) if is_active else 0.6,
             radius=0.5,
-            shadow={"color": "main", "alpha": 0.10 if is_active else 0.04, "blur_pt": 20, "dist_pt": 3},
+            shadow={"color": "main", "alpha": (0.07 if overview_mode else 0.10) if is_active else 0.04, "blur_pt": 20, "dist_pt": 3},
             name=f"toc_pill_{idx + 1}",
             background=True,
         )

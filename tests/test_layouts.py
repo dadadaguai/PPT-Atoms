@@ -503,6 +503,29 @@ def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     ]
     assert len(item_pts) == 5 and len(set(item_pts)) == 1 and item_pts[0] >= 12.0
 
+    # 1b. Overview TOC mode (active_index=-1) renders all chapters equally without dimming 2..N
+    toc_all_out = tmp_path / "toc_overview.pptx"
+    toc_all_res = render_page(
+        "red-annual-report",
+        "L02_toc_sidebar",
+        {
+            "sidebar": {"title": "汇报目录", "subtitle_en": "CONTENTS"},
+            "toc": {
+                "active_index": -1,
+                "items": ["一、背景与目标", "二、核心方案", "三、实测结果", "四、后续规划"],
+            },
+        },
+        str(toc_all_out),
+    )
+    assert toc_all_res.qa_report and toc_all_res.qa_report.passed and toc_all_res.qa_report.strict_passed
+    prs_ov = Presentation(str(toc_all_out))
+    item_colors = {
+        str(shp.text_frame.paragraphs[0].runs[0].font.color.rgb)
+        for shp in prs_ov.slides[0].shapes
+        if shp.has_text_frame and shp.text_frame.text.startswith(("一、", "二、", "三、", "四、"))
+    }
+    assert len(item_colors) == 1
+
     # 2. Mixing layouts with different default header variants auto-unifies across any theme
     p3 = _load_json(EXAMPLES_DIR / "demo_p3_content.json")["pages"]
     pB = _load_json(EXAMPLES_DIR / "demo_pB_content.json")["pages"]
