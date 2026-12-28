@@ -302,13 +302,15 @@ def render_deck(
 
     resolved_layouts: list[dict[str, Any]] = []
     for page in pages:
-        layout = (
-            page["layout_spec"]
-            if "layout_spec" in page
-            else load_layout(page["layout_id"])
-        )
         if "layout_spec" in page:
+            layout = page["layout_spec"]
             validate_against_schema(layout, _load_json(SCHEMAS_DIR / "layout.schema.json"))
+        elif "compose" in page:
+            from .composer import compose_layout_spec
+
+            layout = compose_layout_spec(**page["compose"])
+        else:
+            layout = load_layout(page["layout_id"])
         resolved_layouts.append(layout)
 
     unified_header = _resolve_deck_header_variant(theme, resolved_layouts, deck_style)

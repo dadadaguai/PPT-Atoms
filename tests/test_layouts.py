@@ -468,6 +468,61 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
     comp_inspect = json.loads(capsys.readouterr().out)
     assert "example_payload" in comp_inspect and "metrics" in comp_inspect["example_payload"]
 
+    # Declarative `compose` block inside pure deck.json via CLI `render --strict`
+    comp_deck_json = tmp_path / "declarative_compose.json"
+    comp_deck_json.write_text(
+        json.dumps(
+            {
+                "theme_id": "cobalt-tech",
+                "deck_style": {"header_variant": "full_bar"},
+                "pages": [
+                    {
+                        "compose": {
+                            "layout_id": "L99_decl_mix",
+                            "include_header": True,
+                            "include_conclusion": True,
+                            "rows": [
+                                [
+                                    {"key": "kpis", "component": "C20_kpi_grid", "weight": 0.38},
+                                    {"key": "swot", "component": "C24_pros_cons_split", "weight": 0.62},
+                                ]
+                            ],
+                        },
+                        "content": {
+                            "header": {"badge": "01", "title": "纯 JSON 声明式自由组合验证"},
+                            "kpis": {
+                                "header": "关键指标",
+                                "metrics": [
+                                    {"value": "99.5%", "label": "稳定性", "highlight": True},
+                                    {"value": "3.2x", "label": "效率提升", "highlight": False},
+                                ],
+                            },
+                            "swot": {
+                                "left_header": "优势能力",
+                                "right_header": "待完善项",
+                                "left_items": [
+                                    {"title": "免代码拼装", "body": "纯 JSON 声明即可动态拼装新页面并通过完整校验。"},
+                                    {"title": "跨主题复用", "body": "同一结构可在任意主题配色间无缝切换呈现。"},
+                                ],
+                                "right_items": [
+                                    {"title": "持续扩充", "body": "随着模板沉淀持续丰富可组合原子构件类型。"},
+                                    {"title": "密度把控", "body": "需保持各区域实质信息充实，避免空洞留白。"},
+                                ],
+                            },
+                            "conclusion": {"tag": "结论", "text": "声明式自由组合让纯 JSON 与固定版式完全平权"},
+                        },
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    comp_out = tmp_path / "declarative_compose.pptx"
+    assert cli_main(["render", "-i", str(comp_deck_json), "-o", str(comp_out), "--strict"]) == 0
+    decl_res = json.loads(capsys.readouterr().out)
+    assert decl_res["strict_qa_passed"] is True and comp_out.exists()
+
 
 def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     from pptx import Presentation
