@@ -6,6 +6,7 @@ from typing import Any
 
 from . import register_component
 from ..pptx_helpers import Painter
+from ..text_budget import _visual_units
 
 
 @register_component("cover_hero")
@@ -129,9 +130,24 @@ def render_cover_hero(
     if role_badge or event_tag:
         by = ch * float(params.get("badge_y_ratio", 0.575))
         bh = ch * float(params.get("badge_h_ratio", 0.068))
-        rw = cw * float(params.get("role_w_ratio", 0.15)) if role_badge else 0.0
-        ew = cw * float(params.get("tag_w_ratio", 0.14)) if event_tag else 0.0
-        gap = cw * 0.008 if (role_badge and event_tag) else 0.0
+        badge_em = painter.size(params.get("badge_size", "lead")) / 72.0
+        rw = (
+            max(
+                cw * float(params.get("role_w_ratio", 0.12)),
+                min(cw * 0.28, _visual_units(str(role_badge)) * badge_em + 0.55),
+            )
+            if role_badge
+            else 0.0
+        )
+        ew = (
+            max(
+                cw * float(params.get("tag_w_ratio", 0.14)),
+                min(cw * 0.52, _visual_units(str(event_tag)) * badge_em + 0.55),
+            )
+            if event_tag
+            else 0.0
+        )
+        gap = cw * 0.012 if (role_badge and event_tag) else 0.0
         total_bw = rw + ew + gap
         bx = (cw - total_bw) / 2.0
 
