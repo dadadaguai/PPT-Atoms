@@ -34,28 +34,31 @@ def _draw_media_slot(
     if path and painter.picture(path, x, y, w, img_h, name=f"media_img_{idx + 1}"):
         pass
     else:
+        is_placeholder = len(label.strip()) <= 18 and any(
+            kw in label for kw in ("示意图", "配图", "图例", "图片", "Figure", "Diagram", "Chart")
+        )
         painter.shape(
             "round",
             x,
             y,
             w,
             img_h,
-            fill="surface_light",
-            line="light",
-            line_w=0.9,
-            dash="dash",
+            fill="surface_light" if is_placeholder else "bg_tint",
+            line="light" if is_placeholder else "border_muted",
+            line_w=0.9 if is_placeholder else 0.6,
+            dash="dash" if is_placeholder else None,
             radius=0.04,
             name=f"media_ph_{idx + 1}",
             background=True,
         )
         painter.text(
-            x + 0.06,
+            x + 0.08,
             y + 0.04,
-            max(0.2, w - 0.12),
+            max(0.2, w - 0.16),
             max(0.2, img_h - 0.08),
             label,
-            size="caption",
-            color="text_mid",
+            size="caption" if is_placeholder else "body",
+            color="text_mid" if is_placeholder else "text_dark",
             font="body",
             bold=False,
             align="center",
@@ -268,9 +271,10 @@ def render_panel_card(
             cur_y += ah + 0.04
 
     # Optional bullet points
+    callout_reserve = min(1.10, max(0.62, (bottom_limit - cur_y) * 0.30)) if (callout and points) else 0.0
     if points:
         pts_list = [points] if isinstance(points, str) else list(points)
-        pts_h = max(0.35, (bottom_limit - cur_y) * (0.48 if callout else 1.0))
+        pts_h = max(0.35, bottom_limit - cur_y - (callout_reserve + 0.10 if callout else 0.0))
         if params.get("points_divider", False) and media:
             painter.line(
                 inner_x,
@@ -292,19 +296,19 @@ def render_panel_card(
             font="body",
             bold=bool(params.get("points_bold", False)),
             align=params.get("points_align", "left"),
-            anchor="middle",
+            anchor=params.get("points_anchor", "top"),
             bullet=params.get("bullet", "arrow") if not params.get("numbered", False) else None,
             numbered=bool(params.get("numbered", False)),
-            line_spacing=1.18,
+            line_spacing=1.22,
             budget=budgets.get("points"),
             slot="points",
             name="panel_points",
         )
-        cur_y += pts_h + 0.06
+        cur_y += pts_h + 0.10
 
-    # Optional dashed or tinted callout box
+    # Optional tinted callout box
     if callout:
-        ch = max(0.4, bottom_limit - cur_y)
+        ch = min(callout_reserve, max(0.4, bottom_limit - cur_y)) if points else max(0.4, bottom_limit - cur_y)
         c_list = [callout] if isinstance(callout, str) else list(callout)
         painter.shape(
             "rect",
@@ -513,24 +517,32 @@ def render_badge_rows(
     if not rows:
         return {"warnings": []}
 
-    pad_x, pad_y = 0.22, 0.16
+    pad_x, pad_y = 0.24, 0.20
     inner_h = box["h"] - 2 * pad_y
     n = len(rows)
-    row_h = min(0.48, inner_h / n * 0.78)
+    row_h = min(1.28, inner_h / max(n, 1) * 0.86)
     gap = (inner_h - n * row_h) / max(n - 1, 1) if n > 1 else 0.0
-    badge_w = min(2.0, box["w"] * float(params.get("badge_w_ratio", 0.13)))
+    max_badge_len = max((len(str(r.get("badge", ""))) for r in rows), default=0)
+    if max_badge_len <= 3:
+        badge_w = min(0.76, box["w"] * 0.08)
+    else:
+        badge_w = min(2.0, box["w"] * float(params.get("badge_w_ratio", 0.13)))
+    badge_h = min(0.48, row_h * 0.62)
 
     for idx, row in enumerate(rows):
         ry = box["y"] + pad_y + idx * (row_h + gap)
+        by = ry + (row_h - badge_h) / 2.0
         badge_txt = row.get("badge", "")
+        title_txt = row.get("title", "")
         desc_txt = row.get("description", "")
+        full_desc = f"{title_txt}：{desc_txt}" if title_txt and desc_txt else (title_txt or desc_txt)
 
         painter.shape(
             "round",
             box["x"] + pad_x,
-            ry,
+            by,
             badge_w,
-            row_h,
+            badge_h,
             gradient=[(0.0, "main", 1.0), (1.0, "mid", 1.0)],
             angle=0,
             radius=0.25,
@@ -539,9 +551,9 @@ def render_badge_rows(
         )
         painter.text(
             box["x"] + pad_x + 0.04,
-            ry,
+            by,
             badge_w - 0.08,
-            row_h,
+            badge_h,
             badge_txt,
             size=params.get("badge_size", "pill"),
             color="white",
@@ -556,18 +568,32 @@ def render_badge_rows(
         desc_x = box["x"] + pad_x + badge_w + 0.22
         painter.text(
             desc_x,
-            ry,
+            ry + 0.02,
             max(0.5, box["x"] + box["w"] - pad_x - desc_x),
-            row_h,
-            desc_txt,
+            max(0.32, row_h - 0.04),
+            full_desc,
             size=params.get("desc_size", "pill"),
             color="text_dark",
             font="body",
-            bold=True,
+            bold=not bool(title_txt and len(full_desc) > 28),
             align="left",
+            anchor="middle",
+            line_spacing=1.22,
             budget=budgets.get("description"),
             slot=f"description_{idx + 1}",
             name=f"row_desc_txt_{idx + 1}",
         )
+
+        if idx < n - 1 and gap > 0.04:
+            div_y = ry + row_h + gap / 2.0
+            painter.line(
+                box["x"] + pad_x,
+                div_y,
+                box["x"] + box["w"] - pad_x,
+                div_y,
+                color="border_muted",
+                width_pt=0.6,
+                name=f"row_div_{idx + 1}",
+            )
 
     return {"warnings": []}

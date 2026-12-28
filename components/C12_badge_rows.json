@@ -12,7 +12,7 @@
   },
   "text_budget": {
     "badge": { "max_chars": 8, "chars_per_line": 6, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "description": { "max_chars": 52, "chars_per_line": 46, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
+    "description": { "max_chars": 95, "chars_per_line": 48, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
   },
   "source_examples": [
     { "file": "academic-blue-template.pptx", "page": 16, "note": "横向圆角渐变标签+右侧单行说明" }

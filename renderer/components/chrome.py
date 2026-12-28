@@ -398,7 +398,7 @@ def render_tag_conclusion_bar(
         max(0.5, box["x"] + box["w"] - text_x - 0.12),
         max(0.25, box["h"] - 0.08),
         text,
-        size=params.get("text_size", "lead"),
+        size=params.get("text_size", "pill"),
         color="main",
         font="body",
         bold=True,

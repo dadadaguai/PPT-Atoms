@@ -421,7 +421,7 @@ def render_toc_sidebar(
         name="toc_sidebar_title",
     )
 
-    line_x = sb_w * 0.47
+    line_x = sb_w * 0.45
     painter.line(
         line_x,
         ch * 0.43,
@@ -434,12 +434,12 @@ def render_toc_sidebar(
     )
 
     painter.text(
-        sb_w * 0.22,
-        ch * 0.50,
-        sb_w * 0.20,
-        ch * 0.35,
+        sb_w * 0.14,
+        ch * 0.48,
+        sb_w * 0.28,
+        ch * 0.38,
         subtitle_en,
-        size=params.get("subtitle_size", 28),
+        size=params.get("subtitle_size", 24),
         color="white",
         font="numeral",
         bold=True,
@@ -479,12 +479,15 @@ def render_toc_list(
     row_h = min(0.98, box["h"] / max(n, 1) * 0.68)
     gap = (box["h"] - n * row_h) / max(n - 1, 1) if n > 1 else 0.0
     circle_d = row_h * 0.90
+    pill_h = circle_d * 0.88
 
     for idx, label in enumerate(items):
         is_active = idx == active_idx
         ry = box["y"] + idx * (row_h + gap)
-        pill_x = box["x"] + circle_d * 0.52
-        pill_w = max(1.0, box["w"] - circle_d * 0.52)
+        cy = ry + (row_h - circle_d) / 2.0
+        pill_y = ry + (row_h - pill_h) / 2.0
+        pill_x = box["x"] + circle_d * 0.50
+        pill_w = max(1.0, box["w"] - circle_d * 0.50)
 
         border_color = "main" if is_active else "border_muted"
         badge_fill = "main" if is_active else "border_muted"
@@ -493,9 +496,9 @@ def render_toc_list(
         painter.shape(
             "round",
             pill_x,
-            ry,
+            pill_y,
             pill_w,
-            row_h,
+            pill_h,
             gradient=[(0.0, "white", 1.0), (0.65, "white", 0.95), (1.0, "white", 0.0)],
             angle=0,
             line_gradient=[(0.0, border_color, 1.0), (0.92, border_color, 0.0)],
@@ -506,7 +509,6 @@ def render_toc_list(
             background=True,
         )
 
-        cy = ry + (row_h - circle_d) / 2.0
         painter.shape(
             "oval",
             box["x"],

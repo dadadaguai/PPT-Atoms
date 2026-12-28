@@ -6,14 +6,14 @@
   "render_fn": "tag_conclusion_bar",
   "slots": ["tag", "text"],
   "params": {
-    "tag_w_ratio": 0.135,
-    "tag_size": "lead",
+    "tag_w_ratio": 0.125,
+    "tag_size": "pill",
     "tag_color": "theme.colors.highlight_on_dark",
-    "text_size": "lead"
+    "text_size": "pill"
   },
   "text_budget": {
     "tag": { "max_chars": 6, "chars_per_line": 6, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "text": { "max_chars": 45, "chars_per_line": 42, "overflow_strategy": "shrink_font", "min_font_size_pt": 13 }
+    "text": { "max_chars": 42, "chars_per_line": 42, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
   },
   "source_examples": [
     { "file": "academic-blue-template.pptx", "page": 3, "note": "左侧箭头标签块+右侧总结语白卡" },

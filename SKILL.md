@@ -75,6 +75,10 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 6. **Logical Rigor & Material-Relationship Mapping (逻辑通顺与材料关联分析)**:
    - **Match structure to true logic**: Analyze how facts relate *before* selecting components—use trees/pyramids (`C09`, `C32`, `C37`) for hierarchy/decomposition, arrow/comparison/split modules (`C10`, `C22`, `C24`) for contrast or problem-to-action pairs, timelines/Gantts/stages (`C17`, `C30`, `C31`, `C35`) for phasing, I/O/funnels (`C26`, `C27`, `C36`) for workflows, and radial/Venn (`C29`, `C33`, `C34`) for core-satellite synergy.
    - **Close the reasoning loop on every slide & across the deck**: Header states the page's core claim, lead synthesizes the takeaway, body proves it through structured evidence, and the bottom conclusion bar anchors the next step or implication. Across slides, preserve clear narrative flow rather than disconnected fact dumps.
+7. **Deck-Wide Style Consistency & Image Discipline (全套统一性与无图避坑)**:
+   - **Lock one header style per deck**: Pick a single `C05_section_header` `variant` (`full_bar`, `pill`, `open_numeral`, or `left_bar`) for all content slides in a presentation—never mix header styles across content pages.
+   - **Never use image-slot components without real images**: Unless real local `.png`/`.jpg` paths exist (`path`), avoid figure/image-heavy layouts (`C13`–`C15`, `C18` photo cards, `C11` figure slots, `panel_card.media`, `C26.process_media`); choose pure structural/data components (`C07` text mode, `C09`, `C10`, `C12`, `C16`, `C17`, `C20`–`C37`, `C35_lifecycle_stages`).
+   - **Prevent narrow-column wrap fragmentation & orphan lines**: In 4–5 narrow columns, write crisp, dense bullets sized for narrow width without leaving the lower 40% blank; keep `C08_tag_conclusion_bar` takeaways concise (`<= 38` Chinese chars) so a single trailing character never wraps onto line 2.
 
 ---
 
