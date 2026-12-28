@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass, field
+import re
 from typing import Any
 
 CONTENT_MIN_FONT_PT = 12.0
@@ -129,6 +130,7 @@ class QAReport:
     severe_hollow_regions: list[str] = field(default_factory=list)
     imbalanced_siblings: list[str] = field(default_factory=list)
     placeholder_leaks: list[str] = field(default_factory=list)
+    navigation_warnings: list[str] = field(default_factory=list)
     region_metrics: list[dict[str, Any]] = field(default_factory=list)
 
     @property
@@ -155,6 +157,7 @@ class DeckQAReport:
     severe_hollow_regions: list[str] = field(default_factory=list)
     imbalanced_siblings: list[str] = field(default_factory=list)
     placeholder_leaks: list[str] = field(default_factory=list)
+    navigation_warnings: list[str] = field(default_factory=list)
 
 
 def check_bounds(
@@ -367,6 +370,9 @@ def run_qa(
 def run_deck_qa(slide_results: list[Any]) -> DeckQAReport:
     """Aggregate slide QA reports and validate cross-slide style consistency."""
     variants: list[str] = []
+    toc_indices: list[int] = []
+    chapter_tokens: set[str] = set()
+    has_section_divider = False
     font_issues: list[str] = []
     hollow_regions: list[str] = []
     severe_hollow: list[str] = []
@@ -379,6 +385,16 @@ def run_deck_qa(slide_results: list[Any]) -> DeckQAReport:
         hv = getattr(res, "header_variant", None)
         if hv:
             variants.append(hv)
+        t_idx = getattr(res, "toc_active_index", None)
+        if t_idx is not None:
+            toc_indices.append(int(t_idx))
+        if getattr(res, "is_section_divider", False):
+            has_section_divider = True
+        s_badge = getattr(res, "section_badge", None)
+        if s_badge:
+            m = re.match(r"^0*(\d+)|^([一二三四五六七八九十])", str(s_badge).strip())
+            if m:
+                chapter_tokens.add(m.group(1) or m.group(2))
         qa: QAReport | None = getattr(res, "qa_report", None)
         if qa is None:
             continue
@@ -402,6 +418,15 @@ def run_deck_qa(slide_results: list[Any]) -> DeckQAReport:
         )
         all_strict = False
 
+    navigation_warnings: list[str] = []
+    has_later_transition = has_section_divider or any(i > 0 for i in toc_indices)
+    if 0 in toc_indices and len(chapter_tokens) >= 2 and not has_later_transition:
+        navigation_warnings.append(
+            "Opening TOC highlights chapter 1 (active_index=0) across multiple chapters without subsequent "
+            "transition slides; either insert L02_toc_sidebar (active_index=1, 2, ...) or L35_section_divider "
+            "before later chapters, or set active_index=-1 for an equal overview TOC."
+        )
+
     return DeckQAReport(
         passed=all_passed,
         strict_passed=all_strict,
@@ -413,4 +438,5 @@ def run_deck_qa(slide_results: list[Any]) -> DeckQAReport:
         severe_hollow_regions=severe_hollow,
         imbalanced_siblings=imbalanced,
         placeholder_leaks=placeholders,
+        navigation_warnings=navigation_warnings,
     )

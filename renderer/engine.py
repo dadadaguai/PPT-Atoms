@@ -50,6 +50,9 @@ class RenderResult:
     qa_report: QAReport | None = None
     text_overflows: list[str] = field(default_factory=list)
     header_variant: str | None = None
+    toc_active_index: int | None = None
+    section_badge: str | None = None
+    is_section_divider: bool = False
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -165,6 +168,9 @@ def _render_slide_into(
         qa_report=qa_report,
         text_overflows=painter.text_overflows,
         header_variant=painter.header_variant_used,
+        toc_active_index=painter.toc_active_index,
+        section_badge=painter.section_badge,
+        is_section_divider=painter.is_section_divider,
     )
 
 

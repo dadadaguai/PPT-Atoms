@@ -6,6 +6,15 @@
 
 ---
 
+## [0.12.2] - 2026-12-28
+
+### Added
+- **目录页总览模式与章节过渡页成对校验**：
+  - `L02_toc_sidebar` / `C04_toc_list` 新增 `active_index: -1` 总目录模式（所有章节圆标与文字均等清晰显示），避免紧凑汇报在仅有首页目录时被迫单亮第一章、置灰后续章节。
+  - 在 `run_deck_qa` 新增 `navigation_warnings` 审计及 `SKILL.md` 目录与章节过渡成对规范：当多章汇报仅在开头高亮第一章（`active_index=0`）而后续缺少第二/三章过渡页（`active_index=1, 2...` 或 `L35_section_divider`）时，自动提示补齐过渡页或切换 `active_index=-1`。
+
+---
+
 ## [0.12.1] - 2026-12-28
 
 ### Fixed

@@ -548,6 +548,36 @@ def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     assert len(dqa_per.header_variants_used) >= 2
     assert dqa_per.header_inconsistency is not None
 
+    # 3. Navigation pairing QA: active_index=0 across multi-chapter deck without later dividers warns;
+    #    setting active_index=-1 or inserting active_index=1 clears the warning.
+    c1 = {
+        "layout_id": "L40_pyramid_layers_page",
+        "content": {
+            "header": {"badge": "01", "title": "第一章结构模型"},
+            "pyramid": {"layers": [{"title": "顶层", "note": "策略牵引说明。"}, {"title": "中层", "note": "能力中台说明。"}, {"title": "底层", "note": "数据基座说明。"}]},
+        },
+    }
+    c2 = {
+        "layout_id": "L40_pyramid_layers_page",
+        "content": {
+            "header": {"badge": "02", "title": "第二章演进路径"},
+            "pyramid": {"layers": [{"title": "阶段三", "note": "全面推广落地。"}, {"title": "阶段二", "note": "工具链闭环。"}, {"title": "阶段一", "note": "试点验证基线。"}]},
+        },
+    }
+    toc_base = {"sidebar": {"title": "汇报目录", "subtitle_en": "CONTENTS"}, "toc": {"items": ["一、体系架构", "二、演进路径", "三、落地成效"]}}
+    toc_ch1 = {"layout_id": "L02_toc_sidebar", "content": {**toc_base, "toc": {**toc_base["toc"], "active_index": 0}}}
+    toc_ch2 = {"layout_id": "L02_toc_sidebar", "content": {**toc_base, "toc": {**toc_base["toc"], "active_index": 1}}}
+    toc_ov = {"layout_id": "L02_toc_sidebar", "content": {**toc_base, "toc": {**toc_base["toc"], "active_index": -1}}}
+
+    dqa_missing = run_deck_qa(compose_deck("red-annual-report", [toc_ch1, c1, c2], str(tmp_path / "nav_miss.pptx")))
+    assert dqa_missing.navigation_warnings
+
+    dqa_paired = run_deck_qa(compose_deck("red-annual-report", [toc_ch1, c1, toc_ch2, c2], str(tmp_path / "nav_pair.pptx")))
+    assert not dqa_paired.navigation_warnings
+
+    dqa_ov = run_deck_qa(compose_deck("red-annual-report", [toc_ov, c1, c2], str(tmp_path / "nav_ov.pptx")))
+    assert not dqa_ov.navigation_warnings
+
 
 def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
     # 1. Extreme column imbalance rejected by compose_layout_spec

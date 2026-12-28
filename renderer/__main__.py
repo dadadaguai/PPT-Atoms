@@ -205,6 +205,7 @@ def _cmd_render(args: argparse.Namespace) -> int:
                     "severe_hollow_regions": deck_qa.severe_hollow_regions,
                     "imbalanced_siblings": deck_qa.imbalanced_siblings,
                     "placeholder_leaks": deck_qa.placeholder_leaks,
+                    "navigation_warnings": deck_qa.navigation_warnings,
                 },
                 "results": summary,
             },

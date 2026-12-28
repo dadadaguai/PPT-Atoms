@@ -24,6 +24,8 @@ def render_section_header(
     title = slot_data.get("title", "")
     variant = params.get("variant", "pill")
     painter.header_variant_used = variant
+    if badge and len(str(badge).strip()) <= 6:
+        painter.section_badge = str(badge).strip()
 
     pill_w = min(1.10, box["w"] * float(params.get("badge_w_ratio", 0.072)))
     pill_h = min(0.46, box["h"] * 0.68)

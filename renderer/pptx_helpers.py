@@ -91,6 +91,9 @@ class Painter:
         self.current_component_id = ""
         self.current_render_fn = ""
         self.header_variant_used: str | None = None
+        self.toc_active_index: int | None = None
+        self.section_badge: str | None = None
+        self.is_section_divider: bool = False
 
     # ------------------------------------------------------------------ theme
     def color(self, ref: str | None) -> str | None:

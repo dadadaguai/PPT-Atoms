@@ -85,6 +85,9 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
    - **Lock one header style per deck**: `render_deck` / `compose_deck` automatically unifies `C05_section_header` across all content slides (override optionally via `deck_style: {"header_variant": "full_bar" | "pill" | "open_numeral" | "left_bar"}`). Never mix multiple theme palettes or inconsistent module header styles inside one deck.
    - **Enforce 12–32pt presentation typography**: Keep all content-slide readable text in **12–32pt** (body/bullets/tables `12–18pt`, slide titles `24–32pt`; only cover heroes and KPI big numerals exceed 32pt). Sibling items in the same list/table/row must share uniform font sizes—never ship shrunk `9–10pt` text.
    - **Never use image-slot components without real images**: Use `catalog --no-media` or `search --kind layouts --no-media` for pure-text/data decks; avoid figure/image-heavy layouts unless actual local `.png`/`.jpg` paths exist.
+   - **Pair TOC & chapter transitions properly (目录与章节过渡成对闭环)**: Never highlight only Chapter 1 (`active_index: 0`) on an opening TOC and then jump through Chapters 2–5 with zero transition slides. Choose one of two clean patterns:
+     - *Progressive chapter transitions*: repeat `L02_toc_sidebar` before each major section with `active_index: 0, 1, 2, ...` (or open with `active_index: -1` + insert `L35_section_divider` before each section).
+     - *Compact deck without per-chapter dividers*: set `active_index: -1` on `L02_toc_sidebar` so all chapters render equally readable instead of dimming Chapters 2–N.
    - **Harmonize multi-box proportions & prevent orphan lines**: Keep sibling columns/rows visually balanced in width and height (never pair a huge box with a sliver), fill narrow columns cleanly, and keep `C08_tag_conclusion_bar` takeaways concise (`<= 38` Chinese chars).
 
 ---

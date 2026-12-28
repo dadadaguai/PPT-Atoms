@@ -23,6 +23,7 @@ def render_section_divider(
     slot_data: dict[str, Any],
 ) -> dict[str, Any]:
     """Render clean full-slide section transition divider (PART 01 + Title)."""
+    painter.is_section_divider = True
     canvas = theme["canvas"]
     cw, ch = float(canvas["w_in"]), float(canvas["h_in"])
     budgets = component.get("text_budget", {})

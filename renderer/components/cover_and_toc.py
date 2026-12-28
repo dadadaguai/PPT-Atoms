@@ -489,6 +489,7 @@ def render_toc_list(
         return {"warnings": []}
 
     active_idx = int(slot_data.get("active_index", 0))
+    painter.toc_active_index = active_idx
     overview_mode = active_idx < 0
     cn_nums = ["一", "二", "三", "四", "五", "六", "七", "八"]
     use_cn = bool(params.get("use_chinese_numerals", True))
