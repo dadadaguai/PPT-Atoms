@@ -2,9 +2,16 @@
   "schema_version": 1,
   "id": "C05_section_header",
   "name": "章节页眉与底边条",
-  "tags": ["页眉", "标题", "编号", "页脚装饰"],
+  "tags": [
+    "header",
+    "footer",
+    "general"
+  ],
   "render_fn": "section_header",
-  "slots": ["badge", "title"],
+  "slots": [
+    "badge",
+    "title"
+  ],
   "params": {
     "badge_w_ratio": 0.072,
     "badge_fill": "theme.colors.main",
@@ -14,10 +21,24 @@
     "draw_bottom_bar": true
   },
   "text_budget": {
-    "badge": { "max_chars": 5, "chars_per_line": 5, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "title": { "max_chars": 24, "chars_per_line": 24, "overflow_strategy": "shrink_font", "min_font_size_pt": 18 }
+    "badge": {
+      "max_chars": 5,
+      "chars_per_line": 5,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "title": {
+      "max_chars": 24,
+      "chars_per_line": 24,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 18
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 3, "note": "编号胶囊+标题+三段式分割线+底部细色条" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 3,
+      "note": "编号胶囊+标题+三段式分割线+底部细色条"
+    }
   ]
 }

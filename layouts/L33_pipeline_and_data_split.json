@@ -2,8 +2,19 @@
   "schema_version": 1,
   "id": "L33_pipeline_and_data_split",
   "name": "标签导语+左纵向流程链+右数据图卡页",
-  "tags": ["数据流水线", "流程", "图表展示", "步骤", "汇报"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C13_step_flow", "C07_panel_card"],
+  "tags": [
+    "flow",
+    "media",
+    "split",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C13_step_flow",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +23,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -25,38 +38,73 @@
     "left_pipeline": {
       "x": 0.0,
       "y": 0.258,
-      "w": 0.240,
+      "w": 0.24,
       "h": 0.742,
       "component": "C13_step_flow",
       "content_key": "left_pipeline",
-      "params": { "orientation": "vertical" }
+      "params": {
+        "orientation": "vertical"
+      }
     },
     "right_panel": {
-      "x": 0.260,
+      "x": 0.26,
       "y": 0.258,
-      "w": 0.740,
+      "w": 0.74,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "right_panel",
-      "params": { "media_h_ratio": 0.65, "points_bold": true }
+      "params": {
+        "media_h_ratio": 0.65,
+        "points_bold": true
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_pipeline", "right_panel"],
+    "required": [
+      "header",
+      "lead",
+      "left_pipeline",
+      "right_panel"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
       "left_pipeline": {
         "type": "object",
-        "required": ["steps"],
-        "properties": { "steps": { "type": "array", "minItems": 2, "maxItems": 6 } }
+        "required": [
+          "steps"
+        ],
+        "properties": {
+          "steps": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 6
+          }
+        }
       },
-      "right_panel": { "type": "object" }
+      "right_panel": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "cobalt-tech-template.pptx", "page": 8, "note": "左四步纵向数据预处理流水线+右表图展示" }
+    {
+      "file": "cobalt-tech-template.pptx",
+      "page": 8,
+      "note": "左四步纵向数据预处理流水线+右表图展示"
+    }
   ]
 }

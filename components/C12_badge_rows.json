@@ -2,19 +2,40 @@
   "schema_version": 1,
   "id": "C12_badge_rows",
   "name": "徽章标签与说明行列表",
-  "tags": ["列表", "标签行", "效益", "要点"],
+  "tags": [
+    "list",
+    "cards",
+    "comparison",
+    "report"
+  ],
   "render_fn": "badge_rows",
-  "slots": ["rows"],
+  "slots": [
+    "rows"
+  ],
   "params": {
     "badge_w_ratio": 0.13,
     "badge_size": "pill",
     "desc_size": "pill"
   },
   "text_budget": {
-    "badge": { "max_chars": 8, "chars_per_line": 6, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "description": { "max_chars": 95, "chars_per_line": 48, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
+    "badge": {
+      "max_chars": 8,
+      "chars_per_line": 6,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "description": {
+      "max_chars": 95,
+      "chars_per_line": 48,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 16, "note": "横向圆角渐变标签+右侧单行说明" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 16,
+      "note": "横向圆角渐变标签+右侧单行说明"
+    }
   ]
 }

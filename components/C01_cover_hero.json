@@ -2,9 +2,20 @@
   "schema_version": 1,
   "id": "C01_cover_hero",
   "name": "居中主视觉封面区",
-  "tags": ["封面", "封底", "标题", "致谢", "汇报", "通用"],
+  "tags": [
+    "cover",
+    "general",
+    "report"
+  ],
   "render_fn": "cover_hero",
-  "slots": ["kicker", "title", "subtitle", "role_badge", "event_tag", "authors"],
+  "slots": [
+    "kicker",
+    "title",
+    "subtitle",
+    "role_badge",
+    "event_tag",
+    "authors"
+  ],
   "params": {
     "kicker_size": "pill",
     "title_size": "big_number",
@@ -18,15 +29,53 @@
     "fade_height_ratio": 0.205
   },
   "text_budget": {
-    "kicker": { "max_chars": 26, "chars_per_line": 26, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "title": { "max_chars": 24, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 36 },
-    "subtitle": { "max_chars": 28, "chars_per_line": 24, "overflow_strategy": "shrink_font", "min_font_size_pt": 20 },
-    "role_badge": { "max_chars": 10, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "event_tag": { "max_chars": 10, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "authors": { "max_chars": 36, "chars_per_line": 36, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 }
+    "kicker": {
+      "max_chars": 26,
+      "chars_per_line": 26,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "title": {
+      "max_chars": 24,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 36
+    },
+    "subtitle": {
+      "max_chars": 28,
+      "chars_per_line": 24,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 20
+    },
+    "role_badge": {
+      "max_chars": 10,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "event_tag": {
+      "max_chars": 10,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "authors": {
+      "max_chars": 36,
+      "chars_per_line": 36,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 1, "note": "主标题+副标题+双色徽章+完成人" },
-    { "file": "academic-blue-template.pptx", "page": 17, "note": "双行致谢主视觉复用同结构" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 1,
+      "note": "主标题+副标题+双色徽章+完成人"
+    },
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 17,
+      "note": "双行致谢主视觉复用同结构"
+    }
   ]
 }

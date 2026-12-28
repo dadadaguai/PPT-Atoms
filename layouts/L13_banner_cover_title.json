@@ -2,8 +2,14 @@
   "schema_version": 1,
   "id": "L13_banner_cover_title",
   "name": "通栏渐变横幅封面与致谢页",
-  "tags": ["封面", "封底", "致谢", "汇报", "横幅", "通用"],
-  "components_used": ["C14_banner_cover_hero"],
+  "tags": [
+    "cover",
+    "general",
+    "report"
+  ],
+  "components_used": [
+    "C14_banner_cover_hero"
+  ],
   "regions": {
     "hero": {
       "x": 0.0,
@@ -16,31 +22,56 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["hero"],
+    "required": [
+      "hero"
+    ],
     "additionalProperties": false,
     "properties": {
       "hero": {
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "additionalProperties": false,
         "properties": {
-          "kicker": { "type": "string" },
-          "emblem": { "type": "string" },
-          "title": { "type": "string", "minLength": 1 },
-          "subtitle": { "type": "string" },
-          "presenter": { "type": "string" },
+          "kicker": {
+            "type": "string"
+          },
+          "emblem": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "presenter": {
+            "type": "string"
+          },
           "meta_lines": {
             "type": "array",
             "minItems": 1,
             "maxItems": 3,
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 1, "note": "全宽渐变横幅封面" },
-    { "file": "ocean-blue-fund-template.pptx", "page": 18, "note": "双行致谢结束页" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 1,
+      "note": "全宽渐变横幅封面"
+    },
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 18,
+      "note": "双行致谢结束页"
+    }
   ]
 }

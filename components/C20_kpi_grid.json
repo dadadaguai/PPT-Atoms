@@ -2,19 +2,46 @@
   "schema_version": 1,
   "id": "C20_kpi_grid",
   "name": "大数字关键指标网格卡",
-  "tags": ["数据", "指标", "大数字", "KPI", "网格", "汇报"],
+  "tags": [
+    "kpi",
+    "grid",
+    "cards",
+    "report"
+  ],
   "render_fn": "kpi_grid",
-  "slots": ["header", "metrics"],
+  "slots": [
+    "header",
+    "metrics"
+  ],
   "params": {
     "cols": 2,
     "value_size": "lead"
   },
   "text_budget": {
-    "header": { "max_chars": 18, "chars_per_line": 16, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "value": { "max_chars": 10, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 13 },
-    "label": { "max_chars": 20, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "header": {
+      "max_chars": 18,
+      "chars_per_line": 16,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "value": {
+      "max_chars": 10,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 13
+    },
+    "label": {
+      "max_chars": 20,
+      "chars_per_line": 14,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "emerald-green-template.pptx", "page": 10, "note": "2×2 大数字关键指标对比卡" }
+    {
+      "file": "emerald-green-template.pptx",
+      "page": 10,
+      "note": "2×2 大数字关键指标对比卡"
+    }
   ]
 }

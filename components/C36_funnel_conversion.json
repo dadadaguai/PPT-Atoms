@@ -2,16 +2,45 @@
   "schema_version": 1,
   "id": "C36_funnel_conversion",
   "name": "漏斗转化链路流程组",
-  "tags": ["转化", "漏斗", "流程图", "用户旅程", "汇报"],
+  "tags": [
+    "funnel",
+    "flow",
+    "architecture",
+    "report"
+  ],
   "render_fn": "funnel_conversion",
-  "slots": ["sources", "hub", "actions", "targets"],
+  "slots": [
+    "sources",
+    "hub",
+    "actions",
+    "targets"
+  ],
   "params": {},
   "text_budget": {
-    "items": { "max_chars": 18, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
-    "hub": { "max_chars": 10, "chars_per_line": 5, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "actions": { "max_chars": 52, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "items": {
+      "max_chars": 18,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    },
+    "hub": {
+      "max_chars": 10,
+      "chars_per_line": 5,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "actions": {
+      "max_chars": 52,
+      "chars_per_line": 22,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 3, "note": "来源渠道->聚合池->核心动作->沉淀结果" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 3,
+      "note": "来源渠道->聚合池->核心动作->沉淀结果"
+    }
   ]
 }

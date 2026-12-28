@@ -2,18 +2,40 @@
   "schema_version": 1,
   "id": "C10_comparison_table",
   "name": "多维参数对比表格",
-  "tags": ["表格", "对比", "参数表", "数据", "汇报"],
+  "tags": [
+    "table",
+    "comparison",
+    "kpi",
+    "report"
+  ],
   "render_fn": "comparison_table",
-  "slots": ["headers", "rows"],
+  "slots": [
+    "headers",
+    "rows"
+  ],
   "params": {
     "first_col_ratio": 0.28,
     "cell_size": "body"
   },
   "text_budget": {
-    "headers": { "max_chars": 14, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "rows": { "max_chars": 20, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "headers": {
+      "max_chars": 14,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "rows": {
+      "max_chars": 20,
+      "chars_per_line": 14,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 6, "note": "主色表头+浅色交替斑马纹对比表" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 6,
+      "note": "主色表头+浅色交替斑马纹对比表"
+    }
   ]
 }

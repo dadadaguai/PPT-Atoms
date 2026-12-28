@@ -2,8 +2,19 @@
   "schema_version": 1,
   "id": "L04_brace_tree_and_split",
   "name": "导语+左括号分解图+右多卡+底要点页",
-  "tags": ["问题分析", "拆解", "对策", "层级"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C09_brace_tree", "C07_panel_card"],
+  "tags": [
+    "tree",
+    "hierarchy",
+    "split",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C09_brace_tree",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -75,35 +86,90 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_tree", "right_top", "right_bottom_left", "right_bottom_right", "bottom_points"],
+    "required": [
+      "header",
+      "lead",
+      "left_tree",
+      "right_top",
+      "right_bottom_left",
+      "right_bottom_right",
+      "bottom_points"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
-        "properties": { "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } } }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "left_tree": {
         "type": "object",
-        "required": ["root", "branches"],
+        "required": [
+          "root",
+          "branches"
+        ],
         "properties": {
-          "root": { "type": "string" },
-          "branches": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
-          "media": { "type": "array" }
+          "root": {
+            "type": "string"
+          },
+          "branches": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          },
+          "media": {
+            "type": "array"
+          }
         }
       },
-      "right_top": { "type": "object" },
-      "right_bottom_left": { "type": "object" },
-      "right_bottom_right": { "type": "object" },
-      "bottom_points": { "type": "object" }
+      "right_top": {
+        "type": "object"
+      },
+      "right_bottom_left": {
+        "type": "object"
+      },
+      "right_bottom_right": {
+        "type": "object"
+      },
+      "bottom_points": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 4, "note": "痛点分析+大括号分解+底部编号对策" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 4,
+      "note": "痛点分析+大括号分解+底部编号对策"
+    }
   ]
 }

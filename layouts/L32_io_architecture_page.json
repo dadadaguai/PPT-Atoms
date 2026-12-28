@@ -2,8 +2,17 @@
   "schema_version": 1,
   "id": "L32_io_architecture_page",
   "name": "实色导语+输入处理输出系统架构页",
-  "tags": ["架构图", "系统设计", "模型", "输入输出", "汇报"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C26_io_architecture"],
+  "tags": [
+    "architecture",
+    "flow",
+    "media",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C26_io_architecture"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +21,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -21,7 +32,9 @@
       "h": 0.105,
       "component": "C06_lead_banner",
       "content_key": "lead",
-      "params": { "banner_style": "solid" }
+      "params": {
+        "banner_style": "solid"
+      }
     },
     "architecture": {
       "x": 0.0,
@@ -34,27 +47,67 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "architecture"],
+    "required": [
+      "header",
+      "lead",
+      "architecture"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
       "architecture": {
         "type": "object",
-        "required": ["inputs", "outputs"],
+        "required": [
+          "inputs",
+          "outputs"
+        ],
         "properties": {
-          "inputs_header": { "type": "string" },
-          "process_header": { "type": "string" },
-          "outputs_header": { "type": "string" },
-          "inputs": { "type": "array", "minItems": 2, "maxItems": 8 },
-          "process_note": { "type": "string" },
-          "process_media": { "type": "object" },
-          "outputs": { "type": "array", "minItems": 1, "maxItems": 4 }
+          "inputs_header": {
+            "type": "string"
+          },
+          "process_header": {
+            "type": "string"
+          },
+          "outputs_header": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8
+          },
+          "process_note": {
+            "type": "string"
+          },
+          "process_media": {
+            "type": "object"
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4
+          }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "cobalt-tech-template.pptx", "page": 9, "note": "输入特征+核心模型架构+输出指标页面" }
+    {
+      "file": "cobalt-tech-template.pptx",
+      "page": 9,
+      "note": "输入特征+核心模型架构+输出指标页面"
+    }
   ]
 }

@@ -2,41 +2,74 @@
   "schema_version": 1,
   "id": "L45_hub_mindmap_page",
   "name": "竖条页眉+树状逻辑拆解导图页",
-  "tags": ["树状导图", "因果拆解", "思维导图", "逻辑图", "汇报"],
-  "components_used": ["C05_section_header", "C37_hub_mindmap"],
+  "tags": [
+    "mindmap",
+    "tree",
+    "hierarchy",
+    "cause-effect",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C37_hub_mindmap"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
       "y": 0.0,
       "w": 1.0,
-      "h": 0.110,
+      "h": 0.11,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+      "params": {
+        "variant": "left_bar",
+        "draw_bottom_bar": false
+      }
     },
     "mindmap": {
       "x": 0.0,
-      "y": 0.150,
+      "y": 0.15,
       "w": 1.0,
-      "h": 0.850,
+      "h": 0.85,
       "component": "C37_hub_mindmap",
       "content_key": "mindmap"
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "mindmap"],
+    "required": [
+      "header",
+      "mindmap"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["title"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "title"
+        ]
+      },
       "mindmap": {
         "type": "object",
-        "required": ["root", "branches"],
-        "properties": { "branches": { "type": "array", "minItems": 2, "maxItems": 4 } }
+        "required": [
+          "root",
+          "branches"
+        ],
+        "properties": {
+          "branches": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4
+          }
+        }
       }
     }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 66, "note": "根因节点->分支分类->末梢动作树状导图" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 66,
+      "note": "根因节点->分支分类->末梢动作树状导图"
+    }
   ]
 }

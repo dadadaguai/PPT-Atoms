@@ -2,17 +2,37 @@
   "schema_version": 1,
   "id": "C15_numbered_callout_list",
   "name": "序号徽章分点列表卡",
-  "tags": ["编号列表", "分点", "要点", "导语扩展"],
+  "tags": [
+    "list",
+    "cards",
+    "report"
+  ],
   "render_fn": "numbered_callout_list",
-  "slots": ["items"],
+  "slots": [
+    "items"
+  ],
   "params": {
     "item_size": "body"
   },
   "text_budget": {
-    "badge": { "max_chars": 3, "chars_per_line": 3, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
-    "items": { "max_chars": 72, "chars_per_line": 56, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+    "badge": {
+      "max_chars": 3,
+      "chars_per_line": 3,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    },
+    "items": {
+      "max_chars": 72,
+      "chars_per_line": 56,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 3, "note": "01/02 双行序号胶囊与水平分隔线" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 3,
+      "note": "01/02 双行序号胶囊与水平分隔线"
+    }
   ]
 }

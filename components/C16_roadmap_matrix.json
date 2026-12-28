@@ -2,16 +2,44 @@
   "schema_version": 1,
   "id": "C16_roadmap_matrix",
   "name": "行标签×多柱技术路线矩阵",
-  "tags": ["技术路线", "矩阵", "三栏", "对比", "规划"],
+  "tags": [
+    "matrix",
+    "roadmap",
+    "three-column",
+    "comparison",
+    "report"
+  ],
   "render_fn": "roadmap_matrix",
-  "slots": ["row_labels", "columns"],
+  "slots": [
+    "row_labels",
+    "columns"
+  ],
   "params": {},
   "text_budget": {
-    "row_labels": { "max_chars": 6, "chars_per_line": 4, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "col_title": { "max_chars": 12, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "cells": { "max_chars": 68, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "row_labels": {
+      "max_chars": 6,
+      "chars_per_line": 4,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "col_title": {
+      "max_chars": 12,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "cells": {
+      "max_chars": 68,
+      "chars_per_line": 18,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 10, "note": "问题/思路/技术 × 成果一/二/三技术路线矩阵" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 10,
+      "note": "问题/思路/技术 × 成果一/二/三技术路线矩阵"
+    }
   ]
 }

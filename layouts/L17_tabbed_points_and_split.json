@@ -2,8 +2,19 @@
   "schema_version": 1,
   "id": "L17_tabbed_points_and_split",
   "name": "导语+角标要点卡+底部双栏分解页",
-  "tags": ["创新点", "特色", "层级", "分解"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C09_brace_tree"],
+  "tags": [
+    "cards",
+    "two-column",
+    "split",
+    "media",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card",
+    "C09_brace_tree"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +23,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -29,21 +42,27 @@
       "h": 0.315,
       "component": "C07_panel_card",
       "content_key": "top_card",
-      "params": { "header_style": "corner_tab", "points_bold": true }
+      "params": {
+        "header_style": "corner_tab",
+        "points_bold": true
+      }
     },
     "bottom_left": {
       "x": 0.0,
       "y": 0.602,
-      "w": 0.560,
+      "w": 0.56,
       "h": 0.398,
       "component": "C07_panel_card",
       "content_key": "bottom_left",
-      "params": { "header_style": "corner_tab", "media_h_ratio": 0.85 }
+      "params": {
+        "header_style": "corner_tab",
+        "media_h_ratio": 0.85
+      }
     },
     "bottom_right": {
-      "x": 0.580,
+      "x": 0.58,
       "y": 0.602,
-      "w": 0.420,
+      "w": 0.42,
       "h": 0.398,
       "component": "C09_brace_tree",
       "content_key": "bottom_right"
@@ -51,20 +70,48 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "top_card", "bottom_left", "bottom_right"],
+    "required": [
+      "header",
+      "lead",
+      "top_card",
+      "bottom_left",
+      "bottom_right"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "top_card": { "type": "object" },
-      "bottom_left": { "type": "object" },
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "top_card": {
+        "type": "object"
+      },
+      "bottom_left": {
+        "type": "object"
+      },
       "bottom_right": {
         "type": "object",
-        "required": ["root", "branches"]
+        "required": [
+          "root",
+          "branches"
+        ]
       }
     }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 12, "note": "上创新点角标卡+下项目特色图组与大括号分解" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 12,
+      "note": "上创新点角标卡+下项目特色图组与大括号分解"
+    }
   ]
 }

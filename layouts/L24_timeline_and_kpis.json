@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L24_timeline_and_kpis",
   "name": "导语+多阶段里程碑时间轴与底标卡页",
-  "tags": ["时间轴", "里程碑", "发展历程", "指标", "汇报"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C21_timeline_milestones"],
+  "tags": [
+    "timeline",
+    "kpi",
+    "media",
+    "roadmap",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C21_timeline_milestones"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +22,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "full_bar" }
+      "params": {
+        "variant": "full_bar"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -33,22 +45,50 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "timeline"],
+    "required": [
+      "header",
+      "lead",
+      "timeline"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
       "timeline": {
         "type": "object",
-        "required": ["milestones"],
+        "required": [
+          "milestones"
+        ],
         "properties": {
-          "milestones": { "type": "array", "minItems": 2, "maxItems": 4 },
-          "bottom_kpis": { "type": "array", "maxItems": 3 }
+          "milestones": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "bottom_kpis": {
+            "type": "array",
+            "maxItems": 3
+          }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "forest-pine-template.pptx", "page": 4, "note": "全宽色条页眉+导语+三年里程碑图卡+底双指标条" }
+    {
+      "file": "forest-pine-template.pptx",
+      "page": 4,
+      "note": "全宽色条页眉+导语+三年里程碑图卡+底双指标条"
+    }
   ]
 }

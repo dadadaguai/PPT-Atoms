@@ -2,18 +2,54 @@
   "schema_version": 1,
   "id": "C35_lifecycle_stages",
   "name": "多阶段生命周期柱卡组",
-  "tags": ["生命周期", "阶段演进", "柱状阶梯", "规划", "汇报"],
+  "tags": [
+    "lifecycle",
+    "timeline",
+    "columns",
+    "roadmap",
+    "report"
+  ],
   "render_fn": "lifecycle_stages",
-  "slots": ["stages"],
+  "slots": [
+    "stages"
+  ],
   "params": {},
   "text_budget": {
-    "code": { "max_chars": 4, "chars_per_line": 4, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "title": { "max_chars": 10, "chars_per_line": 8, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "body": { "max_chars": 72, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
-    "phase": { "max_chars": 10, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "code": {
+      "max_chars": 4,
+      "chars_per_line": 4,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "title": {
+      "max_chars": 10,
+      "chars_per_line": 8,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "body": {
+      "max_chars": 72,
+      "chars_per_line": 14,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    },
+    "phase": {
+      "max_chars": 10,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 25, "note": "1-5阶段设计目标引导柱卡" },
-    { "file": "sky-internet-blue-template.pptx", "page": 27, "note": "A-E产品生命周期全流程" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 25,
+      "note": "1-5阶段设计目标引导柱卡"
+    },
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 27,
+      "note": "A-E产品生命周期全流程"
+    }
   ]
 }

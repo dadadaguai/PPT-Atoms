@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L07_narrow_left_wide_right",
   "name": "导语+左窄右宽双面板页",
-  "tags": ["研究问题", "原理验证", "目标解决", "双栏"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "two-column",
+    "split",
+    "media",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -24,7 +34,7 @@
     "left_panel": {
       "x": 0.0,
       "y": 0.326,
-      "w": 0.380,
+      "w": 0.38,
       "h": 0.674,
       "component": "C07_panel_card",
       "content_key": "left_panel",
@@ -33,16 +43,16 @@
       }
     },
     "right_panel": {
-      "x": 0.400,
+      "x": 0.4,
       "y": 0.326,
-      "w": 0.600,
+      "w": 0.6,
       "h": 0.674,
       "component": "C07_panel_card",
       "content_key": "right_panel",
       "params": {
         "header_style": "gradient",
         "header_align": "left",
-        "media_h_ratio": 0.50,
+        "media_h_ratio": 0.5,
         "footer_style": "solid",
         "points_bold": true
       }
@@ -50,25 +60,63 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_panel", "right_panel"],
+    "required": [
+      "header",
+      "lead",
+      "left_panel",
+      "right_panel"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
-        "properties": { "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } } }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
-      "left_panel": { "type": "object" },
-      "right_panel": { "type": "object" }
+      "left_panel": {
+        "type": "object"
+      },
+      "right_panel": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 7, "note": "左窄图卡+右双图要点与深色底栏总结" },
-    { "file": "academic-blue-template.pptx", "page": 11, "note": "左原理图带底注+右渐变顶栏与深色结论条" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 7,
+      "note": "左窄图卡+右双图要点与深色底栏总结"
+    },
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 11,
+      "note": "左原理图带底注+右渐变顶栏与深色结论条"
+    }
   ]
 }

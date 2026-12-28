@@ -2,16 +2,45 @@
   "schema_version": 1,
   "id": "C18_progress_cards",
   "name": "里程碑配图与环形进度卡",
-  "tags": ["进度环", "占比", "指标卡", "里程碑", "数据"],
+  "tags": [
+    "progress",
+    "kpi",
+    "cards",
+    "media",
+    "report"
+  ],
   "render_fn": "progress_cards",
-  "slots": ["super_label", "header", "items"],
+  "slots": [
+    "super_label",
+    "header",
+    "items"
+  ],
   "params": {},
   "text_budget": {
-    "header": { "max_chars": 16, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "items": { "max_chars": 24, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
-    "percent": { "max_chars": 5, "chars_per_line": 5, "overflow_strategy": "shrink_font", "min_font_size_pt": 8 }
+    "header": {
+      "max_chars": 16,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "items": {
+      "max_chars": 24,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    },
+    "percent": {
+      "max_chars": 5,
+      "chars_per_line": 5,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 8
+    }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 14, "note": "右侧重点推进项目配图+百分比环形进度条" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 14,
+      "note": "右侧重点推进项目配图+百分比环形进度条"
+    }
   ]
 }

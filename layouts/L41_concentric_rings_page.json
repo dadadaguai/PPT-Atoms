@@ -2,46 +2,84 @@
   "schema_version": 1,
   "id": "L41_concentric_rings_page",
   "name": "竖条页眉+同心圆环辐射图页",
-  "tags": ["同心圆", "圈层", "辐射", "核心逻辑", "汇报"],
-  "components_used": ["C05_section_header", "C33_concentric_rings"],
+  "tags": [
+    "concentric",
+    "architecture",
+    "quadrants",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C33_concentric_rings"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
       "y": 0.0,
       "w": 1.0,
-      "h": 0.110,
+      "h": 0.11,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "left_bar", "draw_bottom_bar": false }
+      "params": {
+        "variant": "left_bar",
+        "draw_bottom_bar": false
+      }
     },
     "rings": {
       "x": 0.0,
-      "y": 0.140,
+      "y": 0.14,
       "w": 1.0,
-      "h": 0.860,
+      "h": 0.86,
       "component": "C33_concentric_rings",
       "content_key": "rings"
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "rings"],
+    "required": [
+      "header",
+      "rings"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["title"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "title"
+        ]
+      },
       "rings": {
         "type": "object",
-        "required": ["core", "nodes"],
+        "required": [
+          "core",
+          "nodes"
+        ],
         "properties": {
-          "core": { "type": "string" },
-          "mid_ring": { "type": "string" },
-          "nodes": { "type": "array", "minItems": 3, "maxItems": 8 }
+          "core": {
+            "type": "string"
+          },
+          "mid_ring": {
+            "type": "string"
+          },
+          "nodes": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 8
+          }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 17, "note": "中心圆核+环绕辐射节点" },
-    { "file": "sky-internet-blue-template.pptx", "page": 76, "note": "同心圈层辐射图" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 17,
+      "note": "中心圆核+环绕辐射节点"
+    },
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 76,
+      "note": "同心圈层辐射图"
+    }
   ]
 }

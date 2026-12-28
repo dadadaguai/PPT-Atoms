@@ -3,7 +3,12 @@
   "id": "template-theme",
   "name": "主题模板（新建主题请复制本文件修改）",
   "description": "16:9 默认主题模板，填入具体色值、字体与实测内容区后重命名使用。",
-  "tags": ["模板", "示例"],
+  "tags": [
+    "blue",
+    "formal",
+    "general",
+    "report"
+  ],
   "colors": {
     "main": "#AB1E21",
     "mid": "#D0484B",

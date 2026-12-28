@@ -89,45 +89,59 @@ def test_layouts_conform_to_schema_and_no_hex_colors() -> None:
 
 
 def test_index_registries_in_sync() -> None:
-    themes_idx = {t["id"] for t in _load_json(THEMES_DIR / "index.json")["themes"]}
-    theme_files = {p.stem for p in _iter_data_files(THEMES_DIR) if not p.name.startswith("_")}
-    assert themes_idx == theme_files
-
-    comps_idx = {c["id"] for c in _load_json(COMPONENTS_DIR / "index.json")["components"]}
-    comp_files = {p.stem for p in _iter_data_files(COMPONENTS_DIR)}
-    assert comps_idx == comp_files
-
-    layouts_idx = {l["id"] for l in _load_json(LAYOUTS_DIR / "index.json")["layouts"]}
-    layout_files = {p.stem for p in _iter_data_files(LAYOUTS_DIR)}
-    assert layouts_idx == layout_files
+    slug_re = re.compile(r"^[a-z0-9-]+$")
+    for folder, key, skip_underscore in (
+        (THEMES_DIR, "themes", True),
+        (COMPONENTS_DIR, "components", False),
+        (LAYOUTS_DIR, "layouts", False),
+    ):
+        idx_entries = {x["id"]: x for x in _load_json(folder / "index.json")[key]}
+        disk_files = {
+            p.stem: _load_json(p)
+            for p in _iter_data_files(folder)
+            if not (skip_underscore and p.name.startswith("_"))
+        }
+        assert set(idx_entries) == set(disk_files)
+        for item_id, doc in disk_files.items():
+            entry = idx_entries[item_id]
+            assert entry["name"] == doc["name"], f"name drift in {folder.name}/index.json for {item_id}"
+            assert entry["tags"] == doc["tags"], f"tags drift in {folder.name}/index.json for {item_id}"
+            for t in doc["tags"]:
+                assert slug_re.fullmatch(t), f"Non-canonical tag {t!r} in {item_id}; use lowercase English slugs"
 
 
 def test_tag_search_across_all_three_layers() -> None:
-    red_themes = search_themes(["红色"])
-    assert [t["id"] for t in red_themes] == ["red-annual-report"]
+    # English canonical tags + Chinese alias backwards compatibility
+    assert [t["id"] for t in search_themes(["red"])] == ["red-annual-report"]
+    assert [t["id"] for t in search_themes(["红色"])] == ["red-annual-report"]
 
-    # Every theme supports general "汇报" queries without domain lock-in
-    report_themes = search_themes(["汇报"])
+    # Every theme supports general "report" / "汇报" queries without domain lock-in
+    report_themes = search_themes(["report"])
     assert {"blue-academic", "azure-horizon", "red-annual-report", "emerald-green"}.issubset(
         {t["id"] for t in report_themes}
     )
 
-    blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
-    assert {
+    blue_themes_en = search_themes(["blue", "report"], match_all=True)
+    blue_themes_zh = search_themes(["蓝色", "汇报"], match_all=True)
+    expected_blue = {
         "blue-academic",
         "azure-horizon",
         "navy-slate",
         "cobalt-tech",
         "steel-indigo",
         "sky-internet-blue",
-    }.issubset({t["id"] for t in blue_themes})
+    }
+    assert expected_blue.issubset({t["id"] for t in blue_themes_en})
+    assert expected_blue.issubset({t["id"] for t in blue_themes_zh})
 
-    gantt_comps = search_components(["甘特图"])
-    assert {"C17_gantt_timeline", "C30_gantt_bar_table"}.issubset({c["id"] for c in gantt_comps})
+    assert {"C17_gantt_timeline", "C30_gantt_bar_table"}.issubset({c["id"] for c in search_components(["gantt"])})
+    assert {"C17_gantt_timeline", "C30_gantt_bar_table"}.issubset({c["id"] for c in search_components(["甘特图"])})
 
-    matrix_layouts = search_layouts(["矩阵"])
     assert {"L16_roadmap_matrix", "L19_figure_left_grid_right"}.issubset(
-        {l["id"] for l in matrix_layouts}
+        {l["id"] for l in search_layouts(["matrix"])}
+    )
+    assert {"L16_roadmap_matrix", "L19_figure_left_grid_right"}.issubset(
+        {l["id"] for l in search_layouts(["矩阵"])}
     )
 
 

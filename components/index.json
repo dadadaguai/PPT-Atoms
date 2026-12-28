@@ -4,259 +4,442 @@
     {
       "id": "C01_cover_hero",
       "name": "居中主视觉封面区",
-      "tags": ["封面", "封底", "标题", "致谢", "汇报", "通用"],
+      "tags": [
+        "cover",
+        "general",
+        "report"
+      ],
       "render_fn": "cover_hero",
       "thumbnail": "components/thumbnails/C01_cover_hero.png"
     },
     {
       "id": "C02_affiliation_footer",
       "name": "底部多单位信息栏",
-      "tags": ["封面", "封底", "单位栏", "页脚"],
+      "tags": [
+        "cover",
+        "footer",
+        "general"
+      ],
       "render_fn": "affiliation_footer",
       "thumbnail": "components/thumbnails/C02_affiliation_footer.png"
     },
     {
       "id": "C03_toc_sidebar",
       "name": "左侧切角目录竖栏",
-      "tags": ["目录", "侧边栏", "过渡页"],
+      "tags": [
+        "toc",
+        "divider",
+        "general"
+      ],
       "render_fn": "toc_sidebar",
       "thumbnail": "components/thumbnails/C03_toc_sidebar.png"
     },
     {
       "id": "C04_toc_list",
       "name": "编号胶囊目录列表",
-      "tags": ["目录", "列表", "章节导航"],
+      "tags": [
+        "toc",
+        "list",
+        "divider",
+        "general"
+      ],
       "render_fn": "toc_list",
       "thumbnail": "components/thumbnails/C04_toc_list.png"
     },
     {
       "id": "C05_section_header",
       "name": "章节页眉与底边条",
-      "tags": ["页眉", "标题", "编号", "页脚装饰"],
+      "tags": [
+        "header",
+        "footer",
+        "general"
+      ],
       "render_fn": "section_header",
       "thumbnail": "components/thumbnails/C05_section_header.png"
     },
     {
       "id": "C06_lead_banner",
       "name": "核心导语横幅卡片",
-      "tags": ["导语", "摘要", "高亮框", "要点"],
+      "tags": [
+        "lead",
+        "general",
+        "report"
+      ],
       "render_fn": "lead_banner",
       "thumbnail": "components/thumbnails/C06_lead_banner.png"
     },
     {
       "id": "C07_panel_card",
       "name": "多功能图文面板卡片",
-      "tags": ["卡片", "图文", "标注框", "要点", "展示"],
+      "tags": [
+        "cards",
+        "list",
+        "media",
+        "general",
+        "report"
+      ],
       "render_fn": "panel_card",
       "thumbnail": "components/thumbnails/C07_panel_card.png"
     },
     {
       "id": "C08_tag_conclusion_bar",
       "name": "底部标签结论横条",
-      "tags": ["结论", "标签条", "页底摘要"],
+      "tags": [
+        "conclusion",
+        "general",
+        "report"
+      ],
       "render_fn": "tag_conclusion_bar",
       "thumbnail": "components/thumbnails/C08_tag_conclusion_bar.png"
     },
     {
       "id": "C09_brace_tree",
       "name": "大括号分解树形构件",
-      "tags": ["层级", "分解", "大括号", "结构图"],
+      "tags": [
+        "tree",
+        "hierarchy",
+        "architecture",
+        "report"
+      ],
       "render_fn": "brace_tree",
       "thumbnail": "components/thumbnails/C09_brace_tree.png"
     },
     {
       "id": "C10_comparison_table",
       "name": "多维参数对比表格",
-      "tags": ["表格", "对比", "参数表", "数据", "汇报"],
+      "tags": [
+        "table",
+        "comparison",
+        "kpi",
+        "report"
+      ],
       "render_fn": "comparison_table",
       "thumbnail": "components/thumbnails/C10_comparison_table.png"
     },
     {
       "id": "C11_pill_stack",
       "name": "纵向要点胶囊与深色总结块",
-      "tags": ["要点", "胶囊列表", "总结块"],
+      "tags": [
+        "list",
+        "cards",
+        "conclusion",
+        "report"
+      ],
       "render_fn": "pill_stack",
       "thumbnail": "components/thumbnails/C11_pill_stack.png"
     },
     {
       "id": "C12_badge_rows",
       "name": "徽章标签与说明行列表",
-      "tags": ["列表", "标签行", "效益", "要点"],
+      "tags": [
+        "list",
+        "cards",
+        "comparison",
+        "report"
+      ],
       "render_fn": "badge_rows",
       "thumbnail": "components/thumbnails/C12_badge_rows.png"
     },
     {
       "id": "C13_step_flow",
       "name": "箭头步骤流程链",
-      "tags": ["流程", "步骤", "演进", "对比"],
+      "tags": [
+        "flow",
+        "timeline",
+        "roadmap",
+        "report"
+      ],
       "render_fn": "step_flow",
       "thumbnail": "components/thumbnails/C13_step_flow.png"
     },
     {
       "id": "C14_banner_cover_hero",
       "name": "通栏横幅封面主视觉",
-      "tags": ["封面", "封底", "横幅", "致谢", "汇报", "通用"],
+      "tags": [
+        "cover",
+        "general",
+        "report"
+      ],
       "render_fn": "banner_cover_hero",
       "thumbnail": "components/thumbnails/C14_banner_cover_hero.png"
     },
     {
       "id": "C15_numbered_callout_list",
       "name": "序号徽章分点列表卡",
-      "tags": ["编号列表", "分点", "要点", "导语扩展"],
+      "tags": [
+        "list",
+        "cards",
+        "report"
+      ],
       "render_fn": "numbered_callout_list",
       "thumbnail": "components/thumbnails/C15_numbered_callout_list.png"
     },
     {
       "id": "C16_roadmap_matrix",
       "name": "行标签×多柱技术路线矩阵",
-      "tags": ["技术路线", "矩阵", "三栏", "对比", "规划"],
+      "tags": [
+        "matrix",
+        "roadmap",
+        "three-column",
+        "comparison",
+        "report"
+      ],
       "render_fn": "roadmap_matrix",
       "thumbnail": "components/thumbnails/C16_roadmap_matrix.png"
     },
     {
       "id": "C17_gantt_timeline",
       "name": "季度月份甘特进度图",
-      "tags": ["时间轴", "甘特图", "研究进度", "规划"],
+      "tags": [
+        "gantt",
+        "timeline",
+        "roadmap",
+        "report"
+      ],
       "render_fn": "gantt_timeline",
       "thumbnail": "components/thumbnails/C17_gantt_timeline.png"
     },
     {
       "id": "C18_progress_cards",
       "name": "里程碑配图与环形进度卡",
-      "tags": ["进度环", "占比", "指标卡", "里程碑", "数据"],
+      "tags": [
+        "progress",
+        "kpi",
+        "cards",
+        "media",
+        "report"
+      ],
       "render_fn": "progress_cards",
       "thumbnail": "components/thumbnails/C18_progress_cards.png"
     },
     {
       "id": "C19_grid_cards",
       "name": "分栏标题网格卡片矩阵",
-      "tags": ["网格卡片", "指标体系", "矩阵", "预期成果"],
+      "tags": [
+        "grid",
+        "cards",
+        "matrix",
+        "report"
+      ],
       "render_fn": "grid_cards",
       "thumbnail": "components/thumbnails/C19_grid_cards.png"
     },
     {
       "id": "C20_kpi_grid",
       "name": "大数字关键指标网格卡",
-      "tags": ["数据", "指标", "大数字", "KPI", "网格", "汇报"],
+      "tags": [
+        "kpi",
+        "grid",
+        "cards",
+        "report"
+      ],
       "render_fn": "kpi_grid",
       "thumbnail": "components/thumbnails/C20_kpi_grid.png"
     },
     {
       "id": "C21_timeline_milestones",
       "name": "多阶段里程碑时间轴与底标卡",
-      "tags": ["时间轴", "里程碑", "阶段演进", "三栏", "指标", "汇报"],
+      "tags": [
+        "timeline",
+        "kpi",
+        "media",
+        "report"
+      ],
       "render_fn": "timeline_milestones",
       "thumbnail": "components/thumbnails/C21_timeline_milestones.png"
     },
     {
       "id": "C22_arrow_pair_rows",
       "name": "左右箭头成对映射行列表",
-      "tags": ["对比", "因果", "问题对策", "演进", "列表", "汇报"],
+      "tags": [
+        "comparison",
+        "cause-effect",
+        "flow",
+        "report"
+      ],
       "render_fn": "arrow_pair_rows",
       "thumbnail": "components/thumbnails/C22_arrow_pair_rows.png"
     },
     {
       "id": "C23_exhibit_wall",
       "name": "多宫格成果展陈画廊墙",
-      "tags": ["成果墙", "证书", "多图展示", "画廊", "汇报"],
+      "tags": [
+        "gallery",
+        "media",
+        "grid",
+        "report"
+      ],
       "render_fn": "exhibit_wall",
       "thumbnail": "components/thumbnails/C23_exhibit_wall.png"
     },
     {
       "id": "C24_pros_cons_split",
       "name": "优劣势/优势与挑战双栏对比组",
-      "tags": ["优缺点", "对比", "SWOT", "挑战", "双栏", "汇报"],
+      "tags": [
+        "pros-cons",
+        "comparison",
+        "two-column",
+        "report"
+      ],
       "render_fn": "pros_cons_split",
       "thumbnail": "components/thumbnails/C24_pros_cons_split.png"
     },
     {
       "id": "C25_chronicle_columns",
       "name": "多期编年纵向柱卡组",
-      "tags": ["发展历程", "年代轴", "多栏", "对比", "演进", "汇报"],
+      "tags": [
+        "timeline",
+        "columns",
+        "cards",
+        "report"
+      ],
       "render_fn": "chronicle_columns",
       "thumbnail": "components/thumbnails/C25_chronicle_columns.png"
     },
     {
       "id": "C26_io_architecture",
       "name": "输入-核心模块-输出系统架构图",
-      "tags": ["架构图", "输入输出", "流程图", "系统设计", "模型", "汇报"],
+      "tags": [
+        "architecture",
+        "flow",
+        "media",
+        "report"
+      ],
       "render_fn": "io_architecture",
       "thumbnail": "components/thumbnails/C26_io_architecture.png"
     },
     {
       "id": "C27_chevron_banner_steps",
       "name": "横向箭头递进步骤横幅条",
-      "tags": ["流程图", "步骤条", "横向步骤", "工作流", "汇报"],
+      "tags": [
+        "flow",
+        "roadmap",
+        "timeline",
+        "report"
+      ],
       "render_fn": "chevron_banner_steps",
       "thumbnail": "components/thumbnails/C27_chevron_banner_steps.png"
     },
     {
       "id": "C28_section_divider",
       "name": "章节过渡分隔主视觉",
-      "tags": ["过渡页", "章节页", "分隔页", "汇报", "通用"],
+      "tags": [
+        "divider",
+        "toc",
+        "general",
+        "report"
+      ],
       "render_fn": "section_divider",
       "thumbnail": "components/thumbnails/C28_section_divider.png"
     },
     {
       "id": "C29_hub_four_quadrants",
       "name": "中心圆核四向辐射布局组",
-      "tags": ["中心辐射", "四象限", "十字架构", "逻辑图", "汇报"],
+      "tags": [
+        "quadrants",
+        "architecture",
+        "cards",
+        "report"
+      ],
       "render_fn": "hub_four_quadrants",
       "thumbnail": "components/thumbnails/C29_hub_four_quadrants.png"
     },
     {
       "id": "C30_gantt_bar_table",
       "name": "表格化横向进度条甘特表",
-      "tags": ["甘特图", "进度表", "表格", "排期", "规划", "汇报"],
+      "tags": [
+        "gantt",
+        "table",
+        "timeline",
+        "roadmap",
+        "report"
+      ],
       "render_fn": "gantt_bar_table",
       "thumbnail": "components/thumbnails/C30_gantt_bar_table.png"
     },
     {
       "id": "C31_vertical_timeline",
       "name": "纵向节点里程碑时间轴",
-      "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
+      "tags": [
+        "timeline",
+        "flow",
+        "roadmap",
+        "report"
+      ],
       "render_fn": "vertical_timeline",
       "thumbnail": "components/thumbnails/C31_vertical_timeline.png"
     },
     {
       "id": "C32_pyramid_layers",
       "name": "多层金字塔与说明对齐组",
-      "tags": ["金字塔", "层级", "结构图", "逻辑图", "汇报"],
+      "tags": [
+        "pyramid",
+        "hierarchy",
+        "architecture",
+        "report"
+      ],
       "render_fn": "pyramid_layers",
       "thumbnail": "components/thumbnails/C32_pyramid_layers.png"
     },
     {
       "id": "C33_concentric_rings",
       "name": "同心圆环与辐射节点组",
-      "tags": ["同心圆", "圈层", "辐射", "核心逻辑", "汇报"],
+      "tags": [
+        "concentric",
+        "architecture",
+        "quadrants",
+        "report"
+      ],
       "render_fn": "concentric_rings",
       "thumbnail": "components/thumbnails/C33_concentric_rings.png"
     },
     {
       "id": "C34_venn_intersection",
       "name": "双核维恩交集对比组",
-      "tags": ["维恩图", "交集", "协同", "双核", "对比", "汇报"],
+      "tags": [
+        "venn",
+        "comparison",
+        "two-column",
+        "report"
+      ],
       "render_fn": "venn_intersection",
       "thumbnail": "components/thumbnails/C34_venn_intersection.png"
     },
     {
       "id": "C35_lifecycle_stages",
       "name": "多阶段生命周期柱卡组",
-      "tags": ["生命周期", "阶段演进", "柱状阶梯", "规划", "汇报"],
+      "tags": [
+        "lifecycle",
+        "timeline",
+        "columns",
+        "roadmap",
+        "report"
+      ],
       "render_fn": "lifecycle_stages",
       "thumbnail": "components/thumbnails/C35_lifecycle_stages.png"
     },
     {
       "id": "C36_funnel_conversion",
       "name": "漏斗转化链路流程组",
-      "tags": ["转化", "漏斗", "流程图", "用户旅程", "汇报"],
+      "tags": [
+        "funnel",
+        "flow",
+        "architecture",
+        "report"
+      ],
       "render_fn": "funnel_conversion",
       "thumbnail": "components/thumbnails/C36_funnel_conversion.png"
     },
     {
       "id": "C37_hub_mindmap",
       "name": "树状逻辑拆解导图组",
-      "tags": ["树状导图", "因果拆解", "思维导图", "逻辑图", "汇报"],
+      "tags": [
+        "mindmap",
+        "tree",
+        "hierarchy",
+        "cause-effect",
+        "report"
+      ],
       "render_fn": "hub_mindmap",
       "thumbnail": "components/thumbnails/C37_hub_mindmap.png"
     }

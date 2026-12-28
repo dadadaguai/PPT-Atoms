@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L15_two_case_cards",
   "name": "导语+双栏对称案例对比页",
-  "tags": ["对比", "案例", "双栏", "区域差异"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "two-column",
+    "comparison",
+    "cards",
+    "media",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +22,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -25,34 +37,66 @@
     "left_case": {
       "x": 0.0,
       "y": 0.258,
-      "w": 0.490,
+      "w": 0.49,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "left_case",
-      "params": { "header_style": "tint", "header_align": "left", "media_h_ratio": 0.56 }
+      "params": {
+        "header_style": "tint",
+        "header_align": "left",
+        "media_h_ratio": 0.56
+      }
     },
     "right_case": {
-      "x": 0.510,
+      "x": 0.51,
       "y": 0.258,
-      "w": 0.490,
+      "w": 0.49,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "right_case",
-      "params": { "header_style": "tint", "header_align": "left", "media_h_ratio": 0.56 }
+      "params": {
+        "header_style": "tint",
+        "header_align": "left",
+        "media_h_ratio": 0.56
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_case", "right_case"],
+    "required": [
+      "header",
+      "lead",
+      "left_case",
+      "right_case"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "left_case": { "type": "object" },
-      "right_case": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "left_case": {
+        "type": "object"
+      },
+      "right_case": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 9, "note": "左右对称案例对比卡片" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 9,
+      "note": "左右对称案例对比卡片"
+    }
   ]
 }

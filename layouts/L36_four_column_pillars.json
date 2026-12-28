@@ -2,8 +2,17 @@
   "schema_version": 1,
   "id": "L36_four_column_pillars",
   "name": "四栏并列撞色主题柱卡页",
-  "tags": ["四栏", "并列", "趋势对比", "汇报", "通用"],
-  "components_used": ["C05_section_header", "C07_panel_card"],
+  "tags": [
+    "four-column",
+    "columns",
+    "cards",
+    "comparison",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +21,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "col_1": {
       "x": 0.0,
@@ -21,7 +32,11 @@
       "h": 0.865,
       "component": "C07_panel_card",
       "content_key": "col_1",
-      "params": { "header_style": "solid", "header_text_color": "white", "header_h_ratio": 0.10 }
+      "params": {
+        "header_style": "solid",
+        "header_text_color": "white",
+        "header_h_ratio": 0.1
+      }
     },
     "col_2": {
       "x": 0.255,
@@ -30,16 +45,23 @@
       "h": 0.865,
       "component": "C07_panel_card",
       "content_key": "col_2",
-      "params": { "header_style": "warn_solid", "header_h_ratio": 0.10 }
+      "params": {
+        "header_style": "warn_solid",
+        "header_h_ratio": 0.1
+      }
     },
     "col_3": {
-      "x": 0.510,
+      "x": 0.51,
       "y": 0.135,
       "w": 0.235,
       "h": 0.865,
       "component": "C07_panel_card",
       "content_key": "col_3",
-      "params": { "header_style": "solid", "header_text_color": "white", "header_h_ratio": 0.10 }
+      "params": {
+        "header_style": "solid",
+        "header_text_color": "white",
+        "header_h_ratio": 0.1
+      }
     },
     "col_4": {
       "x": 0.765,
@@ -48,22 +70,49 @@
       "h": 0.865,
       "component": "C07_panel_card",
       "content_key": "col_4",
-      "params": { "header_style": "warn_solid", "header_h_ratio": 0.10 }
+      "params": {
+        "header_style": "warn_solid",
+        "header_h_ratio": 0.1
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "col_1", "col_2", "col_3", "col_4"],
+    "required": [
+      "header",
+      "col_1",
+      "col_2",
+      "col_3",
+      "col_4"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "col_1": { "type": "object" },
-      "col_2": { "type": "object" },
-      "col_3": { "type": "object" },
-      "col_4": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "col_1": {
+        "type": "object"
+      },
+      "col_2": {
+        "type": "object"
+      },
+      "col_3": {
+        "type": "object"
+      },
+      "col_4": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "steel-indigo-template.pptx", "page": 5, "note": "四列主色与强调色交替柱状对照卡" }
+    {
+      "file": "steel-indigo-template.pptx",
+      "page": 5,
+      "note": "四列主色与强调色交替柱状对照卡"
+    }
   ]
 }

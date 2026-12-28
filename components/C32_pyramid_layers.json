@@ -2,16 +2,41 @@
   "schema_version": 1,
   "id": "C32_pyramid_layers",
   "name": "多层金字塔与说明对齐组",
-  "tags": ["金字塔", "层级", "结构图", "逻辑图", "汇报"],
+  "tags": [
+    "pyramid",
+    "hierarchy",
+    "architecture",
+    "report"
+  ],
   "render_fn": "pyramid_layers",
-  "slots": ["layers"],
+  "slots": [
+    "layers"
+  ],
   "params": {},
   "text_budget": {
-    "title": { "max_chars": 16, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "note": { "max_chars": 48, "chars_per_line": 36, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "title": {
+      "max_chars": 16,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "note": {
+      "max_chars": 48,
+      "chars_per_line": 36,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 26, "note": "5层金字塔模型+右侧对齐说明卡" },
-    { "file": "sky-internet-blue-template.pptx", "page": 62, "note": "4层策略金字塔+右侧应用场景说明" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 26,
+      "note": "5层金字塔模型+右侧对齐说明卡"
+    },
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 62,
+      "note": "4层策略金字塔+右侧应用场景说明"
+    }
   ]
 }

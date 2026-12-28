@@ -2,8 +2,19 @@
   "schema_version": 1,
   "id": "L14_numbered_list_and_split",
   "name": "导语+编号要点条+左右不对称图卡页",
-  "tags": ["立项意义", "背景", "编号要点", "图文对比"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C15_numbered_callout_list", "C07_panel_card"],
+  "tags": [
+    "list",
+    "media",
+    "split",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C15_numbered_callout_list",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +23,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -37,7 +50,10 @@
       "h": 0.525,
       "component": "C07_panel_card",
       "content_key": "left_panel",
-      "params": { "media_h_ratio": 0.65, "points_bold": true }
+      "params": {
+        "media_h_ratio": 0.65,
+        "points_bold": true
+      }
     },
     "right_panel": {
       "x": 0.335,
@@ -46,22 +62,55 @@
       "h": 0.525,
       "component": "C07_panel_card",
       "content_key": "right_panel",
-      "params": { "media_h_ratio": 0.62, "footer_style": "solid" }
+      "params": {
+        "media_h_ratio": 0.62,
+        "footer_style": "solid"
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "numbered_list", "left_panel", "right_panel"],
+    "required": [
+      "header",
+      "lead",
+      "numbered_list",
+      "left_panel",
+      "right_panel"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "numbered_list": { "type": "object", "required": ["items"] },
-      "left_panel": { "type": "object" },
-      "right_panel": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "numbered_list": {
+        "type": "object",
+        "required": [
+          "items"
+        ]
+      },
+      "left_panel": {
+        "type": "object"
+      },
+      "right_panel": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 3, "note": "导语+01/02编号条+左图卡+右图与实色结论底栏" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 3,
+      "note": "导语+01/02编号条+左图卡+右图与实色结论底栏"
+    }
   ]
 }

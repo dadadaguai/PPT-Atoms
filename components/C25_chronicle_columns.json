@@ -2,16 +2,42 @@
   "schema_version": 1,
   "id": "C25_chronicle_columns",
   "name": "多期编年纵向柱卡组",
-  "tags": ["发展历程", "年代轴", "多栏", "对比", "演进", "汇报"],
+  "tags": [
+    "timeline",
+    "columns",
+    "cards",
+    "report"
+  ],
   "render_fn": "chronicle_columns",
-  "slots": ["columns"],
+  "slots": [
+    "columns"
+  ],
   "params": {},
   "text_budget": {
-    "period": { "max_chars": 12, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "body": { "max_chars": 100, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "footer": { "max_chars": 24, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "period": {
+      "max_chars": 12,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "body": {
+      "max_chars": 100,
+      "chars_per_line": 18,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "footer": {
+      "max_chars": 24,
+      "chars_per_line": 18,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "navy-slate-template.pptx", "page": 16, "note": "四列年份顶胶囊+要点卡+底深色标注条" }
+    {
+      "file": "navy-slate-template.pptx",
+      "page": 16,
+      "note": "四列年份顶胶囊+要点卡+底深色标注条"
+    }
   ]
 }

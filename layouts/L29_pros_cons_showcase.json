@@ -2,8 +2,16 @@
   "schema_version": 1,
   "id": "L29_pros_cons_showcase",
   "name": "优劣势/优势与挑战对称双栏页",
-  "tags": ["优缺点", "对比", "SWOT", "挑战", "汇报"],
-  "components_used": ["C05_section_header", "C24_pros_cons_split"],
+  "tags": [
+    "pros-cons",
+    "comparison",
+    "two-column",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C24_pros_cons_split"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +20,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "pros_cons": {
       "x": 0.0,
@@ -25,25 +35,59 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "pros_cons"],
+    "required": [
+      "header",
+      "pros_cons"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
       "pros_cons": {
         "type": "object",
-        "required": ["left_items", "right_items"],
+        "required": [
+          "left_items",
+          "right_items"
+        ],
         "properties": {
-          "left_header": { "type": "string" },
-          "right_header": { "type": "string" },
-          "left_items": { "type": "array", "minItems": 2, "maxItems": 5 },
-          "right_items": { "type": "array", "minItems": 2, "maxItems": 5 },
-          "center_media": { "type": "object" }
+          "left_header": {
+            "type": "string"
+          },
+          "right_header": {
+            "type": "string"
+          },
+          "left_items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "right_items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5
+          },
+          "center_media": {
+            "type": "object"
+          }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "navy-slate-template.pptx", "page": 3, "note": "优缺点+中心主图展示" },
-    { "file": "navy-slate-template.pptx", "page": 17, "note": "优势与挑战双栏对照" }
+    {
+      "file": "navy-slate-template.pptx",
+      "page": 3,
+      "note": "优缺点+中心主图展示"
+    },
+    {
+      "file": "navy-slate-template.pptx",
+      "page": 17,
+      "note": "优势与挑战双栏对照"
+    }
   ]
 }

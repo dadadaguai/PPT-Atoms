@@ -2,8 +2,17 @@
   "schema_version": 1,
   "id": "L22_two_by_two_cards",
   "name": "导语+四象限2×2网格卡片页",
-  "tags": ["四象限", "2x2", "多维梳理", "背景", "汇报"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "quadrants",
+    "grid",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +21,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "full_bar" }
+      "params": {
+        "variant": "full_bar"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -25,55 +36,102 @@
     "top_left": {
       "x": 0.0,
       "y": 0.258,
-      "w": 0.490,
+      "w": 0.49,
       "h": 0.355,
       "component": "C07_panel_card",
       "content_key": "top_left",
-      "params": { "header_style": "solid", "header_h_ratio": 0.20 }
+      "params": {
+        "header_style": "solid",
+        "header_h_ratio": 0.2
+      }
     },
     "top_right": {
-      "x": 0.510,
+      "x": 0.51,
       "y": 0.258,
-      "w": 0.490,
+      "w": 0.49,
       "h": 0.355,
       "component": "C07_panel_card",
       "content_key": "top_right",
-      "params": { "header_style": "solid", "header_h_ratio": 0.20 }
+      "params": {
+        "header_style": "solid",
+        "header_h_ratio": 0.2
+      }
     },
     "bottom_left": {
       "x": 0.0,
-      "y": 0.640,
-      "w": 0.490,
-      "h": 0.360,
+      "y": 0.64,
+      "w": 0.49,
+      "h": 0.36,
       "component": "C07_panel_card",
       "content_key": "bottom_left",
-      "params": { "header_style": "tint", "header_h_ratio": 0.20 }
+      "params": {
+        "header_style": "tint",
+        "header_h_ratio": 0.2
+      }
     },
     "bottom_right": {
-      "x": 0.510,
-      "y": 0.640,
-      "w": 0.490,
-      "h": 0.360,
+      "x": 0.51,
+      "y": 0.64,
+      "w": 0.49,
+      "h": 0.36,
       "component": "C07_panel_card",
       "content_key": "bottom_right",
-      "params": { "header_style": "solid", "header_h_ratio": 0.20, "footer_style": "tint" }
+      "params": {
+        "header_style": "solid",
+        "header_h_ratio": 0.2,
+        "footer_style": "tint"
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "top_left", "top_right", "bottom_left", "bottom_right"],
+    "required": [
+      "header",
+      "lead",
+      "top_left",
+      "top_right",
+      "bottom_left",
+      "bottom_right"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "top_left": { "type": "object" },
-      "top_right": { "type": "object" },
-      "bottom_left": { "type": "object" },
-      "bottom_right": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "top_left": {
+        "type": "object"
+      },
+      "top_right": {
+        "type": "object"
+      },
+      "bottom_left": {
+        "type": "object"
+      },
+      "bottom_right": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "emerald-green-template.pptx", "page": 3, "note": "四象限2×2多维度信息卡片" },
-    { "file": "emerald-green-template.pptx", "page": 4, "note": "2×2政策/能力展示卡片" }
+    {
+      "file": "emerald-green-template.pptx",
+      "page": 3,
+      "note": "四象限2×2多维度信息卡片"
+    },
+    {
+      "file": "emerald-green-template.pptx",
+      "page": 4,
+      "note": "2×2政策/能力展示卡片"
+    }
   ]
 }

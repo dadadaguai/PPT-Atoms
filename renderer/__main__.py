@@ -14,6 +14,7 @@ from .composer import (
     search_components,
     search_layouts,
     search_themes,
+    sync_all_indexes,
 )
 from .engine import REPO_ROOT, load_component, load_layout, load_theme
 from .qa import run_deck_qa
@@ -150,6 +151,12 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_index(args: argparse.Namespace) -> int:
+    counts = sync_all_indexes()
+    print(json.dumps({"synced": True, "counts": counts}, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _cmd_render(args: argparse.Namespace) -> int:
     spec_path = Path(args.input)
     with spec_path.open("r", encoding="utf-8") as fh:
@@ -258,6 +265,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Fail exit code on text overflows, <12pt/>32pt font violations, severe hollow cards (<15%%), or inconsistent headers.",
     )
     p_render.set_defaults(func=_cmd_render)
+
+    p_sync = sub.add_parser("sync-index", help="Rebuild themes/components/layouts index.json from atom files.")
+    p_sync.set_defaults(func=_cmd_sync_index)
 
     return parser
 

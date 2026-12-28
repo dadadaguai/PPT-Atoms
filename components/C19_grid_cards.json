@@ -2,17 +2,50 @@
   "schema_version": 1,
   "id": "C19_grid_cards",
   "name": "分栏标题网格卡片矩阵",
-  "tags": ["网格卡片", "指标体系", "矩阵", "预期成果"],
+  "tags": [
+    "grid",
+    "cards",
+    "matrix",
+    "report"
+  ],
   "render_fn": "grid_cards",
-  "slots": ["title", "subtitle", "columns"],
+  "slots": [
+    "title",
+    "subtitle",
+    "columns"
+  ],
   "params": {},
   "text_budget": {
-    "title": { "max_chars": 24, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "subtitle": { "max_chars": 36, "chars_per_line": 32, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "col_header": { "max_chars": 16, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "items": { "max_chars": 18, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+    "title": {
+      "max_chars": 24,
+      "chars_per_line": 22,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "subtitle": {
+      "max_chars": 36,
+      "chars_per_line": 32,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "col_header": {
+      "max_chars": 16,
+      "chars_per_line": 14,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "items": {
+      "max_chars": 18,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 15, "note": "双柱色头+2×4圆角指标小卡片" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 15,
+      "note": "双柱色头+2×4圆角指标小卡片"
+    }
   ]
 }

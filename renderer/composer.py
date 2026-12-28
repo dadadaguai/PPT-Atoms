@@ -27,19 +27,217 @@ from .engine import (
 )
 
 
+TAG_ALIASES: dict[str, str] = {
+    # Theme colors & moods
+    "蓝色": "blue",
+    "深蓝": "blue",
+    "湖蓝": "blue",
+    "青蓝": "blue",
+    "科技蓝": "blue",
+    "钴蓝": "blue",
+    "浅蓝": "sky",
+    "钢青": "indigo",
+    "海军蓝": "navy",
+    "藏青": "navy",
+    "红色": "red",
+    "正红": "red",
+    "绿色": "green",
+    "翠绿": "green",
+    "墨绿": "green",
+    "深绿": "green",
+    "正式": "formal",
+    "庄重": "formal",
+    "稳重": "formal",
+    "现代": "modern",
+    "商务": "business",
+    "咨询": "business",
+    "科技": "tech",
+    "工程": "tech",
+    "互联网": "tech",
+    "撞色": "contrast",
+    "红蓝撞色": "contrast",
+    "高密度": "high-density",
+    "汇报": "report",
+    "年终汇报": "report",
+    "通用": "general",
+    # Structure & diagram types
+    "封面": "cover",
+    "封底": "cover",
+    "致谢": "cover",
+    "目录": "toc",
+    "提纲": "toc",
+    "导航": "toc",
+    "过渡页": "divider",
+    "章节页": "divider",
+    "分隔页": "divider",
+    "页眉": "header",
+    "导语": "lead",
+    "结论": "conclusion",
+    "页脚": "footer",
+    "卡片": "cards",
+    "多栏": "columns",
+    "双栏": "two-column",
+    "三栏": "three-column",
+    "四栏": "four-column",
+    "网格": "grid",
+    "分栏": "split",
+    "列表": "list",
+    "要点": "list",
+    "画廊": "gallery",
+    "展陈": "gallery",
+    "配图": "media",
+    "图文": "media",
+    "图文展示": "media",
+    "表格": "table",
+    "矩阵": "matrix",
+    "对比": "comparison",
+    "优缺点": "pros-cons",
+    "优劣势": "pros-cons",
+    "swot": "pros-cons",
+    "时间轴": "timeline",
+    "里程碑": "timeline",
+    "演进": "timeline",
+    "编年": "timeline",
+    "甘特图": "gantt",
+    "排期": "gantt",
+    "进度表": "gantt",
+    "研究进度": "gantt",
+    "生命周期": "lifecycle",
+    "阶段演进": "lifecycle",
+    "技术路线": "roadmap",
+    "规划": "roadmap",
+    "流程": "flow",
+    "流程图": "flow",
+    "步骤条": "flow",
+    "工作流": "flow",
+    "漏斗": "funnel",
+    "转化": "funnel",
+    "架构": "architecture",
+    "架构图": "architecture",
+    "输入输出": "architecture",
+    "树状": "tree",
+    "大括号": "tree",
+    "层级": "pyramid",
+    "金字塔": "pyramid",
+    "同心圆": "concentric",
+    "圈层": "concentric",
+    "维恩图": "venn",
+    "交集": "venn",
+    "四象限": "quadrants",
+    "中心辐射": "quadrants",
+    "思维导图": "mindmap",
+    "树状导图": "mindmap",
+    "因果": "cause-effect",
+    "问题对策": "cause-effect",
+    "指标": "kpi",
+    "数据": "kpi",
+    "大数字": "kpi",
+    "进度环": "progress",
+    "占比": "progress",
+}
+
+
+def _normalize_tag_query(q: str) -> list[str]:
+    ql = q.strip().lower()
+    mapped = TAG_ALIASES.get(ql)
+    return [ql, mapped] if mapped and mapped != ql else [ql]
+
+
 def _matches_tags(
     entry: dict[str, Any], query_tags: list[str] | None, match_all: bool
 ) -> bool:
     if not query_tags:
         return True
     tags = [t.lower() for t in entry.get("tags", [])]
-    haystack = " ".join([entry.get("name", ""), entry.get("description", ""), *tags]).lower()
+    haystack = " ".join([entry.get("id", ""), entry.get("name", ""), entry.get("description", ""), *tags]).lower()
 
     def _hit(q: str) -> bool:
-        ql = q.lower()
-        return ql in tags or ql in haystack
+        return any(cand in tags or cand in haystack for cand in _normalize_tag_query(q))
 
     return all(_hit(q) for q in query_tags) if match_all else any(_hit(q) for q in query_tags)
+
+
+def sync_all_indexes() -> dict[str, int]:
+    """Rebuild themes/components/layouts `index.json` cleanly from individual JSON definitions."""
+    counts: dict[str, int] = {}
+
+    # 1. themes/index.json
+    themes_idx_path = THEMES_DIR / "index.json"
+    existing_t = {
+        t["id"]: t for t in _load_json(themes_idx_path).get("themes", [])
+    } if themes_idx_path.exists() else {}
+    theme_entries = []
+    for p in sorted(THEMES_DIR.glob("*.json")):
+        if p.name in ("index.json", "_template.json"):
+            continue
+        doc = _load_json(p)
+        tid = doc["id"]
+        prev = existing_t.get(tid, {})
+        theme_entries.append(
+            {
+                "id": tid,
+                "name": doc["name"],
+                "description": doc.get("description", prev.get("description", "")),
+                "tags": doc.get("tags", []),
+                "primary_color": doc["colors"]["main"],
+            }
+        )
+    themes_idx_path.write_text(
+        json.dumps({"schema_version": 1, "themes": theme_entries}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    counts["themes"] = len(theme_entries)
+
+    # 2. components/index.json
+    comps_idx_path = COMPONENTS_DIR / "index.json"
+    existing_c = {
+        c["id"]: c for c in _load_json(comps_idx_path).get("components", [])
+    } if comps_idx_path.exists() else {}
+    comp_entries = []
+    for p in sorted(COMPONENTS_DIR.glob("C*.json")):
+        doc = _load_json(p)
+        cid = doc["id"]
+        prev = existing_c.get(cid, {})
+        comp_entries.append(
+            {
+                "id": cid,
+                "name": doc["name"],
+                "tags": doc.get("tags", []),
+                "render_fn": doc["render_fn"],
+                "thumbnail": prev.get("thumbnail", f"components/thumbnails/{cid}.png"),
+            }
+        )
+    comps_idx_path.write_text(
+        json.dumps({"schema_version": 1, "components": comp_entries}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    counts["components"] = len(comp_entries)
+
+    # 3. layouts/index.json
+    lays_idx_path = LAYOUTS_DIR / "index.json"
+    existing_l = {
+        l["id"]: l for l in _load_json(lays_idx_path).get("layouts", [])
+    } if lays_idx_path.exists() else {}
+    lay_entries = []
+    for p in sorted(LAYOUTS_DIR.glob("L*.json")):
+        doc = _load_json(p)
+        lid = doc["id"]
+        prev = existing_l.get(lid, {})
+        lay_entries.append(
+            {
+                "id": lid,
+                "name": doc["name"],
+                "tags": doc.get("tags", []),
+                "components_used": doc.get("components_used", []),
+                "thumbnail": prev.get("thumbnail", f"layouts/thumbnails/{lid}.png"),
+            }
+        )
+    lays_idx_path.write_text(
+        json.dumps({"schema_version": 1, "layouts": lay_entries}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    counts["layouts"] = len(lay_entries)
+    return counts
 
 
 def search_themes(tags: list[str] | None = None, match_all: bool = False) -> list[dict[str, Any]]:

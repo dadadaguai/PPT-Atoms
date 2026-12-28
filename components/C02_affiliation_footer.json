@@ -2,9 +2,15 @@
   "schema_version": 1,
   "id": "C02_affiliation_footer",
   "name": "底部多单位信息栏",
-  "tags": ["封面", "封底", "单位栏", "页脚"],
+  "tags": [
+    "cover",
+    "footer",
+    "general"
+  ],
   "render_fn": "affiliation_footer",
-  "slots": ["affiliations"],
+  "slots": [
+    "affiliations"
+  ],
   "params": {
     "bar_height_ratio": 0.193,
     "notch_w_ratio": 0.095,
@@ -12,9 +18,18 @@
     "item_size": "body"
   },
   "text_budget": {
-    "affiliations": { "max_chars": 18, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+    "affiliations": {
+      "max_chars": 18,
+      "chars_per_line": 18,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 1, "note": "底部四栏单位条与顶部白色倒三角缺口" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 1,
+      "note": "底部四栏单位条与顶部白色倒三角缺口"
+    }
   ]
 }

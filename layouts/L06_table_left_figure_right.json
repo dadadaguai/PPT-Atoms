@@ -2,8 +2,20 @@
   "schema_version": 1,
   "id": "L06_table_left_figure_right",
   "name": "导语+左对比表格+右图卡+底条页",
-  "tags": ["对比", "数据", "表格", "参数评估"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C10_comparison_table", "C07_panel_card", "C08_tag_conclusion_bar"],
+  "tags": [
+    "table",
+    "comparison",
+    "media",
+    "split",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C10_comparison_table",
+    "C07_panel_card",
+    "C08_tag_conclusion_bar"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -51,41 +63,99 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_table", "right_panel", "conclusion"],
+    "required": [
+      "header",
+      "lead",
+      "left_table",
+      "right_panel",
+      "conclusion"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
-        "properties": { "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } } }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "left_table": {
         "type": "object",
-        "required": ["headers", "rows"],
+        "required": [
+          "headers",
+          "rows"
+        ],
         "properties": {
-          "headers": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string" } },
+          "headers": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
           "rows": {
             "type": "array",
             "minItems": 2,
             "maxItems": 8,
-            "items": { "type": "array", "items": { "type": "string" } }
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         }
       },
-      "right_panel": { "type": "object" },
+      "right_panel": {
+        "type": "object"
+      },
       "conclusion": {
         "type": "object",
-        "required": ["tag", "text"],
-        "properties": { "tag": { "type": "string" }, "text": { "type": "string" } }
+        "required": [
+          "tag",
+          "text"
+        ],
+        "properties": {
+          "tag": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
       }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 6, "note": "左参数对比表+右原理图卡+底标签条" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 6,
+      "note": "左参数对比表+右原理图卡+底标签条"
+    }
   ]
 }

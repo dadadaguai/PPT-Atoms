@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L21_three_column_cards",
   "name": "导语+三栏等宽主题卡片+底条页",
-  "tags": ["三栏", "并列", "方法对比", "汇报", "方案"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "three-column",
+    "columns",
+    "cards",
+    "conclusion",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +22,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "full_bar" }
+      "params": {
+        "variant": "full_bar"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -25,45 +37,88 @@
     "col_left": {
       "x": 0.0,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_left",
-      "params": { "header_style": "solid", "footer_style": "tint", "media_h_ratio": 0.36 }
+      "params": {
+        "header_style": "solid",
+        "footer_style": "tint",
+        "media_h_ratio": 0.36
+      }
     },
     "col_mid": {
-      "x": 0.340,
+      "x": 0.34,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_mid",
-      "params": { "header_style": "solid", "footer_style": "tint", "media_h_ratio": 0.36 }
+      "params": {
+        "header_style": "solid",
+        "footer_style": "tint",
+        "media_h_ratio": 0.36
+      }
     },
     "col_right": {
-      "x": 0.680,
+      "x": 0.68,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_right",
-      "params": { "header_style": "solid", "footer_style": "tint", "media_h_ratio": 0.36 }
+      "params": {
+        "header_style": "solid",
+        "footer_style": "tint",
+        "media_h_ratio": 0.36
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "col_left", "col_mid", "col_right"],
+    "required": [
+      "header",
+      "lead",
+      "col_left",
+      "col_mid",
+      "col_right"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "col_left": { "type": "object" },
-      "col_mid": { "type": "object" },
-      "col_right": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "col_left": {
+        "type": "object"
+      },
+      "col_mid": {
+        "type": "object"
+      },
+      "col_right": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "emerald-green-template.pptx", "page": 11, "note": "全宽色条页眉+导语+三栏并列卡片" },
-    { "file": "emerald-green-template.pptx", "page": 12, "note": "三栏并列卡片+底部配图与要点" }
+    {
+      "file": "emerald-green-template.pptx",
+      "page": 11,
+      "note": "全宽色条页眉+导语+三栏并列卡片"
+    },
+    {
+      "file": "emerald-green-template.pptx",
+      "page": 12,
+      "note": "三栏并列卡片+底部配图与要点"
+    }
   ]
 }

@@ -2,8 +2,19 @@
   "schema_version": 1,
   "id": "L03_dual_panel_conclusion",
   "name": "导语+双栏复合卡片+底条结论页",
-  "tags": ["对比", "政策", "背景", "双栏", "成效展示"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C08_tag_conclusion_bar"],
+  "tags": [
+    "two-column",
+    "cards",
+    "comparison",
+    "conclusion",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card",
+    "C08_tag_conclusion_bar"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -35,9 +46,9 @@
       }
     },
     "right_panel": {
-      "x": 0.550,
+      "x": 0.55,
       "y": 0.326,
-      "w": 0.450,
+      "w": 0.45,
       "h": 0.542,
       "component": "C07_panel_card",
       "content_key": "right_panel",
@@ -58,37 +69,74 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_panel", "right_panel", "conclusion"],
+    "required": [
+      "header",
+      "lead",
+      "left_panel",
+      "right_panel",
+      "conclusion"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
+        "required": [
+          "badge",
+          "title"
+        ],
         "properties": {
-          "badge": { "type": "string" },
-          "title": { "type": "string" }
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
         }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
+        "required": [
+          "points"
+        ],
         "properties": {
-          "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } }
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
         }
       },
-      "left_panel": { "type": "object" },
-      "right_panel": { "type": "object" },
+      "left_panel": {
+        "type": "object"
+      },
+      "right_panel": {
+        "type": "object"
+      },
       "conclusion": {
         "type": "object",
-        "required": ["tag", "text"],
+        "required": [
+          "tag",
+          "text"
+        ],
         "properties": {
-          "tag": { "type": "string" },
-          "text": { "type": "string" }
+          "tag": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
         }
       }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 3, "note": "导语+双栏图文要点卡片+底标签条" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 3,
+      "note": "导语+双栏图文要点卡片+底标签条"
+    }
   ]
 }

@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L05_wide_left_narrow_right",
   "name": "导语+左宽右窄双面板页",
-  "tags": ["机理", "实验结果", "图文对比", "双栏"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "two-column",
+    "split",
+    "media",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -49,24 +59,58 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "left_panel", "right_panel"],
+    "required": [
+      "header",
+      "lead",
+      "left_panel",
+      "right_panel"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
-        "properties": { "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } } }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
-      "left_panel": { "type": "object" },
-      "right_panel": { "type": "object" }
+      "left_panel": {
+        "type": "object"
+      },
+      "right_panel": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 5, "note": "左宽图卡带分割线总结+右窄要点配图卡" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 5,
+      "note": "左宽图卡带分割线总结+右窄要点配图卡"
+    }
   ]
 }

@@ -2,19 +2,40 @@
   "schema_version": 1,
   "id": "C03_toc_sidebar",
   "name": "左侧切角目录竖栏",
-  "tags": ["目录", "侧边栏", "过渡页"],
+  "tags": [
+    "toc",
+    "divider",
+    "general"
+  ],
   "render_fn": "toc_sidebar",
-  "slots": ["title", "subtitle_en"],
+  "slots": [
+    "title",
+    "subtitle_en"
+  ],
   "params": {
     "sidebar_width_ratio": 0.303,
     "title_size": 52,
     "subtitle_size": 28
   },
   "text_budget": {
-    "title": { "max_chars": 6, "chars_per_line": 1, "overflow_strategy": "shrink_font", "min_font_size_pt": 32 },
-    "subtitle_en": { "max_chars": 16, "chars_per_line": 16, "overflow_strategy": "shrink_font", "min_font_size_pt": 16 }
+    "title": {
+      "max_chars": 6,
+      "chars_per_line": 1,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 32
+    },
+    "subtitle_en": {
+      "max_chars": 16,
+      "chars_per_line": 16,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 16
+    }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 2, "note": "左侧深色切角侧栏+竖排中文标题+外框白卡" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 2,
+      "note": "左侧深色切角侧栏+竖排中文标题+外框白卡"
+    }
   ]
 }

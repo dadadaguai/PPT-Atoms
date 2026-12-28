@@ -2,67 +2,126 @@
   "schema_version": 1,
   "themes": [
     {
-      "id": "blue-academic",
-      "name": "沉稳深海蓝",
-      "description": "高对比深海蓝配色体系，适用于正式工作汇报、技术评审、项目答辩与战略总结等高信息密度展示场景（16:9 宽屏）。",
-      "tags": ["蓝色", "深蓝", "汇报", "通用", "庄重", "正式", "科研"],
-      "file": "themes/blue-academic.json"
-    },
-    {
       "id": "azure-horizon",
       "name": "现代湖青蓝",
       "description": "明快现代青蓝配色体系，适用于项目汇报、方案宣讲、季度复盘与学术交流等场景（16:9 宽屏）。",
-      "tags": ["蓝色", "湖蓝", "青蓝", "汇报", "通用", "现代", "科研"],
-      "file": "themes/azure-horizon.json"
+      "tags": [
+        "blue",
+        "modern",
+        "high-density",
+        "general",
+        "report"
+      ],
+      "primary_color": "#0249A1"
     },
     {
-      "id": "red-annual-report",
-      "name": "正红高亮汇报",
-      "description": "高对比中国红配色体系，适用于年终汇报、工作复盘、政企报告与重点成果展示等场景（16:9 宽屏）。",
-      "tags": ["红色", "汇报", "年终汇报", "通用", "政企", "高亮"],
-      "file": "themes/red-annual-report.json"
-    },
-    {
-      "id": "emerald-green",
-      "name": "翠绿生机",
-      "description": "高信息密度翠绿配色体系，适用于项目汇报、生态环保、农业科技、业务复盘与多维分析展示（16:9 宽屏）。",
-      "tags": ["绿色", "翠绿", "汇报", "通用", "生态", "高密度"],
-      "file": "themes/emerald-green.json"
-    },
-    {
-      "id": "forest-pine",
-      "name": "松林墨绿",
-      "description": "沉稳高对比墨绿配色体系，适用于工程结题、医疗医药汇报、年度经营复盘与成果展陈（16:9 宽屏）。",
-      "tags": ["绿色", "墨绿", "深绿", "汇报", "通用", "稳重", "工程", "高密度"],
-      "file": "themes/forest-pine.json"
-    },
-    {
-      "id": "navy-slate",
-      "name": "海军藏青蓝",
-      "description": "克制极简的商务咨询藏青蓝配色体系，适用于技术对比、优劣势剖析、行业研报、发展编年与管理汇报（16:9 宽屏）。",
-      "tags": ["蓝色", "藏青", "海军蓝", "汇报", "通用", "商务", "咨询", "极简"],
-      "file": "themes/navy-slate.json"
+      "id": "blue-academic",
+      "name": "沉稳深海蓝",
+      "description": "高对比深海蓝配色体系，适用于正式工作汇报、技术评审、项目答辩与战略总结等高信息密度展示场景（16:9 宽屏）。",
+      "tags": [
+        "blue",
+        "formal",
+        "high-density",
+        "general",
+        "report"
+      ],
+      "primary_color": "#0046A5"
     },
     {
       "id": "cobalt-tech",
       "name": "科技钴蓝",
       "description": "明快清透的科技钴蓝与冰蓝配色体系，适用于技术架构、数据建模、产品研发、系统演示与工程汇报（16:9 宽屏）。",
-      "tags": ["蓝色", "科技蓝", "钴蓝", "汇报", "通用", "现代", "数据", "工程"],
-      "file": "themes/cobalt-tech.json"
+      "tags": [
+        "blue",
+        "tech",
+        "modern",
+        "high-density",
+        "general",
+        "report"
+      ],
+      "primary_color": "#004AAD"
     },
     {
-      "id": "steel-indigo",
-      "name": "钢青红撞色",
-      "description": "钢青蓝与朱砂红双强调配色体系，适用于重点项目申报、阶段评审、团队介绍、风险管理与进度汇报（16:9 宽屏）。",
-      "tags": ["蓝色", "钢蓝", "红蓝撞色", "汇报", "通用", "正式", "研发", "管理"],
-      "file": "themes/steel-indigo.json"
+      "id": "emerald-green",
+      "name": "翠绿生机",
+      "description": "高信息密度翠绿配色体系，适用于项目汇报、生态环保、农业科技、业务复盘与多维分析展示（16:9 宽屏）。",
+      "tags": [
+        "green",
+        "modern",
+        "high-density",
+        "general",
+        "report"
+      ],
+      "primary_color": "#11754F"
+    },
+    {
+      "id": "forest-pine",
+      "name": "松林墨绿",
+      "description": "沉稳高对比墨绿配色体系，适用于工程结题、医疗医药汇报、年度经营复盘与成果展陈（16:9 宽屏）。",
+      "tags": [
+        "green",
+        "formal",
+        "business",
+        "general",
+        "report"
+      ],
+      "primary_color": "#005826"
+    },
+    {
+      "id": "navy-slate",
+      "name": "海军藏青蓝",
+      "description": "克制极简的商务咨询藏青蓝配色体系，适用于技术对比、优劣势剖析、行业研报、发展编年与管理汇报（16:9 宽屏）。",
+      "tags": [
+        "blue",
+        "navy",
+        "business",
+        "formal",
+        "general",
+        "report"
+      ],
+      "primary_color": "#1E4171"
+    },
+    {
+      "id": "red-annual-report",
+      "name": "正红高亮汇报",
+      "description": "高对比中国红配色体系，适用于年终汇报、工作复盘、政企报告与重点成果展示等场景（16:9 宽屏）。",
+      "tags": [
+        "red",
+        "formal",
+        "contrast",
+        "general",
+        "report"
+      ],
+      "primary_color": "#AB1E21"
     },
     {
       "id": "sky-internet-blue",
       "name": "浅蓝互联网逻辑风",
       "description": "通透轻盈的浅蓝与电光蓝商务配色体系，适用于互联网产品汇报、逻辑架构拆解、商业分析与用户增长演示（16:9 宽屏）。",
-      "tags": ["蓝色", "浅蓝", "互联网", "商务蓝", "逻辑图表", "通用", "汇报", "产品"],
-      "file": "themes/sky-internet-blue.json"
+      "tags": [
+        "blue",
+        "sky",
+        "modern",
+        "tech",
+        "business",
+        "general",
+        "report"
+      ],
+      "primary_color": "#1A45D1"
+    },
+    {
+      "id": "steel-indigo",
+      "name": "钢青红撞色",
+      "description": "钢青蓝与朱砂红双强调配色体系，适用于重点项目申报、阶段评审、团队介绍、风险管理与进度汇报（16:9 宽屏）。",
+      "tags": [
+        "blue",
+        "indigo",
+        "contrast",
+        "tech",
+        "general",
+        "report"
+      ],
+      "primary_color": "#31589D"
     }
   ]
 }

@@ -2,24 +2,73 @@
   "schema_version": 1,
   "id": "C14_banner_cover_hero",
   "name": "通栏横幅封面主视觉",
-  "tags": ["封面", "封底", "横幅", "致谢", "汇报", "通用"],
+  "tags": [
+    "cover",
+    "general",
+    "report"
+  ],
   "render_fn": "banner_cover_hero",
-  "slots": ["kicker", "emblem", "title", "subtitle", "presenter", "meta_lines"],
+  "slots": [
+    "kicker",
+    "emblem",
+    "title",
+    "subtitle",
+    "presenter",
+    "meta_lines"
+  ],
   "params": {
     "kicker_size": "pill",
     "title_size": 48,
     "subtitle_size": 34
   },
   "text_budget": {
-    "kicker": { "max_chars": 34, "chars_per_line": 34, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
-    "emblem": { "max_chars": 12, "chars_per_line": 12, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
-    "title": { "max_chars": 26, "chars_per_line": 18, "overflow_strategy": "shrink_font", "min_font_size_pt": 28 },
-    "subtitle": { "max_chars": 24, "chars_per_line": 20, "overflow_strategy": "shrink_font", "min_font_size_pt": 22 },
-    "presenter": { "max_chars": 28, "chars_per_line": 28, "overflow_strategy": "shrink_font", "min_font_size_pt": 13 },
-    "meta_lines": { "max_chars": 40, "chars_per_line": 40, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 }
+    "kicker": {
+      "max_chars": 34,
+      "chars_per_line": 34,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 12
+    },
+    "emblem": {
+      "max_chars": 12,
+      "chars_per_line": 12,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 9
+    },
+    "title": {
+      "max_chars": 26,
+      "chars_per_line": 18,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 28
+    },
+    "subtitle": {
+      "max_chars": 24,
+      "chars_per_line": 20,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 22
+    },
+    "presenter": {
+      "max_chars": 28,
+      "chars_per_line": 28,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 13
+    },
+    "meta_lines": {
+      "max_chars": 40,
+      "chars_per_line": 40,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    }
   },
   "source_examples": [
-    { "file": "ocean-blue-fund-template.pptx", "page": 1, "note": "全宽渐变横幅封面+居中汇报人及三行落款" },
-    { "file": "ocean-blue-fund-template.pptx", "page": 18, "note": "双行致谢封底复用同构件" }
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 1,
+      "note": "全宽渐变横幅封面+居中汇报人及三行落款"
+    },
+    {
+      "file": "ocean-blue-fund-template.pptx",
+      "page": 18,
+      "note": "双行致谢封底复用同构件"
+    }
   ]
 }

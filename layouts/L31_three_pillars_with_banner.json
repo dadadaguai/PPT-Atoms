@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L31_three_pillars_with_banner",
   "name": "实色导语+三栏实头图文对照页",
-  "tags": ["三栏", "并列", "模式对比", "图文展示", "汇报"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card"],
+  "tags": [
+    "three-column",
+    "columns",
+    "cards",
+    "comparison",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -12,7 +22,9 @@
       "h": 0.095,
       "component": "C05_section_header",
       "content_key": "header",
-      "params": { "variant": "open_numeral" }
+      "params": {
+        "variant": "open_numeral"
+      }
     },
     "lead": {
       "x": 0.0,
@@ -21,49 +33,87 @@
       "h": 0.105,
       "component": "C06_lead_banner",
       "content_key": "lead",
-      "params": { "banner_style": "solid" }
+      "params": {
+        "banner_style": "solid"
+      }
     },
     "col_left": {
       "x": 0.0,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_left",
-      "params": { "header_style": "tint", "media_h_ratio": 0.45 }
+      "params": {
+        "header_style": "tint",
+        "media_h_ratio": 0.45
+      }
     },
     "col_mid": {
-      "x": 0.340,
+      "x": 0.34,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_mid",
-      "params": { "header_style": "tint", "media_h_ratio": 0.45 }
+      "params": {
+        "header_style": "tint",
+        "media_h_ratio": 0.45
+      }
     },
     "col_right": {
-      "x": 0.680,
+      "x": 0.68,
       "y": 0.258,
-      "w": 0.320,
+      "w": 0.32,
       "h": 0.742,
       "component": "C07_panel_card",
       "content_key": "col_right",
-      "params": { "header_style": "tint", "media_h_ratio": 0.45 }
+      "params": {
+        "header_style": "tint",
+        "media_h_ratio": 0.45
+      }
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "col_left", "col_mid", "col_right"],
+    "required": [
+      "header",
+      "lead",
+      "col_left",
+      "col_mid",
+      "col_right"
+    ],
     "additionalProperties": false,
     "properties": {
-      "header": { "type": "object", "required": ["badge", "title"] },
-      "lead": { "type": "object", "required": ["points"] },
-      "col_left": { "type": "object" },
-      "col_mid": { "type": "object" },
-      "col_right": { "type": "object" }
+      "header": {
+        "type": "object",
+        "required": [
+          "badge",
+          "title"
+        ]
+      },
+      "lead": {
+        "type": "object",
+        "required": [
+          "points"
+        ]
+      },
+      "col_left": {
+        "type": "object"
+      },
+      "col_mid": {
+        "type": "object"
+      },
+      "col_right": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "navy-slate-template.pptx", "page": 8, "note": "实色顶栏导语+01/02/03三列图文卡" }
+    {
+      "file": "navy-slate-template.pptx",
+      "page": 8,
+      "note": "实色顶栏导语+01/02/03三列图文卡"
+    }
   ]
 }

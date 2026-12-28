@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L11_media_row_and_badge_list",
   "name": "导语+横排多图+底标签行列表页",
-  "tags": ["效益", "应用", "多图横排", "标签列表"],
-  "components_used": ["C05_section_header", "C06_lead_banner", "C07_panel_card", "C12_badge_rows"],
+  "tags": [
+    "media",
+    "list",
+    "cards",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C06_lead_banner",
+    "C07_panel_card",
+    "C12_badge_rows"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -23,7 +33,7 @@
     },
     "media_row": {
       "x": 0.0,
-      "y": 0.320,
+      "y": 0.32,
       "w": 1.0,
       "h": 0.345,
       "component": "C07_panel_card",
@@ -40,23 +50,53 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "lead", "media_row", "badge_list"],
+    "required": [
+      "header",
+      "lead",
+      "media_row",
+      "badge_list"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "lead": {
         "type": "object",
-        "required": ["points"],
-        "properties": { "points": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "string" } } }
+        "required": [
+          "points"
+        ],
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
-      "media_row": { "type": "object" },
+      "media_row": {
+        "type": "object"
+      },
       "badge_list": {
         "type": "object",
-        "required": ["rows"],
+        "required": [
+          "rows"
+        ],
         "properties": {
           "rows": {
             "type": "array",
@@ -64,8 +104,18 @@
             "maxItems": 4,
             "items": {
               "type": "object",
-              "required": ["badge", "description"],
-              "properties": { "badge": { "type": "string" }, "description": { "type": "string" } }
+              "required": [
+                "badge",
+                "description"
+              ],
+              "properties": {
+                "badge": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
             }
           }
         }
@@ -73,6 +123,10 @@
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 16, "note": "上四列图展示+下三行徽章说明" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 16,
+      "note": "上四列图展示+下三行徽章说明"
+    }
   ]
 }

@@ -2,17 +2,49 @@
   "schema_version": 1,
   "id": "C37_hub_mindmap",
   "name": "树状逻辑拆解导图组",
-  "tags": ["树状导图", "因果拆解", "思维导图", "逻辑图", "汇报"],
+  "tags": [
+    "mindmap",
+    "tree",
+    "hierarchy",
+    "cause-effect",
+    "report"
+  ],
   "render_fn": "hub_mindmap",
-  "slots": ["root", "branches"],
+  "slots": [
+    "root",
+    "branches"
+  ],
   "params": {},
   "text_budget": {
-    "root": { "max_chars": 14, "chars_per_line": 7, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
-    "branch": { "max_chars": 16, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
-    "leaf": { "max_chars": 26, "chars_per_line": 20, "overflow_strategy": "shrink_font", "min_font_size_pt": 8 }
+    "root": {
+      "max_chars": 14,
+      "chars_per_line": 7,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 11
+    },
+    "branch": {
+      "max_chars": 16,
+      "chars_per_line": 10,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 10
+    },
+    "leaf": {
+      "max_chars": 26,
+      "chars_per_line": 20,
+      "overflow_strategy": "shrink_font",
+      "min_font_size_pt": 8
+    }
   },
   "source_examples": [
-    { "file": "sky-internet-blue-template.pptx", "page": 66, "note": "根因节点->二级分类->末梢举措树状导图" },
-    { "file": "sky-internet-blue-template.pptx", "page": 68, "note": "多层树状因果拆解" }
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 66,
+      "note": "根因节点->二级分类->末梢举措树状导图"
+    },
+    {
+      "file": "sky-internet-blue-template.pptx",
+      "page": 68,
+      "note": "多层树状因果拆解"
+    }
   ]
 }

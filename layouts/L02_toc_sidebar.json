@@ -2,8 +2,16 @@
   "schema_version": 1,
   "id": "L02_toc_sidebar",
   "name": "左侧栏目录与章节导航页",
-  "tags": ["目录", "提纲", "过渡页", "导航"],
-  "components_used": ["C03_toc_sidebar", "C04_toc_list"],
+  "tags": [
+    "toc",
+    "divider",
+    "general",
+    "report"
+  ],
+  "components_used": [
+    "C03_toc_sidebar",
+    "C04_toc_list"
+  ],
   "regions": {
     "sidebar": {
       "x": 0.0,
@@ -17,46 +25,80 @@
       "x": 0.34,
       "y": 0.22,
       "w": 0.64,
-      "h": 0.60,
+      "h": 0.6,
       "component": "C04_toc_list",
       "content_key": "toc"
     }
   },
   "content_schema": {
     "type": "object",
-    "required": ["sidebar", "toc"],
+    "required": [
+      "sidebar",
+      "toc"
+    ],
     "additionalProperties": false,
     "properties": {
       "sidebar": {
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "additionalProperties": false,
         "properties": {
-          "title": { "type": "string", "minLength": 1 },
-          "subtitle_en": { "type": "string" }
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subtitle_en": {
+            "type": "string"
+          }
         }
       },
       "toc": {
         "type": "object",
-        "required": ["items"],
+        "required": [
+          "items"
+        ],
         "additionalProperties": false,
         "properties": {
           "items": {
             "type": "array",
             "minItems": 2,
             "maxItems": 5,
-            "items": { "type": "string", "minLength": 1 }
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           },
-          "active_index": { "type": "integer", "minimum": -1 }
+          "active_index": {
+            "type": "integer",
+            "minimum": -1
+          }
         }
       }
     }
   },
-  "min_items": { "items": 2 },
-  "max_items": { "items": 5 },
+  "min_items": {
+    "items": 2
+  },
+  "max_items": {
+    "items": 5
+  },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 2, "note": "目录页第一章节高亮" },
-    { "file": "academic-blue-template.pptx", "page": 8, "note": "目录页第二章节高亮" },
-    { "file": "academic-blue-template.pptx", "page": 14, "note": "目录页第三章节高亮" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 2,
+      "note": "目录页第一章节高亮"
+    },
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 8,
+      "note": "目录页第二章节高亮"
+    },
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 14,
+      "note": "目录页第三章节高亮"
+    }
   ]
 }

@@ -2,8 +2,18 @@
   "schema_version": 1,
   "id": "L10_pills_left_gallery_right",
   "name": "无导语+左胶囊列与总结块+右图库页",
-  "tags": ["应用推广", "成果列表", "图文展示"],
-  "components_used": ["C05_section_header", "C11_pill_stack", "C07_panel_card"],
+  "tags": [
+    "list",
+    "media",
+    "gallery",
+    "split",
+    "report"
+  ],
+  "components_used": [
+    "C05_section_header",
+    "C11_pill_stack",
+    "C07_panel_card"
+  ],
   "regions": {
     "header": {
       "x": 0.0,
@@ -36,31 +46,68 @@
   },
   "content_schema": {
     "type": "object",
-    "required": ["header", "left_pills", "right_gallery"],
+    "required": [
+      "header",
+      "left_pills",
+      "right_gallery"
+    ],
     "additionalProperties": false,
     "properties": {
       "header": {
         "type": "object",
-        "required": ["badge", "title"],
-        "properties": { "badge": { "type": "string" }, "title": { "type": "string" } }
+        "required": [
+          "badge",
+          "title"
+        ],
+        "properties": {
+          "badge": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
       },
       "left_pills": {
         "type": "object",
-        "required": ["pills", "highlight_box"],
+        "required": [
+          "pills",
+          "highlight_box"
+        ],
         "properties": {
-          "pills": { "type": "array", "minItems": 2, "maxItems": 5, "items": { "type": "string" } },
+          "pills": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string"
+            }
+          },
           "highlight_box": {
             "oneOf": [
-              { "type": "string" },
-              { "type": "array", "items": { "type": "string" } }
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             ]
           }
         }
       },
-      "right_gallery": { "type": "object" }
+      "right_gallery": {
+        "type": "object"
+      }
     }
   },
   "source_examples": [
-    { "file": "academic-blue-template.pptx", "page": 15, "note": "左四个白色胶囊+深蓝总结块，右多图与底注" }
+    {
+      "file": "academic-blue-template.pptx",
+      "page": 15,
+      "note": "左四个白色胶囊+深蓝总结块，右多图与底注"
+    }
   ]
 }
