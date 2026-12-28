@@ -238,10 +238,16 @@ def render_step_flow(
     if orientation == "vertical":
         arrow_h = 0.20
         node_h = max(0.42, (box["h"] - arrow_h * (n - 1)) / n)
-        for idx, step in enumerate(steps):
+        displays = [
+            f"{s.get('title', '')}\n{s.get('subtitle', '')}" if (isinstance(s, dict) and s.get("subtitle"))
+            else (s.get("title", "") if isinstance(s, dict) else str(s))
+            for s in steps
+        ]
+        uniform_vstep_pt = painter.uniform_font_size(
+            displays, max(0.3, box["w"] - 0.16), max(0.25, node_h - 0.08), size=params.get("step_size", "body"), budget=budgets.get("steps")
+        )
+        for idx, display in enumerate(displays):
             ny = box["y"] + idx * (node_h + arrow_h)
-            title = step.get("title", "") if isinstance(step, dict) else str(step)
-            subtitle = step.get("subtitle", "") if isinstance(step, dict) else ""
 
             painter.shape(
                 "round",
@@ -257,14 +263,13 @@ def render_step_flow(
                 name=f"vstep_bg_{idx + 1}",
                 background=True,
             )
-            display = f"{title}\n{subtitle}" if subtitle else title
             painter.text(
                 box["x"] + 0.08,
                 ny + 0.04,
                 max(0.3, box["w"] - 0.16),
                 max(0.25, node_h - 0.08),
                 display,
-                size=params.get("step_size", "body"),
+                size=uniform_vstep_pt,
                 color="main",
                 font="body",
                 bold=True,
@@ -272,6 +277,7 @@ def render_step_flow(
                 budget=budgets.get("steps"),
                 slot=f"step_{idx + 1}",
                 name=f"vstep_txt_{idx + 1}",
+                group="vstep_items",
             )
             if idx < n - 1:
                 aw = 0.24

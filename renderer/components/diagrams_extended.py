@@ -107,19 +107,32 @@ def render_hub_four_quadrants(
     painter.line(cx, box["y"] + tb_h, cx, box["y"] + box["h"] - tb_h, color="main", width_pt=1.5, name="hub_v_line")
     painter.line(box["x"] + lr_w, cy, box["x"] + box["w"] - lr_w, cy, color="main", width_pt=1.5, name="hub_h_line")
 
-    for side in ("top", "bottom", "left", "right"):
+    sides = ("top", "bottom", "left", "right")
+    hub_hdrs = [cards[s].get("header", "") if isinstance(cards[s], dict) else "" for s in sides]
+    hub_bodies = [cards[s].get("body", str(cards[s])) if isinstance(cards[s], dict) else str(cards[s]) for s in sides]
+    uniform_hub_hdr = painter.uniform_font_size(
+        [h for h in hub_hdrs if h], min(tb_w, lr_w) - 0.16, 0.38, size="body", budget=budgets.get("header")
+    ) if any(hub_hdrs) else painter.size("body")
+    uniform_hub_body = painter.uniform_font_size(
+        hub_bodies,
+        [sizes[s][0] - 0.24 for s in sides],
+        [max(0.3, sizes[s][1] - (0.38 if hub_hdrs[i] else 0.0) - 0.08) for i, s in enumerate(sides)],
+        size="body",
+        budget=budgets.get("body"),
+    )
+
+    for i, side in enumerate(sides):
         x, y = positions[side]
         w, h = sizes[side]
-        item = cards[side]
-        hdr = item.get("header", "") if isinstance(item, dict) else ""
-        body = item.get("body", str(item)) if isinstance(item, dict) else str(item)
+        hdr = hub_hdrs[i]
+        body = hub_bodies[i]
 
         painter.shape("round", x, y, w, h, fill="white", line="main", line_w=0.8, radius=0.04, shadow={"color": "text_dark", "alpha": 0.06, "blur_pt": 14, "dist_pt": 2}, name=f"hub_{side}_bg", background=True)
         hh = 0.38 if hdr else 0.0
         if hdr:
             painter.shape("round_top", x, y, w, hh, fill="main", radius=0.04, name=f"hub_{side}_hdr", background=True)
-            painter.text(x + 0.08, y, w - 0.16, hh, hdr, size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"{side}_header", name=f"hub_{side}_htxt")
-        painter.text(x + 0.12, y + hh + 0.04, w - 0.24, max(0.3, h - hh - 0.08), body, size="body", color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{side}_body", name=f"hub_{side}_btxt")
+            painter.text(x + 0.08, y, w - 0.16, hh, hdr, size=uniform_hub_hdr, color="white", font="display", bold=True, align="center", budget=budgets.get("header"), slot=f"{side}_header", name=f"hub_{side}_htxt", group="hub_headers")
+        painter.text(x + 0.12, y + hh + 0.04, w - 0.24, max(0.3, h - hh - 0.08), body, size=uniform_hub_body, color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{side}_body", name=f"hub_{side}_btxt", group="hub_bodies")
 
     # Center circular hub
     painter.shape("oval", cx - hub_d / 2.0, cy - hub_d / 2.0, hub_d, hub_d, fill="warn", line="white", line_w=3.0, shadow={"color": "warn", "alpha": 0.18, "blur_pt": 16, "dist_pt": 2}, name="hub_center_circle", background=True)

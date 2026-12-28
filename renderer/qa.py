@@ -199,10 +199,14 @@ def check_theme_colors(rendered_hex_colors: list[str], theme: dict[str, Any]) ->
     return [c for c in rendered_hex_colors if c.upper() not in allowed]
 
 
-def check_typography(text_records: list[TextRecord]) -> list[str]:
+def check_typography(
+    text_records: list[TextRecord],
+    region_records: list[RegionRecord] | None = None,
+) -> list[str]:
     """Check 12-32pt presentation readability bounds and sibling group font uniformity."""
     issues: list[str] = []
     groups: dict[tuple[str, str], list[TextRecord]] = defaultdict(list)
+    panel_pts_by_region: dict[str, float] = {}
 
     for rec in text_records:
         if rec.char_count == 0:
@@ -220,6 +224,8 @@ def check_typography(text_records: list[TextRecord]) -> list[str]:
             )
         if rec.group:
             groups[(rec.region, rec.group)].append(rec)
+        if rec.render_fn == "panel_card" and rec.name == "panel_points":
+            panel_pts_by_region[rec.region] = rec.font_size_pt
 
     for (region, group), recs in groups.items():
         if len(recs) < 2:
@@ -230,6 +236,28 @@ def check_typography(text_records: list[TextRecord]) -> list[str]:
             issues.append(
                 f"{region}.{group} inconsistent sibling font sizes ({lo:.1f}pt..{hi:.1f}pt)"
             )
+
+    # Check cross-region font consistency across same-row panel_cards (e.g. L36 / L22 / composed columns)
+    if region_records and len(panel_pts_by_region) >= 2:
+        panel_regs = [r for r in region_records if r.name in panel_pts_by_region]
+        visited: set[int] = set()
+        for i, ri in enumerate(panel_regs):
+            if i in visited:
+                continue
+            row_regs = [ri]
+            visited.add(i)
+            for j in range(i + 1, len(panel_regs)):
+                if j in visited:
+                    continue
+                rj = panel_regs[j]
+                if abs(ri.y - rj.y) < 0.25 and abs(ri.h - rj.h) < 0.35:
+                    row_regs.append(rj)
+                    visited.add(j)
+            if len(row_regs) >= 2:
+                pts = [panel_pts_by_region[r.name] for r in row_regs]
+                if max(pts) - min(pts) > SIBLING_FONT_TOLERANCE_PT:
+                    desc = ", ".join(f"{r.name}={panel_pts_by_region[r.name]:.1f}pt" for r in row_regs)
+                    issues.append(f"Row sibling panel_card font mismatch ({desc})")
 
     return issues
 
@@ -346,7 +374,7 @@ def run_qa(
 
     t_recs = text_records or []
     r_recs = region_records or []
-    font_issues = check_typography(t_recs) if t_recs else []
+    font_issues = check_typography(t_recs, r_recs) if t_recs else []
     hollow_warn, hollow_severe, imbalanced, metrics = (
         check_density_and_balance(r_recs, t_recs, picture_regions or set(), theme)
         if r_recs

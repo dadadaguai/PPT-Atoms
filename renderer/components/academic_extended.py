@@ -841,6 +841,13 @@ def render_grid_cards(
     cards_y = cur_y + hdr_h + 0.14
     cards_h = box["y"] + box["h"] - pad - cards_y
 
+    all_gc_hdrs = [c.get("header", "") for c in columns]
+    uniform_gc_hdr = painter.uniform_font_size(all_gc_hdrs, col_w - 0.12, hdr_h, size="body", budget=budgets.get("col_header"))
+    all_gc_items = [lbl for c in columns for lbl in c.get("items", [])]
+    max_gc_rows = max((len(c.get("items", [])) for c in columns), default=1)
+    min_gc_rh = (cards_h - 0.12 * max(max_gc_rows - 1, 0)) / max(max_gc_rows, 1)
+    uniform_gc_item = painter.uniform_font_size(all_gc_items, col_w - 0.16, max(0.24, min_gc_rh - 0.06), size="body", budget=budgets.get("items")) if all_gc_items else painter.size("body")
+
     for ci, col in enumerate(columns):
         cx = ix + ci * (col_w + col_gap)
         painter.shape(
@@ -860,7 +867,7 @@ def render_grid_cards(
             col_w - 0.12,
             hdr_h,
             col.get("header", ""),
-            size="body",
+            size=uniform_gc_hdr,
             color="white",
             font="display",
             bold=True,
@@ -868,6 +875,7 @@ def render_grid_cards(
             budget=budgets.get("col_header"),
             slot=f"col_header_{ci + 1}",
             name=f"gc_col_hdr_txt_{ci + 1}",
+            group="gc_headers",
         )
 
         items = list(col.get("items", []))
@@ -896,7 +904,7 @@ def render_grid_cards(
                     col_w - 0.16,
                     rh - 0.06,
                     label,
-                    size="body",
+                    size=uniform_gc_item,
                     color="text_dark",
                     font="body",
                     bold=True,
@@ -904,6 +912,7 @@ def render_grid_cards(
                     budget=budgets.get("items"),
                     slot=f"item_{ci + 1}_{ri + 1}",
                     name=f"gc_item_txt_{ci + 1}_{ri + 1}",
+                    group="gc_items",
                 )
 
     return {"warnings": []}

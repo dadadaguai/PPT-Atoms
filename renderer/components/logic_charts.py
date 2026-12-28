@@ -309,10 +309,11 @@ def render_funnel_conversion(
         ns = len(sources)
         sgap = 0.12
         sh = (box["h"] - sgap * (ns - 1)) / ns
+        uniform_src_pt = painter.uniform_font_size(sources, src_w - 0.16, sh, size="body", budget=budgets.get("items"))
         for idx, stxt in enumerate(sources):
             sy = box["y"] + idx * (sh + sgap)
             painter.shape("round", box["x"], sy, src_w, sh, fill="surface_light", line="light", line_w=0.6, radius=0.06, name=f"fc_src_bg_{idx + 1}", background=True)
-            painter.text(box["x"] + 0.08, sy, src_w - 0.16, sh, stxt, size="body", color="main", font="body", bold=True, align="center", budget=budgets.get("items"), slot=f"src_{idx + 1}", name=f"fc_src_txt_{idx + 1}")
+            painter.text(box["x"] + 0.08, sy, src_w - 0.16, sh, stxt, size=uniform_src_pt, color="main", font="body", bold=True, align="center", budget=budgets.get("items"), slot=f"src_{idx + 1}", name=f"fc_src_txt_{idx + 1}", group="fc_sources")
 
     # 2. Funnel hub circle
     hx = box["x"] + src_w + gap
@@ -326,13 +327,16 @@ def render_funnel_conversion(
         na = len(actions)
         agap = 0.16
         ah = (box["h"] - agap * (na - 1)) / na
+        act_txts = [
+            f"{a.get('title', '')}\n{a.get('body', '')}" if (isinstance(a, dict) and a.get("title")) else (a.get("body", str(a)) if isinstance(a, dict) else str(a))
+            for a in actions
+        ]
+        uniform_act_pt = painter.uniform_font_size(act_txts, act_w - 0.28, ah - 0.12, size="body", budget=budgets.get("actions"))
         for idx, act in enumerate(actions):
             ay = box["y"] + idx * (ah + agap)
             title = act.get("title", "") if isinstance(act, dict) else ""
-            body = act.get("body", str(act)) if isinstance(act, dict) else str(act)
             painter.shape("round", ax, ay, act_w, ah, fill="main" if idx == 0 else "mid", radius=0.06, name=f"fc_act_bg_{idx + 1}", background=True)
-            txt = f"{title}\n{body}" if title else body
-            painter.text(ax + 0.14, ay + 0.06, act_w - 0.28, ah - 0.12, txt, size="body", color="white", font="body", bold=bool(title), align="left", budget=budgets.get("actions"), slot=f"act_{idx + 1}", name=f"fc_act_txt_{idx + 1}")
+            painter.text(ax + 0.14, ay + 0.06, act_w - 0.28, ah - 0.12, act_txts[idx], size=uniform_act_pt, color="white", font="body", bold=bool(title), align="left", budget=budgets.get("actions"), slot=f"act_{idx + 1}", name=f"fc_act_txt_{idx + 1}", group="fc_actions")
 
     # 4. Target outcomes column
     tx = ax + act_w + gap
@@ -340,10 +344,11 @@ def render_funnel_conversion(
         nt = len(targets)
         tgap = 0.14
         th = (box["h"] - tgap * (nt - 1)) / nt
+        uniform_tgt_pt = painter.uniform_font_size(targets, tgt_w - 0.20, th - 0.08, size="body", budget=budgets.get("items"))
         for idx, ttxt in enumerate(targets):
             ty = box["y"] + idx * (th + tgap)
             painter.shape("round", tx, ty, tgt_w, th, fill="bg_tint", line="main", line_w=0.8, radius=0.08, name=f"fc_tgt_bg_{idx + 1}", background=True)
-            painter.text(tx + 0.10, ty + 0.04, tgt_w - 0.20, th - 0.08, ttxt, size="body", color="main", font="display", bold=True, align="center", budget=budgets.get("items"), slot=f"tgt_{idx + 1}", name=f"fc_tgt_txt_{idx + 1}")
+            painter.text(tx + 0.10, ty + 0.04, tgt_w - 0.20, th - 0.08, ttxt, size=uniform_tgt_pt, color="main", font="display", bold=True, align="center", budget=budgets.get("items"), slot=f"tgt_{idx + 1}", name=f"fc_tgt_txt_{idx + 1}", group="fc_targets")
 
     # Arrows connecting columns
     cy = box["y"] + box["h"] / 2.0
@@ -388,13 +393,23 @@ def render_hub_mindmap(
     lx = bx + branch_w + gap
 
     root_cy = ry + root_d / 2.0
+    uniform_br_pt = painter.uniform_font_size(
+        [b.get("title", "") for b in branches], branch_w - 0.20, bh * 0.72, size="body", budget=budgets.get("branch")
+    )
+    all_leaves = [lf for b in branches for lf in b.get("leaves", [])]
+    max_leaves = max((len(b.get("leaves", [])) for b in branches), default=1)
+    min_lh = (bh - 0.08 * max(max_leaves - 1, 0)) / max(max_leaves, 1)
+    uniform_lf_pt = painter.uniform_font_size(
+        all_leaves, leaf_w - 0.20, max(0.24, min_lh - 0.04), size="body", budget=budgets.get("leaf")
+    ) if all_leaves else painter.size("body")
+
     for bi, br in enumerate(branches):
         by = box["y"] + bi * (bh + bgap)
         b_cy = by + bh / 2.0
-        painter.line(rx + root_d, root_cy, bx, b_cy, color="light", width_pt=1.2, name=f"hm_rb_line_{bi + 1}")
+        painter.line(rx + root_d, root_cy, bx, b_cy, color="light", width_pt=1.2, name=f"hm_rb_line_{bi + 1}", background=True)
 
         painter.shape("round", bx, by + bh * 0.12, branch_w, bh * 0.76, fill="mid" if bi % 2 == 0 else "main", radius=0.08, name=f"hm_br_bg_{bi + 1}", background=True)
-        painter.text(bx + 0.10, by + bh * 0.14, branch_w - 0.20, bh * 0.72, br.get("title", ""), size="body", color="white", font="display", bold=True, align="center", budget=budgets.get("branch"), slot=f"br_{bi + 1}", name=f"hm_br_txt_{bi + 1}")
+        painter.text(bx + 0.10, by + bh * 0.14, branch_w - 0.20, bh * 0.72, br.get("title", ""), size=uniform_br_pt, color="white", font="display", bold=True, align="center", budget=budgets.get("branch"), slot=f"br_{bi + 1}", name=f"hm_br_txt_{bi + 1}", group="hm_branches")
 
         leaves = list(br.get("leaves", []))
         if leaves:
@@ -403,8 +418,8 @@ def render_hub_mindmap(
             lh = (bh - lgap * (nl - 1)) / nl
             for li, ltxt in enumerate(leaves):
                 ly = by + li * (lh + lgap)
-                painter.line(bx + branch_w, b_cy, lx, ly + lh / 2.0, color="light", width_pt=0.9, dash="dash", name=f"hm_bl_line_{bi + 1}_{li + 1}")
+                painter.line(bx + branch_w, b_cy, lx, ly + lh / 2.0, color="light", width_pt=0.9, dash="dash", name=f"hm_bl_line_{bi + 1}_{li + 1}", background=True)
                 painter.shape("round", lx, ly, leaf_w, lh, fill="surface_light", line="border_muted", line_w=0.6, radius=0.06, name=f"hm_lf_bg_{bi + 1}_{li + 1}", background=True)
-                painter.text(lx + 0.10, ly + 0.02, leaf_w - 0.20, lh - 0.04, ltxt, size="caption" if nl >= 3 else "body", color="text_dark", font="body", bold=False, align="left", budget=budgets.get("leaf"), slot=f"lf_{bi + 1}_{li + 1}", name=f"hm_lf_txt_{bi + 1}_{li + 1}")
+                painter.text(lx + 0.10, ly + 0.02, leaf_w - 0.20, lh - 0.04, ltxt, size=uniform_lf_pt, color="text_dark", font="body", bold=False, align="left", budget=budgets.get("leaf"), slot=f"lf_{bi + 1}_{li + 1}", name=f"hm_lf_txt_{bi + 1}_{li + 1}", group="hm_leaves")
 
     return {"warnings": []}

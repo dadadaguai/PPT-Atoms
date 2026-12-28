@@ -419,6 +419,9 @@ def render_pill_stack(
     if pills:
         n = len(pills)
         ph = (pills_area_h - gap * (n - 1)) / n
+        uniform_pill_pt = painter.uniform_font_size(
+            pills, max(0.3, box["w"] - 0.32), max(0.25, ph - 0.08), size=params.get("pill_size", "lead"), budget=budgets.get("pills")
+        )
         for idx, text in enumerate(pills):
             py = box["y"] + idx * (ph + gap)
             painter.shape(
@@ -441,7 +444,7 @@ def render_pill_stack(
                 max(0.3, box["w"] - 0.32),
                 max(0.25, ph - 0.08),
                 text,
-                size=params.get("pill_size", "lead"),
+                size=uniform_pill_pt,
                 color="text_dark",
                 font="body",
                 bold=True,
@@ -450,6 +453,7 @@ def render_pill_stack(
                 budget=budgets.get("pills"),
                 slot=f"pill_{idx + 1}",
                 name=f"pill_item_txt_{idx + 1}",
+                group="pill_stack_items",
             )
 
     if highlight_box:
