@@ -6,6 +6,20 @@
 
 ---
 
+## [0.8.0] - 2026-12-28
+
+### Added
+- **PPT-A（钢青红撞色研发模板）提炼与入库**：
+  - 新增通用配色主题 `steel-indigo`（`themes/steel-indigo.json`）。
+  - 新增 4 个正交构件：`C28_section_divider`、`C29_hub_four_quadrants`、`C30_gantt_bar_table`、`C31_vertical_timeline`（`renderer/components/diagrams_extended.py`）及缩略图。
+  - 新增 5 个通用版式：`L35_section_divider`、`L36_four_column_pillars`、`L37_hub_four_quadrants`、`L38_gantt_bar_table`、`L39_vertical_timeline` 及缩略图。
+  - 新增通用示例 `examples/demo_pA_content.json`、`examples/demo_pA.pptx` 与分析归档 `analysis/archive/steel-indigo-template_2026-12-28.md`。
+
+### Changed
+- 扩展 `C07_panel_card` 支持 `header_style="warn_solid"`，实现主色/警示色交替撞色列头。
+
+---
+
 ## [0.7.0] - 2026-12-26
 
 ### Added

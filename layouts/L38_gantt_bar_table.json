@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "L38_gantt_bar_table",
+  "name": "表格化横向进度条甘特排期页",
+  "tags": ["甘特图", "进度表", "排期", "表格", "汇报"],
+  "components_used": ["C05_section_header", "C30_gantt_bar_table"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "schedule": {
+      "x": 0.0,
+      "y": 0.140,
+      "w": 1.0,
+      "h": 0.860,
+      "component": "C30_gantt_bar_table",
+      "content_key": "schedule"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "schedule"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "schedule": {
+        "type": "object",
+        "required": ["periods", "rows"],
+        "properties": {
+          "periods": { "type": "array", "minItems": 2, "maxItems": 6 },
+          "rows": { "type": "array", "minItems": 2, "maxItems": 8 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 21, "note": "全幅年度进度条甘特排期表" }
+  ]
+}

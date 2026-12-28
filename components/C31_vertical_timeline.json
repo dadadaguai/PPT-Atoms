@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "C31_vertical_timeline",
+  "name": "纵向节点里程碑时间轴",
+  "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
+  "render_fn": "vertical_timeline",
+  "slots": ["items"],
+  "params": {},
+  "text_budget": {
+    "title": { "max_chars": 24, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 12 },
+    "body": { "max_chars": 88, "chars_per_line": 56, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 33, "note": "左侧竖轨圆点节点+右侧时段说明卡片" }
+  ]
+}

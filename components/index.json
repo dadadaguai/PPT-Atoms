@@ -189,6 +189,34 @@
       "tags": ["流程图", "步骤条", "横向步骤", "工作流", "汇报"],
       "render_fn": "chevron_banner_steps",
       "thumbnail": "components/thumbnails/C27_chevron_banner_steps.png"
+    },
+    {
+      "id": "C28_section_divider",
+      "name": "章节过渡分隔主视觉",
+      "tags": ["过渡页", "章节页", "分隔页", "汇报", "通用"],
+      "render_fn": "section_divider",
+      "thumbnail": "components/thumbnails/C28_section_divider.png"
+    },
+    {
+      "id": "C29_hub_four_quadrants",
+      "name": "中心圆核四向辐射布局组",
+      "tags": ["中心辐射", "四象限", "十字架构", "逻辑图", "汇报"],
+      "render_fn": "hub_four_quadrants",
+      "thumbnail": "components/thumbnails/C29_hub_four_quadrants.png"
+    },
+    {
+      "id": "C30_gantt_bar_table",
+      "name": "表格化横向进度条甘特表",
+      "tags": ["甘特图", "进度表", "表格", "排期", "规划", "汇报"],
+      "render_fn": "gantt_bar_table",
+      "thumbnail": "components/thumbnails/C30_gantt_bar_table.png"
+    },
+    {
+      "id": "C31_vertical_timeline",
+      "name": "纵向节点里程碑时间轴",
+      "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
+      "render_fn": "vertical_timeline",
+      "thumbnail": "components/thumbnails/C31_vertical_timeline.png"
     }
   ]
 }

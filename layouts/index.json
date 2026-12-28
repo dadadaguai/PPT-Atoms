@@ -238,6 +238,41 @@
       "tags": ["工作流", "评估", "表格", "图文展示", "汇报"],
       "components_used": ["C05_section_header", "C27_chevron_banner_steps", "C10_comparison_table", "C07_panel_card"],
       "thumbnail": "layouts/thumbnails/L34_chevron_steps_and_split.png"
+    },
+    {
+      "id": "L35_section_divider",
+      "name": "极简章节过渡分隔页",
+      "tags": ["过渡页", "章节页", "分隔页", "汇报", "通用"],
+      "components_used": ["C28_section_divider"],
+      "thumbnail": "layouts/thumbnails/L35_section_divider.png"
+    },
+    {
+      "id": "L36_four_column_pillars",
+      "name": "四栏并列撞色主题柱卡页",
+      "tags": ["四栏", "并列", "趋势对比", "汇报", "通用"],
+      "components_used": ["C05_section_header", "C07_panel_card"],
+      "thumbnail": "layouts/thumbnails/L36_four_column_pillars.png"
+    },
+    {
+      "id": "L37_hub_four_quadrants",
+      "name": "中心圆核四向辐射架构页",
+      "tags": ["中心辐射", "四象限", "十字架构", "逻辑图", "汇报"],
+      "components_used": ["C05_section_header", "C29_hub_four_quadrants"],
+      "thumbnail": "layouts/thumbnails/L37_hub_four_quadrants.png"
+    },
+    {
+      "id": "L38_gantt_bar_table",
+      "name": "表格化横向进度条甘特排期页",
+      "tags": ["甘特图", "进度表", "排期", "表格", "汇报"],
+      "components_used": ["C05_section_header", "C30_gantt_bar_table"],
+      "thumbnail": "layouts/thumbnails/L38_gantt_bar_table.png"
+    },
+    {
+      "id": "L39_vertical_timeline",
+      "name": "纵向节点里程碑时间轴页",
+      "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
+      "components_used": ["C05_section_header", "C31_vertical_timeline"],
+      "thumbnail": "layouts/thumbnails/L39_vertical_timeline.png"
     }
   ]
 }

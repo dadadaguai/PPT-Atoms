@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "L37_hub_four_quadrants",
+  "name": "中心圆核四向辐射架构页",
+  "tags": ["中心辐射", "四象限", "十字架构", "逻辑图", "汇报"],
+  "components_used": ["C05_section_header", "C29_hub_four_quadrants"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "hub_diagram": {
+      "x": 0.0,
+      "y": 0.140,
+      "w": 1.0,
+      "h": 0.860,
+      "component": "C29_hub_four_quadrants",
+      "content_key": "hub_diagram"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "hub_diagram"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "hub_diagram": {
+        "type": "object",
+        "required": ["hub", "top", "bottom", "left", "right"]
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 13, "note": "中心圆核四向辐射技术路线图" }
+  ]
+}

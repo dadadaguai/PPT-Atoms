@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "L39_vertical_timeline",
+  "name": "纵向节点里程碑时间轴页",
+  "tags": ["时间轴", "里程碑", "演进", "流程", "汇报"],
+  "components_used": ["C05_section_header", "C31_vertical_timeline"],
+  "regions": {
+    "header": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 0.095,
+      "component": "C05_section_header",
+      "content_key": "header",
+      "params": { "variant": "open_numeral" }
+    },
+    "timeline": {
+      "x": 0.0,
+      "y": 0.140,
+      "w": 1.0,
+      "h": 0.860,
+      "component": "C31_vertical_timeline",
+      "content_key": "timeline"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["header", "timeline"],
+    "additionalProperties": false,
+    "properties": {
+      "header": { "type": "object", "required": ["badge", "title"] },
+      "timeline": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": { "type": "array", "minItems": 2, "maxItems": 6 }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 33, "note": "纵向里程碑轨道与阶段说明卡片" }
+  ]
+}

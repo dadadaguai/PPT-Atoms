@@ -155,19 +155,19 @@ def render_panel_card(
             )
             cur_y += hh + 0.08
         else:
-            if h_style == "solid":
+            if h_style in ("solid", "warn_solid"):
                 painter.shape(
                     "round_top",
                     box["x"],
                     cur_y,
                     box["w"],
                     hh,
-                    fill="main",
+                    fill="warn" if h_style == "warn_solid" else "main",
                     radius=0.05,
                     name="panel_hdr_bg",
                     background=True,
                 )
-                h_color = params.get("header_text_color", "highlight_on_dark")
+                h_color = params.get("header_text_color", "white" if h_style == "warn_solid" else "highlight_on_dark")
             elif h_style == "gradient":
                 painter.shape(
                     "rect",

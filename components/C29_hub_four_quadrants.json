@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C29_hub_four_quadrants",
+  "name": "中心圆核四向辐射布局组",
+  "tags": ["中心辐射", "四象限", "十字架构", "逻辑图", "汇报"],
+  "render_fn": "hub_four_quadrants",
+  "slots": ["hub", "top", "bottom", "left", "right"],
+  "params": {},
+  "text_budget": {
+    "hub": { "max_chars": 12, "chars_per_line": 6, "overflow_strategy": "shrink_font", "min_font_size_pt": 11 },
+    "header": { "max_chars": 16, "chars_per_line": 14, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "body": { "max_chars": 64, "chars_per_line": 24, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 13, "note": "中心圆核连接上下左右四张内容卡片" }
+  ]
+}

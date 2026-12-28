@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "C28_section_divider",
+  "name": "章节过渡分隔主视觉",
+  "tags": ["过渡页", "章节页", "分隔页", "汇报", "通用"],
+  "render_fn": "section_divider",
+  "slots": ["top_tag", "logo_label", "kicker", "number", "title", "subtitle", "footer_note"],
+  "params": {},
+  "text_budget": {
+    "meta": { "max_chars": 30, "chars_per_line": 28, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 },
+    "number": { "max_chars": 4, "chars_per_line": 4, "overflow_strategy": "shrink_font", "min_font_size_pt": 36 },
+    "title": { "max_chars": 20, "chars_per_line": 16, "overflow_strategy": "shrink_font", "min_font_size_pt": 24 }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 3, "note": "PART 01 极简浅底通栏章节分隔页" }
+  ]
+}

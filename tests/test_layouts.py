@@ -113,10 +113,10 @@ def test_tag_search_across_all_three_layers() -> None:
     )
 
     blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
-    assert {"blue-academic", "azure-horizon", "navy-slate", "cobalt-tech"}.issubset({t["id"] for t in blue_themes})
+    assert {"blue-academic", "azure-horizon", "navy-slate", "cobalt-tech", "steel-indigo"}.issubset({t["id"] for t in blue_themes})
 
     gantt_comps = search_components(["甘特图"])
-    assert [c["id"] for c in gantt_comps] == ["C17_gantt_timeline"]
+    assert {"C17_gantt_timeline", "C30_gantt_bar_table"}.issubset({c["id"] for c in gantt_comps})
 
     matrix_layouts = search_layouts(["矩阵"])
     assert {"L16_roadmap_matrix", "L19_figure_left_grid_right"}.issubset(
@@ -169,7 +169,7 @@ def test_qa_and_geometry_helpers() -> None:
     assert report.passed is True
 
 
-def test_render_all_34_layouts_normal_length(tmp_path: Path) -> None:
+def test_render_all_39_layouts_normal_length(tmp_path: Path) -> None:
     demos = [
         ("acad", _load_json(EXAMPLES_DIR / "demo_content.json")),
         ("ocean", _load_json(EXAMPLES_DIR / "demo_ocean_content.json")),
@@ -177,6 +177,7 @@ def test_render_all_34_layouts_normal_length(tmp_path: Path) -> None:
         ("p2", _load_json(EXAMPLES_DIR / "demo_p2_content.json")),
         ("p3", _load_json(EXAMPLES_DIR / "demo_p3_content.json")),
         ("p4", _load_json(EXAMPLES_DIR / "demo_p4_content.json")),
+        ("pA", _load_json(EXAMPLES_DIR / "demo_pA_content.json")),
     ]
 
     covered_layouts = {p["layout_id"] for _, d in demos for p in d["pages"]}
@@ -220,6 +221,7 @@ def test_render_extreme_length_stress(tmp_path: Path) -> None:
         "demo_p2_content.json",
         "demo_p3_content.json",
         "demo_p4_content.json",
+        "demo_pA_content.json",
     ):
         demo = _load_json(EXAMPLES_DIR / demo_name)
         theme_id = demo["theme_id"]

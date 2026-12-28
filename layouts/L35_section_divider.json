@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "L35_section_divider",
+  "name": "极简章节过渡分隔页",
+  "tags": ["过渡页", "章节页", "分隔页", "汇报", "通用"],
+  "components_used": ["C28_section_divider"],
+  "regions": {
+    "divider": {
+      "x": 0.0,
+      "y": 0.0,
+      "w": 1.0,
+      "h": 1.0,
+      "component": "C28_section_divider",
+      "content_key": "divider"
+    }
+  },
+  "content_schema": {
+    "type": "object",
+    "required": ["divider"],
+    "additionalProperties": false,
+    "properties": {
+      "divider": {
+        "type": "object",
+        "required": ["number", "title"],
+        "properties": {
+          "top_tag": { "type": "string" },
+          "logo_label": { "type": "string" },
+          "kicker": { "type": "string" },
+          "number": { "type": "string" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "footer_note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 3, "note": "PART 01 章节过渡分隔页" }
+  ]
+}

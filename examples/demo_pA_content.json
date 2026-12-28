@@ -1,0 +1,100 @@
+{
+  "theme_id": "steel-indigo",
+  "pages": [
+    {
+      "layout_id": "L35_section_divider",
+      "content": {
+        "divider": {
+          "top_tag": "项目汇报通用模板示例",
+          "logo_label": "单位标识占位",
+          "kicker": "PART",
+          "number": "01",
+          "title": "项目背景与总体目标",
+          "subtitle": "Background, Core Objectives & Architecture",
+          "footer_note": "汇报人：姓名占位"
+        }
+      }
+    },
+    {
+      "layout_id": "L36_four_column_pillars",
+      "content": {
+        "header": { "badge": "1.1", "title": "国内外现状与四维对标分析" },
+        "col_1": {
+          "header": "对比维度 01",
+          "points": [
+            "机构甲：具备完整基础条件与长期数据积累。",
+            "近期进展：完成第一阶段原型验证与指标基准建立。"
+          ],
+          "footer_note": "综合评估：基础扎实"
+        },
+        "col_2": {
+          "header": "对比维度 02",
+          "points": [
+            "机构乙：在关键瓶颈环节取得重要突破。",
+            "近期进展：发布高鲁棒性核心模块，提升运行效率。"
+          ],
+          "footer_note": "综合评估：重点对标"
+        },
+        "col_3": {
+          "header": "对比维度 03",
+          "points": [
+            "机构丙：聚焦工程化集成与跨平台兼容性。",
+            "近期进展：形成标准化接口并开展试点应用。"
+          ],
+          "footer_note": "综合评估：集成度高"
+        },
+        "col_4": {
+          "header": "对比维度 04",
+          "points": [
+            "机构丁：深耕细分场景自动化评估与工具链。",
+            "近期进展：持续迭代检测体系并完善质量规范。"
+          ],
+          "footer_note": "综合评估：工具完备"
+        }
+      }
+    },
+    {
+      "layout_id": "L37_hub_four_quadrants",
+      "content": {
+        "header": { "badge": "2.1", "title": "核心目标与四维支撑架构" },
+        "hub_diagram": {
+          "hub": "总体目标与\n核心路线",
+          "top": { "header": "维度一：顶层规划", "body": "统筹制定阶段性里程碑与统一架构规范，确保各子系统接口兼容。" },
+          "bottom": { "header": "维度二：质量保障", "body": "构建自动化回归测试与边界校验机制，保障全流程高可靠性。" },
+          "left": { "header": "维度三：核心攻关", "body": "聚焦关键模块性能瓶颈，形成可复用标准组件与可验证方案。" },
+          "right": { "header": "维度四：转化落地", "body": "推动跨场景试点验证与文档沉淀，提升规模化交付效率。" }
+        }
+      }
+    },
+    {
+      "layout_id": "L38_gantt_bar_table",
+      "content": {
+        "header": { "badge": "3.1", "title": "任务分解与多年度进度排期" },
+        "schedule": {
+          "periods": ["第一年", "第二年", "第三年"],
+          "rows": [
+            { "content": "完成需求梳理、总体架构设计与原型验证", "tag": "子模块 A", "start": 0.0, "span": 1.1, "highlight": false },
+            { "content": "开展核心算法/工艺优化与中间指标评测", "tag": "子模块 B", "start": 0.5, "span": 1.3, "highlight": true },
+            { "content": "完成系统集成联调与跨环境稳定性测试", "tag": "子模块 C", "start": 1.1, "span": 1.2, "highlight": false },
+            { "content": "推进典型业务场景试点应用与参数调优", "tag": "子模块 D", "start": 1.7, "span": 1.0, "highlight": false },
+            { "content": "形成标准规范、验收总结与规模化交付包", "tag": "子模块 E", "start": 2.1, "span": 0.9, "highlight": true }
+          ]
+        }
+      }
+    },
+    {
+      "layout_id": "L39_vertical_timeline",
+      "content": {
+        "header": { "badge": "5.1", "title": "阶段性实施节奏与时间轴" },
+        "timeline": {
+          "items": [
+            { "title": "第 1 阶段（1月 - 6月）：调研与立项基线", "body": "完成现网调研与需求基线冻结，搭建标准化开发与自动化校验环境。" },
+            { "title": "第 2 阶段（7月 - 12月）：核心能力构建", "body": "完成核心组件开发、多场景对比验证与阶段性指标考核。" },
+            { "title": "第 3 阶段（13月 - 18月）：集成与试点验证", "body": "完成跨系统联调并上线首批试点场景，收集真实运行反馈。" },
+            { "title": "第 4 阶段（19月 - 24月）：总结验收与推广", "body": "完成全部考核指标审计、文档归档及规模化复制推广。" }
+          ]
+        }
+      }
+    }
+  ]
+}

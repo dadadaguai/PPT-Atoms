@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "C30_gantt_bar_table",
+  "name": "表格化横向进度条甘特表",
+  "tags": ["甘特图", "进度表", "表格", "排期", "规划", "汇报"],
+  "render_fn": "gantt_bar_table",
+  "slots": ["periods", "rows"],
+  "params": {},
+  "text_budget": {
+    "header": { "max_chars": 12, "chars_per_line": 10, "overflow_strategy": "shrink_font", "min_font_size_pt": 10 },
+    "cell": { "max_chars": 48, "chars_per_line": 22, "overflow_strategy": "shrink_font", "min_font_size_pt": 9 }
+  },
+  "source_examples": [
+    { "file": "steel-indigo-template.pptx", "page": 21, "note": "序号+内容+细分+多年横向进度条表格" }
+  ]
+}

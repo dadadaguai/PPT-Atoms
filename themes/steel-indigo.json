@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "steel-indigo",
+  "name": "钢青红撞色",
+  "description": "钢青蓝与朱砂红双强调配色体系，适用于重点项目申报、阶段评审、团队介绍、风险管理与进度汇报（16:9 宽屏）。",
+  "tags": ["蓝色", "钢蓝", "红蓝撞色", "汇报", "通用", "正式", "研发", "管理"],
+  "colors": {
+    "main": "#31589D",
+    "mid": "#1C468A",
+    "light": "#8BA7D6",
+    "bg_tint": "#EDF2FA",
+    "warn": "#8F1111",
+    "deep": "#00377A",
+    "text_dark": "#1A1A1A",
+    "text_mid": "#59636E",
+    "surface_light": "#F6F8FC",
+    "white": "#FFFFFF",
+    "highlight_on_dark": "#FFE566",
+    "border_muted": "#D5DFEE"
+  },
+  "font": {
+    "family": "Microsoft YaHei",
+    "families": {
+      "display": "Microsoft YaHei",
+      "body": "Microsoft YaHei",
+      "numeral": "Arial Black"
+    },
+    "sizes": {
+      "title": 30,
+      "lead": 20,
+      "pill": 17,
+      "body": 14,
+      "caption": 11,
+      "big_number": 60
+    }
+  },
+  "canvas": {
+    "w_in": 13.333,
+    "h_in": 7.5
+  },
+  "content_area": {
+    "x0": 0.53,
+    "y0": 0.18,
+    "x1": 12.80,
+    "y1": 7.05
+  }
+}
