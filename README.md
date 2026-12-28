@@ -119,9 +119,42 @@ PPT-Atoms/
 
 ## Quick Start
 
+### 1. Import as a Universal AI Agent Skill (Recommended)
+
+`PPT-Atoms` follows the open **Agent Skills (`SKILL.md`)** specification and works out of the box across **Claude Code, Codex, Antigravity, Cursor, Trae, CodeBuddy, Qoder, OpenCode, Pi, Gemini CLI**, and any `SKILL.md`-compatible agent.
+
+**Option A — One-command install via the `skills` CLI:**
+
+```bash
+npx skills add dadadaguai/PPT-Atoms
+```
+
+**Option B — One-command `git clone` into any agent's `skills/` directory:**
+
+```bash
+# Project-level (shared across Antigravity / Codex / Claude Code / Cursor / Trae / CodeBuddy / Qoder / OpenCode)
+git clone https://github.com/dadadaguai/PPT-Atoms.git .agents/skills/ppt-atoms
+pip install -e .agents/skills/ppt-atoms
+
+# Or clone directly into a specific agent's global skills folder, e.g.:
+# git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.claude/skills/ppt-atoms
+# git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.codex/skills/ppt-atoms
+```
+
+Once installed, the agent reads [SKILL.md](SKILL.md), searches atoms on demand, and renders `.pptx` decks into your current project workspace without hardcoded paths.
+
+---
+
+### 2. Local CLI & Python Library Usage
+
 ```bash
 # Install dependencies (Python 3.10+)
 pip install -e ".[dev]"
+
+# Search atoms by tags, inspect schemas, and render with automated QA
+ppt-atoms search --kind components --tags 金字塔 漏斗
+ppt-atoms inspect --layout L40_pyramid_layers_page
+ppt-atoms render --input examples/demo_pB_content.json --out out.pptx --strict
 
 # Run schema validation, 45-layout extreme stress tests & cross-theme remix suite
 pytest -v

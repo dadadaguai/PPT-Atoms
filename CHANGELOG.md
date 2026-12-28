@@ -6,6 +6,17 @@
 
 ---
 
+## [0.10.0] - 2026-12-28
+
+### Added
+- **通用 Agent Skill 标准化与跨目录 CLI (`ppt-atoms`)**：
+  - 为根目录 `SKILL.md` 补充通用 Agent Skills YAML Frontmatter（`name: ppt-atoms`、`description`），支持通过 `npx skills add` 或直接 `git clone` 到 `.agents/skills/`、`~/.claude/skills/`、`~/.codex/skills/` 等目录，在 Claude Code、Codex、Antigravity、Cursor、Trae、CodeBuddy、Qoder、OpenCode、Pi 等工具间即插即用。
+  - 新增 `renderer/__main__.py`（并在 `pyproject.toml` 注册 `ppt-atoms` 命令），提供 `search`、`inspect`、`render --strict` 子命令，支持从任意业务项目目录直接检索与渲染输出 `.pptx`。
+  - 在 `tests/test_layouts.py` 新增 `test_skill_frontmatter_and_cli_workflow` 校验 `SKILL.md` 头部规范与 CLI 端到端出图。
+  - 默认 `README.md` 切换为英文并新增简体中文文档 `README.zh-CN.md`、顶部 Shields.io 图标徽章与通用 Skill 导入指南。
+
+---
+
 ## [0.9.0] - 2026-12-28
 
 ### Added

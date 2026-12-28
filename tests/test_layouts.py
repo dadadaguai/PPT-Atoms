@@ -411,3 +411,43 @@ def test_cross_theme_and_free_composition_remix(tmp_path: Path) -> None:
         r_logic = compose_page(tid, mix_logic_spec, mix_logic_content, str(tmp_path / f"mix_logic_{tid}.pptx"))
         assert r_logic.qa_report and r_logic.qa_report.passed
         assert not r_logic.text_overflows
+
+
+def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from renderer.__main__ import main as cli_main
+
+    skill_md = (REPO_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    assert skill_md.startswith("---\n")
+    fm_match = re.match(r"^---\n(.*?)\n---\n", skill_md, flags=re.DOTALL)
+    assert fm_match is not None
+    fm_body = fm_match.group(1)
+    assert "name: ppt-atoms" in fm_body
+    assert "description:" in fm_body
+
+    assert cli_main(["search", "--kind", "components", "--tags", "金字塔"]) == 0
+    search_out = json.loads(capsys.readouterr().out)
+    assert search_out["count"] >= 1
+    assert any(item["id"] == "C32_pyramid_layers" for item in search_out["items"])
+
+    assert cli_main(["inspect", "--layout", "L40_pyramid_layers_page"]) == 0
+    inspect_out = json.loads(capsys.readouterr().out)
+    assert inspect_out["id"] == "L40_pyramid_layers_page"
+
+    out_pptx = tmp_path / "cli_out.pptx"
+    assert (
+        cli_main(
+            [
+                "render",
+                "--input",
+                str(EXAMPLES_DIR / "demo_pB_content.json"),
+                "--out",
+                str(out_pptx),
+                "--strict",
+            ]
+        )
+        == 0
+    )
+    render_out = json.loads(capsys.readouterr().out)
+    assert render_out["all_qa_passed"] is True
+    assert render_out["slides"] == 6
+    assert out_pptx.exists()

@@ -119,9 +119,42 @@ PPT-Atoms/
 
 ## 快速开始
 
+### 1. 作为通用 AI Skill 一键导入（推荐）
+
+本仓库根目录的 [SKILL.md](SKILL.md) 遵循通用 **Agent Skills** 规范，原生兼容 **Claude Code、Codex、Antigravity、Cursor、Trae、CodeBuddy、Qoder、OpenCode、Pi、Gemini CLI** 等主流 AI 编程工具，无需绑定特定插件体系。
+
+**方式 A：使用通用 `skills` CLI 一键安装：**
+
+```bash
+npx skills add dadadaguai/PPT-Atoms
+```
+
+**方式 B：一条命令直接 `git clone` 到任意 Agent 的 `skills/` 目录：**
+
+```bash
+# 项目级共享目录（兼容 Antigravity / Codex / Claude Code / Cursor / Trae / CodeBuddy / Qoder / OpenCode 等）
+git clone https://github.com/dadadaguai/PPT-Atoms.git .agents/skills/ppt-atoms
+pip install -e .agents/skills/ppt-atoms
+
+# 也可直接克隆到对应 Agent 的全局 skills 目录，例如：
+# git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.claude/skills/ppt-atoms
+# git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.codex/skills/ppt-atoms
+```
+
+导入后，Agent 会自动识别 [SKILL.md](SKILL.md)，支持在**任意业务项目目录**下按标签检索构件与版式，并直接把 `.pptx` 渲染输出到当前工作区。
+
+---
+
+### 2. 本地 CLI 与 Python 库调用
+
 ```bash
 # 安装依赖（Python 3.10+）
 pip install -e ".[dev]"
+
+# 按标签检索、查看结构契约，并执行带 QA 校验的渲染
+ppt-atoms search --kind components --tags 金字塔 漏斗
+ppt-atoms inspect --layout L40_pyramid_layers_page
+ppt-atoms render --input examples/demo_pB_content.json --out out.pptx --strict
 
 # 运行全库 Schema 校验、45 版式极限压力与自由组合测试
 pytest -v
