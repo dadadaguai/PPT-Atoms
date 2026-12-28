@@ -84,19 +84,22 @@ def render_kpi_grid(
     cw = (avail_w - gap_x * (cols - 1)) / cols
     ch = (avail_h - gap_y * (rows - 1)) / rows
 
-    val_h_all = ch * 0.56
+    val_h_all = min(0.74, ch * 0.48)
+    lbl_h_all = min(0.44, ch * 0.34)
+    lbl_base_sz = "body" if (ch >= 1.25 and cw >= 1.65) else "caption"
+    val_base_sz = params.get("value_size", 24 if (ch >= 1.35 and cw >= 1.65) else "lead")
     uniform_val_pt = painter.uniform_font_size(
         [str(m.get("value", "")) for m in metrics],
-        cw - 0.08,
-        val_h_all - 0.04,
-        size=params.get("value_size", "lead"),
+        cw - 0.10,
+        val_h_all,
+        size=val_base_sz,
         budget=budgets.get("value"),
     )
     uniform_lbl_pt = painter.uniform_font_size(
         [str(m.get("label", "")) for m in metrics],
-        cw - 0.08,
-        ch - val_h_all - 0.02,
-        size="caption",
+        cw - 0.10,
+        lbl_h_all,
+        size=lbl_base_sz,
         budget=budgets.get("label"),
     )
 
@@ -117,18 +120,22 @@ def render_kpi_grid(
             name=f"kpi_cell_bg_{idx + 1}",
             background=True,
         )
-        val_h = ch * 0.56
+        pair_gap = min(0.06, max(0.02, ch * 0.04))
+        pair_h = val_h_all + lbl_h_all + pair_gap
+        vy = my + (ch - pair_h) / 2.0
+        ly = vy + val_h_all + pair_gap
         painter.text(
-            mx + 0.04,
-            my + 0.02,
-            cw - 0.08,
-            val_h - 0.04,
+            mx + 0.05,
+            vy,
+            cw - 0.10,
+            val_h_all,
             str(m.get("value", "")),
             size=uniform_val_pt,
             color="warn" if m.get("highlight", False) else "main",
             font="numeral",
             bold=True,
             align="center",
+            anchor="bottom",
             budget=budgets.get("value"),
             slot=f"value_{idx + 1}",
             name=f"kpi_val_{idx + 1}",
@@ -136,21 +143,22 @@ def render_kpi_grid(
             role="numeral",
         )
         painter.text(
-            mx + 0.04,
-            my + val_h,
-            cw - 0.08,
-            ch - val_h - 0.02,
+            mx + 0.05,
+            ly,
+            cw - 0.10,
+            lbl_h_all,
             str(m.get("label", "")),
             size=uniform_lbl_pt,
             color="text_dark",
             font="body",
             bold=True,
             align="center",
+            anchor="top",
             budget=budgets.get("label"),
             slot=f"label_{idx + 1}",
             name=f"kpi_lbl_{idx + 1}",
             group="kpi_labels",
-            role="micro",
+            role="body" if lbl_base_sz == "body" else "micro",
         )
 
     return {"warnings": []}
@@ -354,7 +362,9 @@ def render_pros_cons_split(
 
     body_y = box["y"] + hdr_h + 0.20
     body_h = box["h"] - hdr_h - 0.20
+    compact_stack = side_w < 4.2
     pill_w = min(1.85, side_w * 0.36)
+    ttl_h_compact = 0.34
 
     all_pc_titles, all_pc_bodies, pc_body_ws, pc_body_hs = [], [], [], []
     for side_items in (left_items, right_items):
@@ -367,9 +377,19 @@ def render_pros_cons_split(
             if ttl:
                 all_pc_titles.append(ttl)
             all_pc_bodies.append(dsc)
-            pc_body_ws.append((side_w - pill_w - 0.18) if ttl else (side_w - 0.24))
-            pc_body_hs.append(ih_s - 0.08)
-    uniform_pc_ttl = painter.uniform_font_size(all_pc_titles, pill_w - 0.08, min(pc_body_hs or [0.5]) + 0.08, size="body", budget=budgets.get("title")) if all_pc_titles else painter.size("body")
+            if ttl and compact_stack:
+                pc_body_ws.append(side_w - 0.24)
+                pc_body_hs.append(max(0.32, ih_s - ttl_h_compact - 0.10))
+            else:
+                pc_body_ws.append((side_w - pill_w - 0.18) if ttl else (side_w - 0.24))
+                pc_body_hs.append(ih_s - 0.08)
+    uniform_pc_ttl = painter.uniform_font_size(
+        all_pc_titles,
+        (side_w - 0.24) if compact_stack else (pill_w - 0.08),
+        ttl_h_compact if compact_stack else (min(pc_body_hs or [0.5]) + 0.08),
+        size="body",
+        budget=budgets.get("title"),
+    ) if all_pc_titles else painter.size("body")
     uniform_pc_body = painter.uniform_font_size(all_pc_bodies, pc_body_ws, pc_body_hs, size="body", budget=budgets.get("body")) if all_pc_bodies else painter.size("body")
 
     def _draw_stack(sx: float, items: list[Any], is_left: bool) -> None:
@@ -384,13 +404,18 @@ def render_pros_cons_split(
             desc = it.get("body", str(it)) if isinstance(it, dict) else str(it)
 
             painter.shape("round", sx, iy, side_w, ih, fill="bg_tint" if is_left else "surface_light", line="light" if is_left else "border_muted", line_w=0.6, radius=0.05, name=f"pc_{'l' if is_left else 'r'}_bg_{idx + 1}", background=True)
-            if title:
+            if title and compact_stack:
+                painter.shape("rect", sx, iy, 0.08, ih, fill="main" if is_left else "deep", name=f"pc_{'l' if is_left else 'r'}_bar_{idx + 1}", background=True)
+                painter.text(sx + 0.16, iy + 0.06, side_w - 0.24, ttl_h_compact, title, size=uniform_pc_ttl, color="main" if is_left else "deep", font="display", bold=True, align="left", anchor="middle", budget=budgets.get("title"), slot=f"{'l' if is_left else 'r'}_title_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_ptxt_{idx + 1}", group="pc_titles")
+                painter.text(sx + 0.16, iy + ttl_h_compact + 0.06, side_w - 0.24, max(0.30, ih - ttl_h_compact - 0.12), desc, size=uniform_pc_body, color="text_dark", font="body", bold=False, align="left", anchor="top", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}", group="pc_bodies")
+            elif title:
                 painter.shape("round", sx, iy, pill_w, ih, fill="main" if is_left else "deep", radius=0.05, name=f"pc_{'l' if is_left else 'r'}_pill_{idx + 1}", background=True)
                 painter.text(sx + 0.04, iy, pill_w - 0.08, ih, title, size=uniform_pc_ttl, color="white", font="display", bold=True, align="center", budget=budgets.get("title"), slot=f"{'l' if is_left else 'r'}_title_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_ptxt_{idx + 1}", group="pc_titles")
                 dx, dw = sx + pill_w + 0.10, side_w - pill_w - 0.18
+                painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size=uniform_pc_body, color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}", group="pc_bodies")
             else:
                 dx, dw = sx + 0.12, side_w - 0.24
-            painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size=uniform_pc_body, color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}", group="pc_bodies")
+                painter.text(dx, iy + 0.04, dw, ih - 0.08, desc, size=uniform_pc_body, color="text_dark", font="body", bold=False, align="left", anchor="middle", budget=budgets.get("body"), slot=f"{'l' if is_left else 'r'}_body_{idx + 1}", name=f"pc_{'l' if is_left else 'r'}_btxt_{idx + 1}", group="pc_bodies")
 
     _draw_stack(box["x"], left_items, True)
     _draw_stack(rx, right_items, False)
