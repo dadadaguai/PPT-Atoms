@@ -179,13 +179,13 @@ def render_concentric_rings(
             sx1 = cx + math.cos(ang) * (outer_d / 2.0)
             sy1 = cy + math.sin(ang) * (outer_d / 2.0)
             dx, dy = ncx - cx, ncy - cy
-            tx = ((nw / 2.0) / abs(dx)) if abs(dx) > 1e-6 else 1e9
-            ty = ((nh / 2.0) / abs(dy)) if abs(dy) > 1e-6 else 1e9
+            tx = ((nw / 2.0 + 0.03) / abs(dx)) if abs(dx) > 1e-6 else 1e9
+            ty = ((nh / 2.0 + 0.03) / abs(dy)) if abs(dy) > 1e-6 else 1e9
             t_edge = min(tx, ty)
             sx2 = ncx - dx * t_edge
             sy2 = ncy - dy * t_edge
             if (sx2 - cx) * dx + (sy2 - cy) * dy > (sx1 - cx) * dx + (sy1 - cy) * dy:
-                painter.line(sx1, sy1, sx2, sy2, color="light", width_pt=0.9, dash="dash", name=f"ring_spoke_{idx + 1}")
+                painter.line(sx1, sy1, sx2, sy2, color="light", width_pt=0.9, dash="dash", name=f"ring_spoke_{idx + 1}", background=True)
             painter.shape("round", nx, ny, nw, nh, fill="white", line="main", line_w=0.8, radius=0.08, shadow={"color": "main", "alpha": 0.08, "blur_pt": 12, "dist_pt": 2}, name=f"ring_node_bg_{idx + 1}", background=True)
             painter.text(nx + 0.08, ny + 0.03, nw - 0.16, nh - 0.06, node_txts[idx], size=uniform_node_pt, color="main", font="body", bold=True, align="center", budget=budgets.get("nodes"), slot=f"node_{idx + 1}", name=f"ring_node_txt_{idx + 1}", group="ring_nodes")
 

@@ -574,3 +574,25 @@ def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
     assert res.qa_report.severe_hollow_regions  # caught severe hollow box!
     assert res.qa_report.imbalanced_siblings  # caught sibling imbalance!
     assert res.qa_report.strict_passed is False
+
+    # 3. 5-node concentric_rings must have zero spoke-node QA overlaps
+    r5 = render_page(
+        "sky-internet-blue",
+        "L41_concentric_rings_page",
+        {
+            "header": {"badge": "Five-Node Ring", "title": "五节点同心圆辐射架构验证"},
+            "rings": {
+                "core": "核心底座",
+                "mid_ring": "统一契约层",
+                "nodes": [
+                    {"title": "节点一", "desc": "输入解析"},
+                    {"title": "节点二", "desc": "逻辑变换"},
+                    {"title": "节点三", "desc": "渲染输出"},
+                    {"title": "节点四", "desc": "交互入口"},
+                    {"title": "节点五", "desc": "审计监控"},
+                ],
+            },
+        },
+        str(tmp_path / "rings_5.pptx"),
+    )
+    assert r5.qa_report and r5.qa_report.passed and r5.qa_report.strict_passed

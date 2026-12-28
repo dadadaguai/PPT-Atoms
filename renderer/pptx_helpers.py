@@ -255,7 +255,8 @@ class Painter:
         return shp
 
     def line(self, x1: float, y1: float, x2: float, y2: float, *, color: str, width_pt: float = 0.75,
-             alpha: float | None = None, cap: str | None = None, dash: str | None = None, name: str = "line"):
+             alpha: float | None = None, cap: str | None = None, dash: str | None = None, name: str = "line",
+             background: bool = False):
         conn = self.slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
         el = conn._element
         style = el.find(qn("p:style"))
@@ -265,7 +266,7 @@ class Painter:
         for child in sp_pr.findall(qn("a:ln")):
             sp_pr.remove(child)
         sp_pr.append(_el(self.line_xml(color, width_pt, alpha, dash, cap)))
-        self._record(name, min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1))
+        self._record(name, min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1), background)
         return conn
 
     def polygon(self, points: list[tuple[float, float]], *, fill: str, alpha: float | None = None, name: str = "polygon",
