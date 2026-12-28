@@ -37,19 +37,39 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 
 2. **Recommended 5-step workflow (Progressive Disclosure — never load all JSONs at once)**:
    1. **Analyze material relationships first**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
-   2. **Discover catalog & search by tags**: get a compact overview of all available themes/components/layouts (use `--no-media` for pure-text/data decks so you never pick image-placeholder layouts):
+   2. **Discover catalog & search by canonical English tags** (Chinese aliases also supported; use `--no-media` for pure-text/data decks; `catalog` includes `required_keys` directly):
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer catalog --no-media
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind themes --tags 蓝色 汇报 --all
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind components --tags 甘特图 金字塔 对比
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags 架构图 流程 --no-media
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind themes --tags blue report --all
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind components --tags gantt pyramid comparison
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags architecture flow --no-media
       ```
-   3. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, `text_budget`, AND a verified runnable **`example_payload`**:
+   3. **Inspect only chosen IDs** to see exact `content_schema`, `slot_schema`, `text_budget`, AND a verified runnable **`example_payload`**:
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
       PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --component C32_pyramid_layers
       ```
-   4. **Compose dense content & render with unified deck style** (preset `layout_id`s and/or dynamic `compose_layout_spec` pages in one `deck.json`; `render` automatically unifies `section_header` style across the whole deck unless `--header-variant per_slide` is set):
+   4. **Compose dense content & render with unified deck style**: Inside a single pure-JSON `deck.json`, freely mix preset `layout_id` pages AND declarative `"compose"` pages (no Python code required! `render` automatically unifies `section_header` style across all content slides):
+      ```json
+      {
+        "theme_id": "cobalt-tech",
+        "deck_style": { "header_variant": "full_bar" },
+        "pages": [
+          {
+            "compose": {
+              "layout_id": "L99_custom_mix",
+              "include_header": true,
+              "include_conclusion": true,
+              "rows": [[
+                { "key": "kpis", "component": "C20_kpi_grid", "weight": 0.38 },
+                { "key": "swot", "component": "C24_pros_cons_split", "weight": 0.62 }
+              ]]
+            },
+            "content": { "header": {...}, "kpis": {...}, "swot": {...}, "conclusion": {...} }
+          }
+        ]
+      }
+      ```
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
       ```
@@ -99,10 +119,10 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 ```python
 from renderer import search_themes, search_components, search_layouts
 
-themes = search_themes(["红色"])
-blue_themes = search_themes(["蓝色", "汇报"], match_all=True)
-comps = search_components(["甘特图", "大括号", "矩阵", "表格"])
-layouts = search_layouts(["矩阵"])
+themes = search_themes(["red"])
+blue_themes = search_themes(["blue", "report"], match_all=True)
+comps = search_components(["gantt", "tree", "matrix", "table"])
+layouts = search_layouts(["matrix"])
 ```
 
 ### Mode A: Render Preset Layouts (Any Theme Swappable)

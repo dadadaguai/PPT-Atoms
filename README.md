@@ -9,7 +9,7 @@
 <p>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/PPTX-python--pptx-D24726?style=for-the-badge&logo=googleslides&logoColor=white" alt="python-pptx" />
-  <img src="https://img.shields.io/badge/pytest-11%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 11 passed" />
+  <img src="https://img.shields.io/badge/pytest-14%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 14 passed" />
   <img src="https://img.shields.io/badge/JSON%20Schema-Validated-292929?style=for-the-badge&logo=json&logoColor=white" alt="JSON Schema Validated" />
   <a href="SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-SKILL.md-6E56CF?style=for-the-badge&logo=probot&logoColor=white" alt="AI Skill" /></a>
 </p>
@@ -41,17 +41,17 @@ Rather than describing slide craft in fragile prose, PPT-Atoms encodes high-dens
 
 ## Theme Library (9 Palettes)
 
-| Theme ID | Name | Primary | Style & Tags |
+| Theme ID | Name | Primary | Canonical Tags |
 | --- | --- | --- | --- |
-| `blue-academic` | Deep Ocean Blue | `#0046A5` | `蓝色` · `深蓝` · `汇报` · `通用` · `庄重` · `正式` |
-| `azure-horizon` | Modern Azure | `#0249A1` | `蓝色` · `湖蓝` · `青蓝` · `汇报` · `通用` · `现代` |
-| `red-annual-report` | Executive Crimson | `#AB1E21` | `红色` · `汇报` · `年终汇报` · `通用` · `政企` · `高亮` |
-| `emerald-green` | Emerald Fresh | `#11754F` | `绿色` · `翠绿` · `汇报` · `通用` · `生态` · `高密度` |
-| `forest-pine` | Pine Slate Green | `#005826` | `绿色` · `墨绿` · `深绿` · `汇报` · `通用` · `稳重` |
-| `navy-slate` | Consulting Navy | `#1E4171` | `蓝色` · `藏青` · `海军蓝` · `汇报` · `通用` · `商务` · `咨询` |
-| `cobalt-tech` | Cobalt Tech Blue | `#004AAD` | `蓝色` · `科技蓝` · `钴蓝` · `汇报` · `通用` · `现代` · `数据` |
-| `steel-indigo` | Steel Indigo Contrast | `#31589D` | `蓝色` · `钢青` · `红蓝撞色` · `汇报` · `通用` · `研发` |
-| `sky-internet-blue` | Sky Internet Logic | `#1A45D1` | `蓝色` · `浅蓝` · `互联网` · `逻辑图表` · `汇报` · `通用` |
+| `blue-academic` | Deep Ocean Blue | `#0046A5` | `blue` · `formal` · `high-density` · `general` · `report` |
+| `azure-horizon` | Modern Azure | `#0249A1` | `blue` · `modern` · `high-density` · `general` · `report` |
+| `red-annual-report` | Executive Crimson | `#AB1E21` | `red` · `formal` · `contrast` · `general` · `report` |
+| `emerald-green` | Emerald Fresh | `#11754F` | `green` · `modern` · `high-density` · `general` · `report` |
+| `forest-pine` | Pine Slate Green | `#005826` | `green` · `formal` · `business` · `general` · `report` |
+| `navy-slate` | Consulting Navy | `#1E4171` | `blue` · `navy` · `business` · `formal` · `general` · `report` |
+| `cobalt-tech` | Cobalt Tech Blue | `#004AAD` | `blue` · `tech` · `modern` · `high-density` · `general` · `report` |
+| `steel-indigo` | Steel Indigo Contrast | `#31589D` | `blue` · `indigo` · `contrast` · `tech` · `general` · `report` |
+| `sky-internet-blue` | Sky Internet Logic | `#1A45D1` | `blue` · `sky` · `modern` · `tech` · `business` · `general` · `report` |
 
 See the full registry in [themes/index.json](themes/index.json).
 
@@ -141,6 +141,12 @@ pip install -e .agents/skills/ppt-atoms
 # git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.codex/skills/ppt-atoms
 ```
 
+**Option C — Build a lightweight Skill `.zip` (~130 KB, root-level `SKILL.md`) for Trae / Claude Desktop uploaders:**
+
+```bash
+ppt-atoms pack-skill --out ppt-atoms-skill.zip --format flat --include-examples
+```
+
 Once installed, the agent reads [SKILL.md](SKILL.md), searches atoms on demand, and renders `.pptx` decks into your current project workspace without hardcoded paths.
 
 ---
@@ -151,12 +157,14 @@ Once installed, the agent reads [SKILL.md](SKILL.md), searches atoms on demand, 
 # Install dependencies (Python 3.10+)
 pip install -e ".[dev]"
 
-# Search atoms by tags, inspect schemas, and render with automated QA
-ppt-atoms search --kind components --tags 金字塔 漏斗
+# Browse compact catalog (--no-media for pure-text decks), search by English/Chinese tags, inspect runnable examples, and render with strict QA
+ppt-atoms catalog --no-media
+ppt-atoms search --kind components --tags pyramid funnel
 ppt-atoms inspect --layout L40_pyramid_layers_page
 ppt-atoms render --input examples/demo_pB_content.json --out out.pptx --strict
 
-# Run schema validation, 45-layout extreme stress tests & cross-theme remix suite
+# Rebuild index.json registries after adding new atoms, and run full test suite
+ppt-atoms sync-index
 pytest -v
 ```
 
@@ -170,9 +178,9 @@ from renderer import (
     search_themes,
 )
 
-# 1. Discover themes and components by tags stored in index.json
-themes = search_themes(["红色"])
-comps = search_components(["KPI", "优缺点"])
+# 1. Discover themes and components by canonical English tags (Chinese aliases also supported)
+themes = search_themes(["red"])
+comps = search_components(["kpi", "pros-cons"])
 
 # 2. Dynamically compose a brand-new layout across existing atoms
 spec = compose_layout_spec(

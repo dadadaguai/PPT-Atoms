@@ -9,7 +9,7 @@
 <p>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/PPTX-python--pptx-D24726?style=for-the-badge&logo=googleslides&logoColor=white" alt="python-pptx" />
-  <img src="https://img.shields.io/badge/pytest-11%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 11 passed" />
+  <img src="https://img.shields.io/badge/pytest-14%20passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 14 passed" />
   <img src="https://img.shields.io/badge/JSON%20Schema-Validated-292929?style=for-the-badge&logo=json&logoColor=white" alt="JSON Schema Validated" />
   <a href="SKILL.md"><img src="https://img.shields.io/badge/AI%20Skill-SKILL.md-6E56CF?style=for-the-badge&logo=probot&logoColor=white" alt="AI Skill" /></a>
 </p>
@@ -41,17 +41,17 @@
 
 ## 主题库一览（9 套）
 
-| 主题 ID | 名称 | 主色 | 风格与适用标签 |
+| 主题 ID | 名称 | 主色 | 规范英文标签（同时兼容中文检索别名） |
 | --- | --- | --- | --- |
-| `blue-academic` | 沉稳深海蓝 | `#0046A5` | `蓝色` · `深蓝` · `汇报` · `通用` · `庄重` · `正式` |
-| `azure-horizon` | 现代湖青蓝 | `#0249A1` | `蓝色` · `湖蓝` · `青蓝` · `汇报` · `通用` · `现代` |
-| `red-annual-report` | 正红高亮汇报 | `#AB1E21` | `红色` · `汇报` · `年终汇报` · `通用` · `政企` · `高亮` |
-| `emerald-green` | 翠绿生机 | `#11754F` | `绿色` · `翠绿` · `汇报` · `通用` · `生态` · `高密度` |
-| `forest-pine` | 松林墨绿 | `#005826` | `绿色` · `墨绿` · `深绿` · `汇报` · `通用` · `稳重` |
-| `navy-slate` | 海军藏青蓝 | `#1E4171` | `蓝色` · `藏青` · `海军蓝` · `汇报` · `通用` · `商务` · `咨询` |
-| `cobalt-tech` | 科技钴蓝 | `#004AAD` | `蓝色` · `科技蓝` · `钴蓝` · `汇报` · `通用` · `现代` · `数据` |
-| `steel-indigo` | 钢青红撞色研发 | `#31589D` | `蓝色` · `钢青` · `红蓝撞色` · `汇报` · `通用` · `研发` |
-| `sky-internet-blue` | 浅蓝互联网逻辑风 | `#1A45D1` | `蓝色` · `浅蓝` · `互联网` · `逻辑图表` · `汇报` · `通用` |
+| `blue-academic` | 沉稳深海蓝 | `#0046A5` | `blue` · `formal` · `high-density` · `general` · `report` |
+| `azure-horizon` | 现代湖青蓝 | `#0249A1` | `blue` · `modern` · `high-density` · `general` · `report` |
+| `red-annual-report` | 正红高亮汇报 | `#AB1E21` | `red` · `formal` · `contrast` · `general` · `report` |
+| `emerald-green` | 翠绿生机 | `#11754F` | `green` · `modern` · `high-density` · `general` · `report` |
+| `forest-pine` | 松林墨绿 | `#005826` | `green` · `formal` · `business` · `general` · `report` |
+| `navy-slate` | 海军藏青蓝 | `#1E4171` | `blue` · `navy` · `business` · `formal` · `general` · `report` |
+| `cobalt-tech` | 科技钴蓝 | `#004AAD` | `blue` · `tech` · `modern` · `high-density` · `general` · `report` |
+| `steel-indigo` | 钢青红撞色研发 | `#31589D` | `blue` · `indigo` · `contrast` · `tech` · `general` · `report` |
+| `sky-internet-blue` | 浅蓝互联网逻辑风 | `#1A45D1` | `blue` · `sky` · `modern` · `tech` · `business` · `general` · `report` |
 
 完整主题清单见 [themes/index.json](themes/index.json)。
 
@@ -141,6 +141,12 @@ pip install -e .agents/skills/ppt-atoms
 # git clone https://github.com/dadadaguai/PPT-Atoms.git ~/.codex/skills/ppt-atoms
 ```
 
+**方式 C：一键打包精简 Skill `.zip`（约 130 KB，根级直出 `SKILL.md`，适配 Trae / Claude 上传窗口）：**
+
+```bash
+ppt-atoms pack-skill --out ppt-atoms-skill.zip --format flat --include-examples
+```
+
 导入后，Agent 会自动识别 [SKILL.md](SKILL.md)，支持在**任意业务项目目录**下按标签检索构件与版式，并直接把 `.pptx` 渲染输出到当前工作区。
 
 ---
@@ -151,12 +157,14 @@ pip install -e .agents/skills/ppt-atoms
 # 安装依赖（Python 3.10+）
 pip install -e ".[dev]"
 
-# 按标签检索、查看结构契约，并执行带 QA 校验的渲染
-ppt-atoms search --kind components --tags 金字塔 漏斗
+# 一键浏览目录（纯文汇报加 --no-media）、按英文/中文标签检索、查看可运行示例并严格 QA 出图
+ppt-atoms catalog --no-media
+ppt-atoms search --kind components --tags pyramid funnel
 ppt-atoms inspect --layout L40_pyramid_layers_page
 ppt-atoms render --input examples/demo_pB_content.json --out out.pptx --strict
 
-# 运行全库 Schema 校验、45 版式极限压力与自由组合测试
+# 新增原子后一键重建 index.json 并运行全量测试
+ppt-atoms sync-index
 pytest -v
 ```
 
@@ -170,9 +178,9 @@ from renderer import (
     search_themes,
 )
 
-# 1. 按颜色/场景标签检索主题，按能力标签检索构件
-themes = search_themes(["红色"])
-comps = search_components(["KPI", "优缺点"])
+# 1. 按英文规范标签检索主题与构件（同时向下兼容中文别名如 "红色" / "优缺点"）
+themes = search_themes(["red"])
+comps = search_components(["kpi", "pros-cons"])
 
 # 2. 跨模板自由拼装全新版式（无需局限于已有 layouts/*.json）
 spec = compose_layout_spec(

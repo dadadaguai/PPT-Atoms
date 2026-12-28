@@ -6,6 +6,17 @@
 
 ---
 
+## [0.13.0] - 2026-12-28
+
+### Added
+- **声明式自由组合（`deck.json` `"compose"`）**：`render_deck` 原生支持在纯 JSON 页面中编写 `"compose"` 块直接拼装任意构件行列，无需写 Python 脚本。
+- **受控英文 Tag 词表与索引同步**：全库 9 套主题、37 个构件、45 个版式统一迁移为规范小写英文 slug 标签；`composer.py` 内置 `TAG_ALIASES` 兼容中文别名检索；新增 `ppt-atoms sync-index` 与严格 `name`/`tags` 一致性测试。
+- **打包与技能分发增强**：新增 `ppt-atoms pack-skill` 一键打包精简根级 `SKILL.md` `.zip`（约 130 KB），并在 `pyproject.toml` + `engine.py` 补齐非 editable wheel 安装的数据目录解析。
+- **组件级 `slot_schema` 单点校验**：在 `schemas/component.schema.json` 支持可选 `slot_schema`，为 13 个高频多字段构件补充内部槽位结构校验，在渲染前精准报错拦截非法字段。
+- **剩余组件同组字号同步与同排 `panel_card` 跨区域字号审计**：补全 `pill_stack`、`step_flow`、`hub_four_quadrants`、`funnel_conversion`、`hub_mindmap`、`grid_cards` 组字号同步，并在 `qa.py` 新增同排兄弟卡片字号漂移检测。
+
+---
+
 ## [0.12.2] - 2026-12-28
 
 ### Added

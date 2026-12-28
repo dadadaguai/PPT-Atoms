@@ -21,7 +21,9 @@
 ### 候选构件 1
 - 来源：第 N 页，`<截图文件名或页面描述>`
 - 建议：新建 `C_xx_<名称>` / 复用已有 `C_xx`（相似度：高 / 中，若非新建到此为止）
+- tags（仅使用受控小写英文 slug，如 `cards`/`table`/`matrix`/`comparison`/`pros-cons`/`timeline`/`gantt`/`lifecycle`/`roadmap`/`flow`/`funnel`/`architecture`/`tree`/`pyramid`/`concentric`/`venn`/`quadrants`/`mindmap`/`kpi`/`progress`/`list`/`media`/`report`）：`[...]`
 - slots：`[...]`
+- slot_schema（单点真源，约束内部字段结构）：`{...}`
 - params（相对值，不写死色值）：`{...}`
 - text_budget 建议：每行约 N 字，最大 M 字，超出策略：`shrink_font` / `truncate_ellipsis` / `wrap_more_lines`
 - 与已有构件的相似性检查：已比对 `components/index.json`，是否与 `C_xx` 高度相似？是否建议人工确认去重？
@@ -30,11 +32,13 @@
 ### 候选布局 1
 - 来源：第 N 页
 - 建议：新建 `L_xx_<名称>` / 复用已有 `L_xx`
-- tags：`[...]`
+- tags（受控小写英文 slug）：`[...]`
 - regions（0–1 比例坐标，列出每个区域）：`{...}`
 - components_used：`[...]`
-- content_schema 草图：列出所需字段、类型、条数范围与字数上限
+- content_schema 草图：列出所需顶层区域键名与必填约束（内部槽位优先复用构件 `slot_schema`）
 - 与已有布局的相似性检查：已比对 `layouts/index.json`，确认非重复 / 建议扩展已有布局参数
+
+> 入库前统一运行 `ppt-atoms sync-index` 与 `pytest -v` 校验索引同步与全量 QA。
 
 ## D. 不确定 / 需要人工确认的点
 - 列出把握不准的地方（例如色值是渐变还是纯色、某构件是否应拆分为更小构件、是否与已有条目合并等）
