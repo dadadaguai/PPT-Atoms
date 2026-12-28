@@ -32,23 +32,24 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
    ```
    *(After `pip install -e`, the `ppt-atoms` CLI command is available globally; otherwise invoke with `PYTHONPATH="<SKILL_DIR>" python -m renderer ...`.)*
 
-2. **Recommended 4-step workflow (Progressive Disclosure — never load all JSONs at once)**:
-   1. **Search by tags**: discover matching theme palettes, components, and layouts:
+2. **Recommended 5-step workflow (Progressive Disclosure — never load all JSONs at once)**:
+   1. **Analyze material relationships first**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
+   2. **Search by tags**: discover matching theme palettes, components, and layouts:
       ```bash
       PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind themes --tags 蓝色 汇报 --all
       PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind components --tags 甘特图 金字塔 对比
       PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind layouts --tags 架构图 流程
       ```
-   2. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, and `text_budget`:
+   3. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, and `text_budget`:
       ```bash
       PYTHONPATH="<SKILL_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
       PYTHONPATH="<SKILL_DIR>" python -m renderer inspect --component C32_pyramid_layers
       ```
-   3. **Compose content & render** (either preset `layout_id`s or dynamic `compose_layout_spec` pages in a single `deck.json`):
+   4. **Compose dense content & render** (either preset `layout_id`s or multi-component compound `compose_layout_spec` pages in a single `deck.json`):
       ```bash
       PYTHONPATH="<SKILL_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
       ```
-   4. **Verify QA output**: confirm `all_qa_passed: true` and `text_overflows: []` for every slide before returning the `.pptx` to the user. Keep generated output files in the user's workspace (never inside `SKILL_DIR`).
+   5. **Verify QA output**: confirm `all_qa_passed: true` and `text_overflows: []` for every slide before returning the `.pptx` to the user. Keep generated output files in the user's workspace (never inside `SKILL_DIR`).
 
 ---
 
@@ -65,6 +66,12 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
    - Before proposing a new component or layout, query `components/index.json` and `layouts/index.json` via `search`. Only add a new ID when `slots` or `regions` are structurally distinct; otherwise extend optional `params`.
 4. **Never Bypass Schema or QA**:
    - Every theme/component/layout JSON must validate against `schemas/*.schema.json`, and every rendered slide must pass `QAReport` (`out_of_bounds`, `overlaps`, `non_theme_colors`).
+5. **High Information Density & No "Top-Heavy / Hollow" Slides (高信息密度与防头重脚轻)**:
+   - **Never ship empty or sparse containers**: Even a strong visual layout fails if cards/rows only hold 3-word slogans or thin one-liners ("布局好看但里面太空 / 头重脚轻"). Populate body slots with concrete mechanisms, quantified figures, constraints, milestones, and evidence aiming at ~**70%–95% of each slot's `text_budget`** without exceeding QA overflow bounds.
+   - **Keep visual & informational weight balanced**: Avoid grand titles/lead banners paired with hollow body boxes, and keep sibling cards/columns comparable in density. If one structure leaves too much whitespace or under-utilizes the slide, compose multiple complementary components (`compose_layout_spec`, e.g., diagram + KPIs/timeline/pros-cons) so every region pulls real weight.
+6. **Logical Rigor & Material-Relationship Mapping (逻辑通顺与材料关联分析)**:
+   - **Match structure to true logic**: Analyze how facts relate *before* selecting components—use trees/pyramids (`C09`, `C32`, `C37`) for hierarchy/decomposition, arrow/comparison/split modules (`C10`, `C22`, `C24`) for contrast or problem-to-action pairs, timelines/Gantts/stages (`C17`, `C30`, `C31`, `C35`) for phasing, I/O/funnels (`C26`, `C27`, `C36`) for workflows, and radial/Venn (`C29`, `C33`, `C34`) for core-satellite synergy.
+   - **Close the reasoning loop on every slide & across the deck**: Header states the page's core claim, lead synthesizes the takeaway, body proves it through structured evidence, and the bottom conclusion bar anchors the next step or implication. Across slides, preserve clear narrative flow rather than disconnected fact dumps.
 
 ---
 
