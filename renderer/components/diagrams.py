@@ -98,10 +98,17 @@ def render_brace_tree(
     if branches:
         n = len(branches)
         gap_b = 0.18
-        bh = min(0.65, (ih - gap_b * (n - 1)) / n)
+        bh = min(0.72, (ih - gap_b * (n - 1)) / n)
         total_bh = n * bh + (n - 1) * gap_b
         start_by = iy + (ih - total_bh) / 2.0
         bx = brace_x + brace_w + 0.05
+        uniform_branch_pt = painter.uniform_font_size(
+            branches,
+            branch_w - 0.12,
+            bh - 0.06,
+            size=params.get("node_size", "pill"),
+            budget=budgets.get("branches"),
+        )
         for idx, btxt in enumerate(branches):
             by = start_by + idx * (bh + gap_b)
             painter.shape(
@@ -120,7 +127,7 @@ def render_brace_tree(
                 branch_w - 0.12,
                 bh - 0.06,
                 btxt,
-                size=params.get("node_size", "pill"),
+                size=uniform_branch_pt,
                 color="white",
                 font="body",
                 bold=True,
@@ -128,6 +135,7 @@ def render_brace_tree(
                 budget=budgets.get("branches"),
                 slot=f"branch_{idx + 1}",
                 name=f"tree_branch_txt_{idx + 1}",
+                group="tree_branches",
             )
 
     if media:
