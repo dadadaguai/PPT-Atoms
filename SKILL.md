@@ -20,36 +20,39 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 
 ## 0. Setup & Invocation from Any Workspace
 
-`renderer/` automatically resolves `themes/`, `components/`, `layouts/`, and `schemas/` relative to `SKILL_DIR`, so you can run it from **any user project directory** (`cwd`) and write `.pptx` outputs directly into the user's workspace.
+`renderer/` automatically resolves `themes/`, `components/`, `layouts/`, and `schemas/` relative to the repository root (`ATOMS_DIR`), so you can run it from **any user project directory** (`cwd`) and write `.pptx` outputs directly into the user's workspace.
 
-1. **Check Python runtime & dependencies** (Python 3.10+):
-   ```bash
-   python -c "import pptx, jsonschema, PIL"
-   ```
-   If any dependency is missing, install editable from `SKILL_DIR`:
-   ```bash
-   pip install -e "<SKILL_DIR>"
-   ```
-   *(After `pip install -e`, the `ppt-atoms` CLI command is available globally; otherwise invoke with `PYTHONPATH="<SKILL_DIR>" python -m renderer ...`.)*
+1. **Locate `ATOMS_DIR` & verify dependencies** (supports both full `.zip`/repo clone and standalone single-file `SKILL.md` imports):
+   - **Case A (Full repo / `.zip` Skill import)**: `<SKILL_DIR>/renderer/` already exists -> set `ATOMS_DIR = <SKILL_DIR>`.
+   - **Case B (Standalone `SKILL.md` single-file import)**: `<SKILL_DIR>/renderer/` is absent -> first check if `renderer` is already installed (`python -c "import pathlib, renderer; print(pathlib.Path(renderer.__file__).resolve().parent.parent)"`); if not found, clone once into a local cache (e.g. `~/.cache/ppt-atoms` on Unix or `%LOCALAPPDATA%\ppt-atoms` on Windows):
+     ```bash
+     git clone --depth 1 https://github.com/dadadaguai/PPT-Atoms.git ~/.cache/ppt-atoms
+     ```
+     and set `ATOMS_DIR = ~/.cache/ppt-atoms`.
+   - **Ensure Python 3.10+ dependencies (`python-pptx`, `jsonschema`, `Pillow`)**:
+     ```bash
+     python -c "import pptx, jsonschema, PIL" || pip install -e "<ATOMS_DIR>"
+     ```
+     *(After `pip install -e "<ATOMS_DIR>"`, `ppt-atoms` is available globally; otherwise invoke with `PYTHONPATH="<ATOMS_DIR>" python -m renderer ...`.)*
 
 2. **Recommended 5-step workflow (Progressive Disclosure — never load all JSONs at once)**:
    1. **Analyze material relationships first**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
    2. **Search by tags**: discover matching theme palettes, components, and layouts:
       ```bash
-      PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind themes --tags 蓝色 汇报 --all
-      PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind components --tags 甘特图 金字塔 对比
-      PYTHONPATH="<SKILL_DIR>" python -m renderer search --kind layouts --tags 架构图 流程
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind themes --tags 蓝色 汇报 --all
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind components --tags 甘特图 金字塔 对比
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags 架构图 流程
       ```
    3. **Inspect only chosen IDs** to see exact `content_schema`, `slots`, and `text_budget`:
       ```bash
-      PYTHONPATH="<SKILL_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
-      PYTHONPATH="<SKILL_DIR>" python -m renderer inspect --component C32_pyramid_layers
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --component C32_pyramid_layers
       ```
    4. **Compose dense content & render** (either preset `layout_id`s or multi-component compound `compose_layout_spec` pages in a single `deck.json`):
       ```bash
-      PYTHONPATH="<SKILL_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
       ```
-   5. **Verify QA output**: confirm `all_qa_passed: true` and `text_overflows: []` for every slide before returning the `.pptx` to the user. Keep generated output files in the user's workspace (never inside `SKILL_DIR`).
+   5. **Verify QA output**: confirm `all_qa_passed: true` and `text_overflows: []` for every slide before returning the `.pptx` to the user. Keep generated output files in the user's workspace (never inside `SKILL_DIR` or `ATOMS_DIR`).
 
 ---
 
