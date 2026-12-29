@@ -102,7 +102,8 @@ PPT-Atoms/
 ├── renderer/                    # Rendering engine, dynamic composer, text budget & QA
 │   ├── engine.py
 │   ├── composer.py              # Tag-based discovery & cross-template composition
-│   ├── pptx_helpers.py          # Theme-aware Painter abstraction
+│   ├── media_extractor.py       # DOCX/PDF figure & screenshot extraction with context
+│   ├── pptx_helpers.py          # Theme-aware Painter abstraction (fit=contain images)
 │   ├── text_budget.py
 │   ├── qa.py
 │   └── components/
@@ -157,8 +158,11 @@ Once installed, the agent reads [SKILL.md](SKILL.md), searches atoms on demand, 
 # Install dependencies (Python 3.10+)
 pip install -e ".[dev]"
 
-# Browse compact catalog (--no-media for pure-text decks), search by English/Chinese tags, inspect runnable examples, and render with strict QA
-ppt-atoms catalog --no-media
+# Extract figures/screenshots with captions & context from DOCX / PDF / image folders
+ppt-atoms extract-media --input ./materials --out ./extracted_media
+
+# Browse compact catalog (--no-media only for pure-text decks), search by English/Chinese tags, inspect runnable examples, and render with strict QA
+ppt-atoms catalog
 ppt-atoms search --kind components --tags pyramid funnel
 ppt-atoms inspect --layout L40_pyramid_layers_page
 ppt-atoms render --input examples/demo_pB_content.json --out out.pptx --strict

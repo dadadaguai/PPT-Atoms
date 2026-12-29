@@ -35,21 +35,29 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
      ```
      *(After `pip install -e "<ATOMS_DIR>"`, `ppt-atoms` is available globally; otherwise invoke with `PYTHONPATH="<ATOMS_DIR>" python -m renderer ...`.)*
 
-2. **Recommended 5-step workflow (Progressive Disclosure — never load all JSONs at once)**:
-   1. **Analyze material relationships first**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
-   2. **Discover catalog & search by canonical English tags** (Chinese aliases also supported; use `--no-media` for pure-text/data decks; `catalog` includes `required_keys` directly):
+2. **Recommended 6-step workflow (Progressive Disclosure — never load all JSONs at once)**:
+   1. **Discover & ground visual media first (有文档/论文/图片目录时必做)**: Whenever input materials contain `.docx`, `.pdf`, or image files, **never silently drop embedded figures**. First extract all figures/screenshots with surrounding context:
       ```bash
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer catalog --no-media
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer extract-media --input "<SOURCE_PATH>" --out "<WORK_DIR>/extracted_media"
+      # Add --ocr if your agent runtime cannot inspect images directly
+      ```
+      Then perform **two-stage semantic grounding** on `media_manifest.json`:
+      - *Stage A (Text & Filename Correlation)*: match `original_name`, `section_heading`, `caption`, `context_before`/`context_after`, and `ocr_text` to your slide outline to identify strongly related evidence (architecture/flow diagrams, UI demos, experiment curves/benchmarks, before-vs-after comparisons).
+      - *Stage B (Visual Understanding & Geometry Matching)*: visually inspect top candidate images (or their `ocr_text`) to confirm meaning, legibility, and figure type, then pair `orientation`/`aspect_ratio` to matching slots (`landscape` -> wide media panel or `L05`/`L06`/`L08`/`L15`/`L23`/`L32`/`L33`; `portrait` -> tall left/right media panel `L12`/`L20` or composed narrow media column; 2+ related figures -> `media_layout: "row"` / `L09`/`L11`/`L28`). Use `fit: "contain"` (default) so charts and diagrams are **never center-cropped**. Only pass `--no-media` when no relevant real images exist.
+   2. **Analyze material relationships**: map every section's underlying logic (hierarchy, causal/contrast, sequence/schedule, system I/O flow, core-vs-satellite, quantitative evidence) and ensure slide-to-slide coherence before picking any layout.
+   3. **Discover catalog & search by canonical English tags** (Chinese aliases also supported; pass `--no-media` *only* for pure-text/data decks; `catalog` includes `required_keys` directly):
+      ```bash
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer catalog
       PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind themes --tags blue report --all
       PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind components --tags gantt pyramid comparison
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags architecture flow --no-media
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer search --kind layouts --tags media architecture flow
       ```
-   3. **Inspect only chosen IDs** to see exact `content_schema`, `slot_schema`, `text_budget`, AND a verified runnable **`example_payload`**:
+   4. **Inspect only chosen IDs** to see exact `content_schema`, `slot_schema`, `text_budget`, AND a verified runnable **`example_payload`**:
       ```bash
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --layout L40_pyramid_layers_page
-      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --component C32_pyramid_layers
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --layout L08_figure_left_cards_steps_right
+      PYTHONPATH="<ATOMS_DIR>" python -m renderer inspect --component C07_panel_card
       ```
-   4. **Compose dense content & render with unified deck style**: Inside a single pure-JSON `deck.json`, freely mix preset `layout_id` pages AND declarative `"compose"` pages (no Python code required! `render` automatically unifies `section_header` style across all content slides):
+   5. **Compose dense content (with real media slots or custom `"compose"` media panels) & render with unified deck style**: Inside a single pure-JSON `deck.json`, freely mix preset `layout_id` pages AND declarative `"compose"` pages (including composing `C07_panel_card` with `"media": [{"path": "...", "caption": "..."}]` beside any KPI/table/pros-cons/flow component — no Python code required! `render` automatically unifies `section_header` style across all content slides):
       ```json
       {
         "theme_id": "cobalt-tech",
@@ -57,15 +65,15 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
         "pages": [
           {
             "compose": {
-              "layout_id": "L99_custom_mix",
+              "layout_id": "L99_custom_media_mix",
               "include_header": true,
               "include_conclusion": true,
               "rows": [[
-                { "key": "kpis", "component": "C20_kpi_grid", "weight": 0.38 },
-                { "key": "swot", "component": "C24_pros_cons_split", "weight": 0.62 }
+                { "key": "figure_card", "component": "C07_panel_card", "weight": 0.56, "params": { "media_h_ratio": 0.72 } },
+                { "key": "analysis", "component": "C24_pros_cons_split", "weight": 0.44 }
               ]]
             },
-            "content": { "header": {...}, "kpis": {...}, "swot": {...}, "conclusion": {...} }
+            "content": { "header": {...}, "figure_card": { "header": "...", "media": [{"path": "/abs/fig.png", "caption": "..."}], "points": [...] }, "analysis": {...}, "conclusion": {...} }
           }
         ]
       }
@@ -73,7 +81,7 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
       ```bash
       PYTHONPATH="<ATOMS_DIR>" python -m renderer render --input deck.json --out slides.pptx --strict
       ```
-   5. **Mandatory Final Self-Review Gate (最后一道自检判定)**: Inspect the JSON output of `render --strict` before delivering `.pptx`:
+   6. **Mandatory Final Self-Review Gate (最后一道自检判定)**: Inspect the JSON output of `render --strict` before delivering `.pptx`:
       - Confirm `strict_qa_passed: true`, `all_qa_passed: true`, and `text_overflows: []`.
       - Inspect `deck_qa.font_issues` (must be `[]`: every content slide stays within **12–32pt** and sibling items share uniform font sizes).
       - Inspect `deck_qa.hollow_regions`, `deck_qa.severe_hollow_regions`, and `deck_qa.imbalanced_siblings`: if ANY large content card has low text fill (`< 22%`) or one sibling column is much emptier than its neighbors ("头重脚轻 / 大框太空"), **revise content density or swap to a tighter layout and re-render** before returning the deck.
@@ -104,7 +112,7 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` file.
 7. **Deck-Wide Style Consistency, 12–32pt Readability & Image Discipline (全套统一、12–32pt 字号与无图避坑)**:
    - **Lock one header style per deck**: `render_deck` / `compose_deck` automatically unifies `C05_section_header` across all content slides (override optionally via `deck_style: {"header_variant": "full_bar" | "pill" | "open_numeral" | "left_bar"}`). Never mix multiple theme palettes or inconsistent module header styles inside one deck.
    - **Enforce 12–32pt presentation typography**: Keep all content-slide readable text in **12–32pt** (body/bullets/tables `12–18pt`, slide titles `24–32pt`; only cover heroes and KPI big numerals exceed 32pt). Sibling items in the same list/table/row must share uniform font sizes—never ship shrunk `9–10pt` text.
-   - **Smart image-layout selection (有图积极用图文版式，无图才加 `--no-media`)**: All 45 layouts (including 21 `media`-tagged layouts) remain fully available. When the user's materials include relevant screenshots, charts, photos, or architecture images on disk, **actively use `media` layouts/components** (`catalog` / `search --kind layouts --tags media`) with real local `path` files to showcase visual evidence. Only pass `--no-media` when generating a pure-text/data deck without real images, so no dashed empty-image placeholder leaks onto slides.
+   - **Smart image-layout selection & Media-First Grounding (有图必提、语义匹配、原比例完整展示)**: All 45 layouts (including 21 `media`-tagged layouts) and free-composable `C07_panel_card` media slots remain fully available. Whenever input materials include `.docx`, `.pdf`, or local image folders, run `extract-media` first, correlate filenames/headings/captions with visual understanding (or `--ocr`), and place high-value diagrams/screenshots/curves into aspect-ratio-matched media slots (default `fit: "contain"` guarantees zero chart cropping). Never drop strongly related source figures, and only pass `--no-media` when generating a pure-text/data deck without real images so no dashed placeholder leaks onto slides.
    - **Pair TOC & chapter transitions properly (目录与章节过渡成对闭环)**: Never highlight only Chapter 1 (`active_index: 0`) on an opening TOC and then jump through Chapters 2–5 with zero transition slides. Choose one of two clean patterns:
      - *Progressive chapter transitions*: repeat `L02_toc_sidebar` before each major section with `active_index: 0, 1, 2, ...` (or open with `active_index: -1` + insert `L35_section_divider` before each section).
      - *Compact deck without per-chapter dividers*: set `active_index: -1` on `L02_toc_sidebar` so all chapters render equally readable instead of dimming Chapters 2–N.

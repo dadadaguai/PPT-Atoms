@@ -19,6 +19,12 @@ dependencies = [
 dev = [
     "pytest>=8.0.0",
 ]
+media = [
+    "pymupdf>=1.24.0",
+]
+ocr = [
+    "rapidocr-onnxruntime>=1.3.0",
+]
 
 [project.scripts]
 ppt-atoms = "renderer.__main__:main"

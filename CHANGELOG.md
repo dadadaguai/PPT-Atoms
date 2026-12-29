@@ -6,6 +6,19 @@
 
 ---
 
+## [0.14.0] - 2026-12-29
+
+### Added
+- **图文资产提取与语义关联流水线（`renderer/media_extractor.py`、`ppt-atoms extract-media`）**：
+  - 支持从 `.docx`（纯标准库解析读取顺序、章节标题、前后文与图注，自动过滤误判的下一节标题）、学术论文 `.pdf`（双栏隔离、NFKC 全角图号兼容、中英双语图注合并、矢量图与嵌入式大图精准裁剪，自动过滤刊头与作者简介头像）及本地图片目录批量提取插图，输出结构化 `media_manifest.json`（含尺寸、长宽比、推荐槽位 `wide_panel`/`tall_panel`/`gallery_tile` 及可选 `--ocr` 缩放加速文本）。
+  - 在 `SKILL.md` 升级为 6 步图文优先工作流：先提取图库与上下文、结合文件名/图注与视觉或 OCR 理解匹配图表语义与长宽比，再落入预设图文版式或纯 JSON `"compose"` 自定义图文面板，杜绝带图文档/论文“丢图”问题。
+  - 在 `pyproject.toml` 增加可选扩展依赖 `media`（`pymupdf`）与 `ocr`（`rapidocr-onnxruntime`），并在 `renderer/__init__.py` 导出媒体提取 API。
+
+### Fixed
+- **默认原比例完整贴图（`fit="contain"`）**：修复 `Painter.picture` 过去默认中心裁剪导致图表坐标轴、图例与流程图边缘被裁切的问题；改为默认 `fit="contain"` 居中完整呈现并自动转换非原生格式，仍支持按需显式指定 `fit="cover"`。
+
+---
+
 ## [0.13.0] - 2026-12-28
 
 ### Added

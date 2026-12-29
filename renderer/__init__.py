@@ -10,6 +10,7 @@ from .composer import (
     search_themes,
 )
 from .engine import RenderResult, render_deck, render_page, render_page_from_spec
+from .media_extractor import extract_docx_media, extract_media_from_path, extract_pdf_media
 from .qa import DeckQAReport, QAReport, run_deck_qa
 
 __all__ = [
@@ -20,6 +21,9 @@ __all__ = [
     "render_page",
     "render_page_from_spec",
     "render_deck",
+    "extract_docx_media",
+    "extract_pdf_media",
+    "extract_media_from_path",
     "layout_has_media_slot",
     "search_themes",
     "search_components",
