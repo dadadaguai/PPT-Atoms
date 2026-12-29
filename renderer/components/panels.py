@@ -23,15 +23,17 @@ def _draw_media_slot(
         path = item.get("path", "")
         label = item.get("label", f"示意图 {idx + 1}")
         caption = item.get("caption", "")
+        fit_mode = item.get("fit", "contain")
     else:
         path = ""
         label = str(item)
         caption = ""
+        fit_mode = "contain"
 
     cap_h = 0.28 if caption else 0.0
     img_h = max(0.3, h - cap_h)
 
-    if path and painter.picture(path, x, y, w, img_h, name=f"media_img_{idx + 1}"):
+    if path and painter.picture(path, x, y, w, img_h, name=f"media_img_{idx + 1}", fit=fit_mode):
         pass
     else:
         is_placeholder = len(label.strip()) <= 18 and any(

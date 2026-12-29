@@ -283,28 +283,71 @@ class Painter:
         self._record(name, min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys), background)
         return shp
 
-    def picture(self, path: str, x: float, y: float, w: float, h: float, name: str = "picture") -> bool:
-        """Insert an image cropped to fill the box. Returns False if the file is missing."""
+    def picture(
+        self,
+        path: str,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        name: str = "picture",
+        *,
+        fit: str = "contain",
+    ) -> bool:
+        """Insert an image into `(x, y, w, h)` without distorting aspect ratio.
+
+        `fit="contain"` (default) preserves the entire chart/diagram/screenshot centered inside
+        the box with zero edge cropping; `fit="cover"` center-crops to fill the entire box.
+        Returns False if the file is missing or unreadable.
+        """
         p = Path(path)
         if not p.exists():
             self.warnings.append(f"[{self.current_region}] image not found: {path}; placeholder drawn")
             return False
-        pic = self.slide.shapes.add_picture(str(p), Inches(x), Inches(y), Inches(w), Inches(h))
+
+        import io
+
+        img_source: str | io.BytesIO = str(p)
+        iw = ih = 0
         try:
             from PIL import Image
 
             with Image.open(p) as im:
                 iw, ih = im.size
-            img_ratio, box_ratio = iw / ih, w / h
-            if img_ratio > box_ratio:
-                excess = 1 - box_ratio / img_ratio
-                pic.crop_left = pic.crop_right = excess / 2
+                if p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff"):
+                    buf = io.BytesIO()
+                    im.convert("RGBA").save(buf, format="PNG")
+                    buf.seek(0)
+                    img_source = buf
+        except Exception as exc:  # pragma: no cover - unreadable binary fallback
+            self.warnings.append(f"[{self.current_region}] image unreadable ({p.name}): {exc}; placeholder drawn")
+            return False
+
+        if iw > 0 and ih > 0 and fit == "contain":
+            img_ratio = iw / ih
+            box_ratio = w / max(h, 1e-4)
+            if img_ratio >= box_ratio:
+                dw = w
+                dh = w / img_ratio
             else:
-                excess = 1 - img_ratio / box_ratio
-                pic.crop_top = pic.crop_bottom = excess / 2
-        except Exception:  # pragma: no cover - cropping is cosmetic
-            pass
-        self._record(name, x, y, w, h)
+                dh = h
+                dw = h * img_ratio
+            dx = x + (w - dw) / 2.0
+            dy = y + (h - dh) / 2.0
+            self.slide.shapes.add_picture(img_source, Inches(dx), Inches(dy), Inches(dw), Inches(dh))
+            self._record(name, dx, dy, dw, dh)
+        else:
+            pic = self.slide.shapes.add_picture(img_source, Inches(x), Inches(y), Inches(w), Inches(h))
+            if iw > 0 and ih > 0:
+                img_ratio, box_ratio = iw / ih, w / max(h, 1e-4)
+                if img_ratio > box_ratio:
+                    excess = 1 - box_ratio / img_ratio
+                    pic.crop_left = pic.crop_right = excess / 2
+                else:
+                    excess = 1 - img_ratio / box_ratio
+                    pic.crop_top = pic.crop_bottom = excess / 2
+            self._record(name, x, y, w, h)
+
         self.picture_regions.add(self.current_region)
         return True
 

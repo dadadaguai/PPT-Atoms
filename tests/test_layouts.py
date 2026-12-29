@@ -773,3 +773,29 @@ def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
             },
             str(tmp_path / "bad_kpi.pptx"),
         )
+
+    # 6. Painter.picture(fit="contain") preserves wide diagram aspect ratio with zero cropping
+    from PIL import Image
+    from pptx import Presentation
+
+    wide_png = tmp_path / "wide_chart.png"
+    Image.new("RGB", (1200, 400), (30, 80, 160)).save(wide_png)
+    pic_spec = compose_layout_spec(
+        layout_id="L93_picture_contain_check",
+        rows=[[{"key": "card", "component": "C07_panel_card", "weight": 1.0}]],
+    )
+    pic_out = tmp_path / "pic_contain.pptx"
+    r_pic = compose_page(
+        "sky-internet-blue",
+        pic_spec,
+        {
+            "header": {"badge": "01", "title": "图片等比缩放不裁切验证"},
+            "card": {"header": "架构图表", "media": [{"path": str(wide_png), "caption": "3:1 宽幅架构图"}]},
+        },
+        str(pic_out),
+    )
+    assert r_pic.qa_report and r_pic.qa_report.passed
+    pics = [s for s in Presentation(str(pic_out)).slides[0].shapes if s.shape_type == 13]
+    assert len(pics) == 1
+    assert pics[0].width / pics[0].height == pytest.approx(3.0, rel=0.05)
+    assert pics[0].crop_left == 0 and pics[0].crop_top == 0
