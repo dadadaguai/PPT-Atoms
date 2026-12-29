@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import asdict, dataclass
@@ -21,10 +22,18 @@ from PIL import Image, ImageChops
 
 _IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
 _CAPTION_RE = re.compile(
-    r"^\s*(?:Fig(?:ure)?\.?\s*\d+(?:[.\-]\d+)?|图\s*\d+(?:[.\-]\d+)?)\s*[:：.\-—\s]",
+    r"^\s*(?:Fig(?:ure)?\.?\s*(\d+(?:[.\-]\d+)?)|图\s*(\d+(?:[.\-]\d+)?))(?:\s*[:：.\-—\s]|$)",
+    re.IGNORECASE,
+)
+_PROSE_FIG_REF_RE = re.compile(
+    r"^\s*(?:图\s*\d+\s*(?:中|所示|给出|显示|总结|展示|和图|与图|为|是|的)|"
+    r"Fig(?:ure)?\.?\s*\d+\s+(?:shows|depicts|illustrates|presents|compares|demonstrates|lists|summarizes|gives|displays)\b)",
     re.IGNORECASE,
 )
 _HEADING_PREFIX_RE = re.compile(r"^\s*(?:\d+(?:\.\d+)*|[一二三四五六七八九十]+)[、.\s]+\S")
+_SUBCAPTION_RE = re.compile(r"^\s*\([a-zA-Z0-9]\)\s*\S")
+_ALGO_OR_TABLE_RE = re.compile(r"^\s*(?:Algorithm\s*\d+|Table\s*\d+|算法\s*\d+|表\s*\d+)", re.IGNORECASE)
+_NOISE_CAPTION_PHRASES = ("点击图片可查看", "click to view", "查看大图")
 
 _W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 _A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -55,6 +64,25 @@ class MediaAsset:
     ocr_text: str = ""
 
 
+def _nfkc(text: str) -> str:
+    return unicodedata.normalize("NFKC", text)
+
+
+def _parse_caption_num(text: str) -> tuple[str, str] | None:
+    """Return `(lang_tag, figure_num)` if `text` is a real figure caption (not prose reference)."""
+    norm = " ".join(_nfkc(text).split())
+    if not norm or len(norm) > 220:
+        return None
+    if _PROSE_FIG_REF_RE.match(norm):
+        return None
+    m = _CAPTION_RE.match(norm)
+    if not m:
+        return None
+    if m.group(1):
+        return ("en", m.group(1))
+    return ("zh", m.group(2))
+
+
 def _classify_geometry(w: int, h: int) -> tuple[float, str, str]:
     ratio = round(w / max(h, 1), 2)
     if ratio >= 1.28:
@@ -64,12 +92,14 @@ def _classify_geometry(w: int, h: int) -> tuple[float, str, str]:
     return ratio, "square", "gallery_tile"
 
 
-def _trim_white_borders(im: Image.Image, pad: int = 12) -> Image.Image:
+def _trim_white_borders(im: Image.Image, pad: int = 10) -> Image.Image:
     """Trim uniform white margins around rendered PDF figure crops."""
     rgb = im.convert("RGB")
     bg = Image.new("RGB", rgb.size, (255, 255, 255))
     diff = ImageChops.difference(rgb, bg)
-    bbox = diff.getbbox()
+    # Ignore near-white compression/anti-aliasing speckles (threshold > 12)
+    gray = diff.convert("L").point(lambda v: 255 if v > 12 else 0)
+    bbox = gray.getbbox()
     if not bbox:
         return rgb
     x0 = max(0, bbox[0] - pad)
@@ -84,11 +114,19 @@ def _safe_stem(name: str) -> str:
     return cleaned[:48] or "doc"
 
 
-def _run_ocr_if_available(img_path: Path, ocr_engine: Any) -> str:
+def _run_ocr_if_available(img_path: Path, ocr_engine: Any, max_dim: int = 1280) -> str:
+    """Run RapidOCR on a downscaled in-memory copy so 4K screenshots complete quickly."""
     if ocr_engine is None:
         return ""
     try:
-        res, _ = ocr_engine(str(img_path))
+        with Image.open(img_path) as im:
+            rgb = im.convert("RGB")
+            if max(rgb.size) > max_dim:
+                rgb.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            rgb.save(buf, format="PNG")
+            img_bytes = buf.getvalue()
+        res, _ = ocr_engine(img_bytes)
         if not res:
             return ""
         texts = [str(item[1]).strip() for item in res if len(item) >= 2 and str(item[1]).strip()]
@@ -170,11 +208,13 @@ def extract_docx_media(
             if is_heading:
                 current_heading = txt
             if txt:
-                events.append({"kind": "text", "text": txt, "heading": current_heading})
+                events.append(
+                    {"kind": "text", "text": txt, "heading": current_heading, "is_heading": is_heading}
+                )
             for rid in rids:
                 events.append({"kind": "image", "rid": rid, "heading": current_heading})
 
-        # 3. Extract referenced images with before/after context
+        # 3. Extract referenced images with before/after context (avoiding next-section headings as captions)
         seen_hashes: set[str] = set()
         img_counter = 0
         for idx, ev in enumerate(events):
@@ -205,26 +245,43 @@ def extract_docx_media(
             except Exception:
                 continue
 
-            before_texts: list[str] = []
+            before_events: list[dict[str, Any]] = []
             for j in range(idx - 1, max(-1, idx - 6), -1):
                 if events[j]["kind"] == "text":
-                    before_texts.append(events[j]["text"])
-                    if len(before_texts) >= 2:
+                    before_events.append(events[j])
+                    if len(before_events) >= 2:
                         break
-            before_texts.reverse()
+            before_events.reverse()
 
-            after_texts: list[str] = []
+            after_events: list[dict[str, Any]] = []
             for j in range(idx + 1, min(len(events), idx + 5)):
                 if events[j]["kind"] == "text":
-                    after_texts.append(events[j]["text"])
-                    if len(after_texts) >= 2:
+                    after_events.append(events[j])
+                    if len(after_events) >= 2:
                         break
 
+            def _is_usable_caption(e: dict[str, Any]) -> bool:
+                t = e["text"]
+                if e.get("is_heading"):
+                    return False
+                if any(p in t.lower() for p in _NOISE_CAPTION_PHRASES):
+                    return False
+                return True
+
             caption = ""
-            if after_texts and (len(after_texts[0]) <= 80 or _CAPTION_RE.match(after_texts[0])):
-                caption = after_texts[0]
-            elif before_texts and len(before_texts[-1]) <= 60:
-                caption = before_texts[-1]
+            # Priority 1: immediate non-heading paragraph AFTER image that looks like a real caption
+            if after_events and _is_usable_caption(after_events[0]):
+                cand = after_events[0]["text"]
+                if _parse_caption_num(cand) or (8 <= len(cand) <= 80 and not cand.endswith(("：", ":"))):
+                    caption = cand
+            # Priority 2: immediate non-heading short label BEFORE image (e.g. "场景截图：关闭VP环境")
+            if not caption and before_events and _is_usable_caption(before_events[-1]):
+                cand = before_events[-1]["text"]
+                if len(cand) <= 80:
+                    caption = cand
+            # Priority 3: fall back to section heading if no explicit caption exists
+            if not caption and ev["heading"]:
+                caption = ev["heading"]
 
             ratio, orient, rec_slot = _classify_geometry(w, h)
             ocr_txt = _run_ocr_if_available(out_file, ocr_engine)
@@ -242,95 +299,244 @@ def extract_docx_media(
                     recommended_slot=rec_slot,
                     section_heading=ev["heading"],
                     caption=caption[:160],
-                    context_before=" ".join(before_texts)[:240],
-                    context_after=" ".join(after_texts)[:240],
+                    context_before=" ".join(e["text"] for e in before_events)[:240],
+                    context_after=" ".join(e["text"] for e in after_events)[:240],
                     ocr_text=ocr_txt,
                 )
             )
     return assets
 
 
+def _is_prose_block(
+    btxt: str,
+    bx0: float,
+    by0: float,
+    bx1: float,
+    by1: float,
+    col_w: float,
+) -> bool:
+    """Classify whether a PDF text block above a figure is body prose rather than a diagram label."""
+    norm = " ".join(_nfkc(btxt).split())
+    if not norm:
+        return False
+    if _SUBCAPTION_RE.match(norm) and len(norm) <= 45:
+        return False
+    if _parse_caption_num(norm) is not None:
+        return True
+    if _ALGO_OR_TABLE_RE.match(norm):
+        return True
+    bw = bx1 - bx0
+    bh = by1 - by0
+    lines = [ln.strip() for ln in btxt.splitlines() if ln.strip()]
+    if len(norm) >= 55:
+        return True
+    # Only treat as multi-line prose when vertically taller than one horizontal axis-label row
+    if len(lines) >= 2 and bh >= 16.0 and bw >= col_w * 0.50:
+        return True
+    if re.search(r"\[\d+(?:[,\-]\d+)*\]", norm):
+        return True
+    # Short trailing paragraph line ending in sentence punctuation
+    if bw >= col_w * 0.30 and norm[-1] in "。！？；：.,;:" and len(norm) >= 6:
+        return True
+    if len(norm) >= 4 and norm.endswith(("所示。", "所示：", "所示:", "如下：", "如下:", "组成：", "组成:")):
+        return True
+    return False
+
+
+def _merge_bilingual_captions(text_blocks: list[tuple]) -> list[dict[str, Any]]:
+    """Extract unique caption anchors, merging stacked Chinese+English pairs (`图N` + `Fig.N`)."""
+    import fitz
+
+    raw_caps: list[dict[str, Any]] = []
+    for b in text_blocks:
+        btxt = " ".join(str(b[4]).split())
+        parsed = _parse_caption_num(btxt)
+        if parsed is None:
+            continue
+        lang, fnum = parsed
+        raw_caps.append(
+            {
+                "lang": lang,
+                "num": fnum,
+                "text": btxt,
+                "rect": fitz.Rect(b[0], b[1], b[2], b[3]),
+            }
+        )
+
+    raw_caps.sort(key=lambda c: (c["rect"].y0, c["rect"].x0))
+    merged: list[dict[str, Any]] = []
+    used: set[int] = set()
+    for i, ci in enumerate(raw_caps):
+        if i in used:
+            continue
+        used.add(i)
+        combined = dict(ci)
+        for j in range(i + 1, len(raw_caps)):
+            if j in used:
+                continue
+            cj = raw_caps[j]
+            if cj["num"] != ci["num"] or cj["lang"] == ci["lang"]:
+                continue
+            dy = cj["rect"].y0 - ci["rect"].y1
+            cx_diff = abs(
+                (ci["rect"].x0 + ci["rect"].x1) / 2.0 - (cj["rect"].x0 + cj["rect"].x1) / 2.0
+            )
+            if -6.0 <= dy <= 24.0 and cx_diff < 120.0:
+                used.add(j)
+                combined["text"] = f"{ci['text']} | {cj['text']}"
+                combined["rect"] = fitz.Rect(
+                    min(ci["rect"].x0, cj["rect"].x0),
+                    min(ci["rect"].y0, cj["rect"].y0),
+                    max(ci["rect"].x1, cj["rect"].x1),
+                    max(ci["rect"].y1, cj["rect"].y1),
+                )
+                break
+        merged.append(combined)
+    return merged
+
+
+def _cluster_rects_upward(rects: list[Any], anchor_y: float, max_gap: float = 38.0) -> list[Any]:
+    """Keep only the contiguous vertical cluster of visual rects directly above `anchor_y`."""
+    if not rects:
+        return []
+    ordered = sorted(rects, key=lambda r: r.y1, reverse=True)
+    # Seed with the element closest to anchor_y (must sit reasonably close to the caption)
+    if anchor_y - ordered[0].y1 > 85.0:
+        return []
+    cluster = [ordered[0]]
+    cur_top = ordered[0].y0
+    changed = True
+    remaining = ordered[1:]
+    while changed:
+        changed = False
+        next_rem = []
+        for r in remaining:
+            if r.y1 >= cur_top - max_gap:
+                cluster.append(r)
+                cur_top = min(cur_top, r.y0)
+                changed = True
+            else:
+                next_rem.append(r)
+        remaining = next_rem
+    return cluster
+
+
 def _find_pdf_figure_rect(page: Any, cap_rect: Any, text_blocks: list[tuple]) -> Any:
-    """Estimate the bounding box of a PDF figure sitting immediately above its caption."""
+    """Estimate the tight bounding box of a PDF figure sitting immediately above its caption."""
     import fitz
 
     pw, ph = page.rect.width, page.rect.height
-    cap_w = cap_rect.width
-    is_two_col = cap_w < pw * 0.56
-    if is_two_col:
-        # Restrict horizontally to the caption's column
-        col_x0 = 0.0 if cap_rect.x0 < pw * 0.45 else pw * 0.48
-        col_x1 = pw * 0.52 if cap_rect.x0 < pw * 0.45 else pw
+    cap_cx = (cap_rect.x0 + cap_rect.x1) / 2.0
+
+    # Strict column classification using caption center & edges
+    if cap_cx < pw * 0.44 and cap_rect.x1 < pw * 0.54:
+        col_x0, col_x1 = 0.0, pw * 0.505
+    elif cap_cx > pw * 0.56 and cap_rect.x0 > pw * 0.46:
+        col_x0, col_x1 = pw * 0.495, pw
     else:
         col_x0, col_x1 = 0.0, pw
+    col_w = col_x1 - col_x0
 
-    # Find nearest substantial prose block ABOVE the caption inside the same column(s)
-    # (ignoring short diagram labels embedded inside the figure itself)
-    prose_bottom = 28.0
+    # 1. Nearest prose/heading/table/prev-caption boundary above the caption in this column
+    prose_bottom = 36.0
     for b in text_blocks:
         bx0, by0, bx1, by1, btxt = b[0], b[1], b[2], b[3], str(b[4]).strip()
-        if by1 >= cap_rect.y0 - 4:
+        if by1 >= cap_rect.y0 - 2.0:
             continue
-        if bx1 < col_x0 + 8 or bx0 > col_x1 - 8:
+        if bx1 < col_x0 + 8.0 or bx0 > col_x1 - 8.0:
             continue
-        lines = [ln.strip() for ln in btxt.splitlines() if ln.strip()]
-        is_prose = len(btxt) >= 110 or (len(lines) >= 3 and (bx1 - bx0) >= (col_x1 - col_x0) * 0.65)
-        is_prev_caption = bool(_CAPTION_RE.match(btxt))
-        if is_prose or is_prev_caption:
-            prose_bottom = max(prose_bottom, by1 + 4.0)
+        if _is_prose_block(btxt, bx0, by0, bx1, by1, col_w):
+            prose_bottom = max(prose_bottom, by1 + 2.0)
 
-    # Collect visual primitives (drawings + raster images) between prose_bottom and cap_rect.y0
-    visual_rects: list[Any] = []
-    for d in page.get_drawings():
-        r = d.get("rect")
-        if r is None or r.is_empty or r.width < 2 and r.height < 2:
-            continue
-        if r.y1 <= cap_rect.y0 + 2 and r.y0 >= prose_bottom - 6:
-            if r.x1 >= col_x0 and r.x0 <= col_x1:
-                # Skip full-page borders or hairline header rules
-                if r.width > pw * 0.94 and r.height > ph * 0.85:
-                    continue
-                visual_rects.append(r)
-
+    # 2. Candidate embedded raster images strictly inside column & above caption
+    # (allow slight bottom whitespace overlap with cap_rect.y0 as long as image center is above caption)
+    raster_rects: list[Any] = []
     for info in page.get_image_info():
         bbox = info.get("bbox")
         if not bbox:
             continue
         r = fitz.Rect(bbox)
-        if r.y1 <= cap_rect.y0 + 2 and r.y0 >= prose_bottom - 6:
-            if r.x1 >= col_x0 and r.x0 <= col_x1:
-                visual_rects.append(r)
+        if r.width < 25 or r.height < 20:
+            continue
+        if r.x0 < col_x0 - 12.0 or r.x1 > col_x1 + 12.0:
+            continue
+        if r.y0 < prose_bottom - 12.0:
+            continue
+        if (r.y0 + r.y1) / 2.0 < cap_rect.y0 and r.y1 <= cap_rect.y1 + 8.0:
+            raster_rects.append(r)
 
-    if not visual_rects:
+    clustered_rasters = _cluster_rects_upward(raster_rects, cap_rect.y0, max_gap=42.0)
+    if clustered_rasters:
+        union = fitz.Rect(clustered_rasters[0])
+        for r in clustered_rasters[1:]:
+            union.include_rect(r)
+        # Include short sub-captions `(a) ...` sitting between subplots and main caption
+        for b in text_blocks:
+            bx0, by0, bx1, by1, btxt = b[0], b[1], b[2], b[3], " ".join(str(b[4]).split())
+            if not btxt or len(btxt) > 50 or not _SUBCAPTION_RE.match(_nfkc(btxt)):
+                continue
+            br = fitz.Rect(bx0, by0, bx1, by1)
+            if br.x0 >= union.x0 - 30 and br.x1 <= union.x1 + 30 and br.y0 >= union.y0 and br.y1 <= cap_rect.y0 - 1:
+                union.include_rect(br)
+        pad = 3.0
+        final_rect = fitz.Rect(
+            max(col_x0, union.x0 - pad),
+            max(0.0, union.y0 - pad),
+            min(col_x1, union.x1 + pad),
+            min(cap_rect.y0 - 1.5, union.y1 + pad),
+        )
+        if final_rect.width >= 55 and final_rect.height >= 40:
+            return final_rect
+
+    # 3. Pure vector figures (drawings strictly inside column, clustered upward from caption)
+    drawing_rects: list[Any] = []
+    for d in page.get_drawings():
+        r = d.get("rect")
+        if r is None or r.is_empty or (r.width < 1.5 and r.height < 1.5):
+            continue
+        # Strictly inside the caption's column so cross-column rules never bridge columns
+        if r.x0 < col_x0 - 6.0 or r.x1 > col_x1 + 6.0:
+            continue
+        if r.y0 < prose_bottom - 4.0 or r.y1 > cap_rect.y0 + 3.0:
+            continue
+        # Skip page-wide header/footer frames and full-column horizontal divider lines
+        if r.width > pw * 0.90 and r.height > ph * 0.80:
+            continue
+        if r.height < 1.8 and r.width > col_w * 0.82:
+            continue
+        drawing_rects.append(r)
+
+    clustered_drawings = _cluster_rects_upward(drawing_rects, cap_rect.y0, max_gap=32.0)
+    if not clustered_drawings:
         return None
 
-    union = fitz.Rect(visual_rects[0])
-    for r in visual_rects[1:]:
+    union = fitz.Rect(clustered_drawings[0])
+    for r in clustered_drawings[1:]:
         union.include_rect(r)
 
-    # Include short diagram text labels that fall inside or just around the visual union
+    # Include short diagram/axis text labels strictly below prose_bottom and adjacent to drawings
     expanded = fitz.Rect(
-        max(col_x0, union.x0 - 24),
-        max(prose_bottom, union.y0 - 20),
-        min(col_x1, union.x1 + 24),
-        min(cap_rect.y0 - 2, union.y1 + 14),
+        max(col_x0, union.x0 - 22.0),
+        max(prose_bottom, union.y0 - 10.0),
+        min(col_x1, union.x1 + 22.0),
+        min(cap_rect.y0 - 1.5, union.y1 + 14.0),
     )
     for b in text_blocks:
         bx0, by0, bx1, by1, btxt = b[0], b[1], b[2], b[3], str(b[4]).strip()
-        if not btxt or len(btxt) >= 110:
+        if not btxt or _is_prose_block(btxt, bx0, by0, bx1, by1, col_w):
             continue
         br = fitz.Rect(bx0, by0, bx1, by1)
-        if br.y1 <= cap_rect.y0 - 1 and br.y0 >= prose_bottom and expanded.intersects(br):
+        if br.y0 >= prose_bottom and br.y1 <= cap_rect.y0 - 1.0 and expanded.intersects(br):
             union.include_rect(br)
 
-    pad = 8.0
+    pad = 6.0
     final_rect = fitz.Rect(
-        max(0.0, union.x0 - pad),
-        max(0.0, union.y0 - pad),
-        min(pw, union.x1 + pad),
-        min(cap_rect.y0 - 1.0, union.y1 + pad),
+        max(col_x0, union.x0 - pad),
+        max(prose_bottom, union.y0 - pad),
+        min(col_x1, union.x1 + pad),
+        min(cap_rect.y0 - 1.5, union.y1 + pad),
     )
-    if final_rect.width < 60 or final_rect.height < 45:
+    if final_rect.width < 55 or final_rect.height < 40:
         return None
     return final_rect
 
@@ -356,20 +562,23 @@ def extract_pdf_media(
     doc = fitz.open(str(pdf_path))
     fig_counter = 0
     seen_raster_xrefs: set[int] = set()
+    total_pages = len(doc)
 
     try:
-        for pno in range(len(doc)):
+        for pno in range(total_pages):
             page = doc[pno]
+            ph = page.rect.height
             text_blocks = [b for b in page.get_text("blocks") if b[6] == 0 and str(b[4]).strip()]
+            page_full_text = " ".join(str(b[4]) for b in text_blocks)
+            is_author_bio_page = (pno >= total_pages - 2) and any(
+                k in page_full_text
+                for k in ("作者简介", "Biography", "BIOGRAPHY", "硕士研究生", "硕士生", "出生于", "博士生导师", "主要研究")
+            )
             cropped_rects: list[Any] = []
 
-            # Tier A: Caption-anchored figure cropping (captures vector charts, TikZ, matplotlib plots)
-            for b in text_blocks:
-                btxt = " ".join(str(b[4]).split())
-                if not _CAPTION_RE.match(btxt):
-                    continue
-                cap_rect = fitz.Rect(b[0], b[1], b[2], b[3])
-                fig_rect = _find_pdf_figure_rect(page, cap_rect, text_blocks)
+            # Tier A: Caption-anchored figure cropping (captures vector charts, TikZ, matplotlib & raster figures)
+            for cap in _merge_bilingual_captions(text_blocks):
+                fig_rect = _find_pdf_figure_rect(page, cap["rect"], text_blocks)
                 if fig_rect is None:
                     continue
                 pix = page.get_pixmap(clip=fig_rect, dpi=dpi, alpha=False)
@@ -397,8 +606,8 @@ def extract_pdf_media(
                         orientation=orient,
                         recommended_slot=rec_slot,
                         page=pno + 1,
-                        caption=btxt[:220],
-                        context_after=btxt[:220],
+                        caption=cap["text"][:220],
+                        context_after=cap["text"][:220],
                         ocr_text=ocr_txt,
                     )
                 )
@@ -412,6 +621,14 @@ def extract_pdf_media(
                 if bbox:
                     r = fitz.Rect(bbox)
                     if any(cr.intersects(r) for cr in cropped_rects):
+                        seen_raster_xrefs.add(xref)
+                        continue
+                    # Skip journal masthead logos at very top of page 1
+                    if pno == 0 and r.y1 < ph * 0.14 and (r.width / max(r.height, 1)) > 2.6:
+                        seen_raster_xrefs.add(xref)
+                        continue
+                    # Skip author headshot portraits on biography pages
+                    if is_author_bio_page and 0.62 <= (r.width / max(r.height, 1)) <= 0.90 and r.width < 110:
                         seen_raster_xrefs.add(xref)
                         continue
                 try:

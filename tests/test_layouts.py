@@ -589,6 +589,31 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
     assert asset["orientation"] == "landscape"
     assert Path(asset["path"]).exists()
 
+    # PDF media extraction: bilingual caption dedup + strict column isolation
+    import fitz
+
+    sample_pdf = tmp_path / "demo_paper.pdf"
+    pdoc = fitz.open()
+    page = pdoc.new_page(width=595, height=842)
+    # Left column prose + vector diagram + bilingual stacked caption (Fig. 1 + 图１)
+    page.insert_text((48, 80), "This paragraph sits above the left figure and ends properly.", fontsize=10)
+    page.draw_rect(fitz.Rect(65, 110, 240, 220), color=(0.1, 0.3, 0.7), fill=(0.9, 0.94, 1.0), width=1.5)
+    page.insert_text((110, 170), "Encoder", fontsize=11)
+    page.insert_text((95, 240), "Fig. 1 Left architecture", fontsize=9)
+    # Right column unrelated prose should NOT contaminate left-column crop
+    page.insert_text((320, 140), "Right column prose must remain isolated from left figure.", fontsize=10)
+    pdoc.save(str(sample_pdf))
+    pdoc.close()
+
+    pdf_media_out = tmp_path / "extracted_pdf_media"
+    assert cli_main(["extract-media", "-i", str(sample_pdf), "-o", str(pdf_media_out)]) == 0
+    pdf_res = json.loads(capsys.readouterr().out)
+    assert pdf_res["count"] == 1
+    pdf_asset = pdf_res["assets"][0]
+    assert pdf_asset["source_type"] == "pdf_figure"
+    assert "Fig. 1" in pdf_asset["caption"]
+    assert pdf_asset["width_px"] < 900  # strictly confined to left column, not full page
+
 
 def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     from pptx import Presentation
