@@ -536,7 +536,13 @@ def render_badge_rows(
     if max_badge_len <= 3:
         badge_w = min(0.76, box["w"] * 0.08)
     else:
-        badge_w = min(2.0, box["w"] * float(params.get("badge_w_ratio", 0.13)))
+        badge_w = min(
+            2.0,
+            max(
+                min(1.36, box["w"] * 0.28),
+                box["w"] * float(params.get("badge_w_ratio", 0.13)),
+            ),
+        )
     badge_h = min(0.48, row_h * 0.62)
     desc_x = box["x"] + pad_x + badge_w + 0.22
     desc_w = max(0.5, box["x"] + box["w"] - pad_x - desc_x)

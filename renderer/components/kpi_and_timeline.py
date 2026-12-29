@@ -84,8 +84,8 @@ def render_kpi_grid(
     cw = (avail_w - gap_x * (cols - 1)) / cols
     ch = (avail_h - gap_y * (rows - 1)) / rows
 
-    val_h_all = min(0.74, ch * 0.48)
-    lbl_h_all = min(0.44, ch * 0.34)
+    val_h_all = min(0.76, ch * 0.46)
+    lbl_h_all = min(0.86, ch * 0.42)
     lbl_base_sz = "body" if (ch >= 1.25 and cw >= 1.65) else "caption"
     val_base_sz = params.get("value_size", 24 if (ch >= 1.35 and cw >= 1.65) else "lead")
     uniform_val_pt = painter.uniform_font_size(
