@@ -18,6 +18,7 @@ from .composer import (
     sync_all_indexes,
 )
 from .engine import REPO_ROOT, load_component, load_layout, load_theme
+from .media_extractor import extract_media_from_path
 from .qa import run_deck_qa
 
 EXAMPLES_DIR = REPO_ROOT / "examples"
@@ -149,6 +150,18 @@ def _cmd_inspect(args: argparse.Namespace) -> int:
     else:
         raise ValueError("Specify one of --theme, --component, or --layout.")
     print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _cmd_extract_media(args: argparse.Namespace) -> int:
+    manifest = extract_media_from_path(
+        args.input,
+        args.out,
+        min_px=args.min_px,
+        dpi=args.dpi,
+        enable_ocr=args.ocr,
+    )
+    print(json.dumps(manifest, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -314,6 +327,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_sync = sub.add_parser("sync-index", help="Rebuild themes/components/layouts index.json from atom files.")
     p_sync.set_defaults(func=_cmd_sync_index)
+
+    p_ext = sub.add_parser(
+        "extract-media",
+        help="Extract figures/images with headings, captions, and optional OCR from DOCX, PDF, or folders.",
+    )
+    p_ext.add_argument("--input", "-i", required=True, help="Source .docx, .pdf, image file, or directory.")
+    p_ext.add_argument("--out", "-o", required=True, help="Output directory for extracted PNGs & media_manifest.json.")
+    p_ext.add_argument("--min-px", type=int, default=80, help="Minimum width/height in pixels to keep.")
+    p_ext.add_argument("--dpi", type=int, default=220, help="Render DPI for PDF vector figure cropping.")
+    p_ext.add_argument("--ocr", action="store_true", help="Attach local OCR text snippets if rapidocr is installed.")
+    p_ext.set_defaults(func=_cmd_extract_media)
 
     p_pack = sub.add_parser("pack-skill", help="Package a clean, lightweight runtime Skill .zip (root SKILL.md).")
     p_pack.add_argument("--out", "-o", default="ppt-atoms-skill.zip", help="Output .zip path.")

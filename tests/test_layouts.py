@@ -550,6 +550,45 @@ def test_skill_frontmatter_and_cli_workflow(tmp_path: Path, capsys: pytest.Captu
         assert "MRDandPRD.md" not in names
         assert not any("thumbnails/" in n or ".git/" in n for n in names)
 
+    # extract-media CLI extracts DOCX embedded images with surrounding heading & caption context
+    from PIL import Image
+
+    sample_png = tmp_path / "sample_arch.png"
+    Image.new("RGB", (320, 180), (40, 100, 200)).save(sample_png)
+    sample_docx = tmp_path / "demo_doc.docx"
+    with zipfile.ZipFile(sample_docx, "w") as dz:
+        dz.write(sample_png, "word/media/image1.png")
+        dz.writestr(
+            "word/_rels/document.xml.rels",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>'
+            "</Relationships>",
+        )
+        dz.writestr(
+            "word/document.xml",
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+            'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            "<w:body>"
+            '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>1. 系统架构总览</w:t></w:r></w:p>'
+            '<w:p><w:r><w:t>下图展示核心执行链路。</w:t></w:r></w:p>'
+            '<w:p><w:r><w:drawing><a:blip r:embed="rId1"/></w:drawing></w:r></w:p>'
+            '<w:p><w:r><w:t>图 1 核心架构运行结果</w:t></w:r></w:p>'
+            "</w:body></w:document>",
+        )
+
+    media_out = tmp_path / "extracted_media"
+    assert cli_main(["extract-media", "-i", str(sample_docx), "-o", str(media_out)]) == 0
+    ext_res = json.loads(capsys.readouterr().out)
+    assert ext_res["count"] == 1
+    asset = ext_res["assets"][0]
+    assert asset["section_heading"] == "1. 系统架构总览"
+    assert "图 1" in asset["caption"]
+    assert asset["orientation"] == "landscape"
+    assert Path(asset["path"]).exists()
+
 
 def test_uniform_sibling_fonts_and_deck_unification(tmp_path: Path) -> None:
     from pptx import Presentation
