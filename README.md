@@ -102,7 +102,8 @@ PPT-Atoms/
 ├── renderer/                    # Rendering engine, dynamic composer, text budget & QA
 │   ├── engine.py
 │   ├── composer.py              # Tag-based discovery & cross-template composition
-│   ├── media_extractor.py       # DOCX/PDF figure & screenshot extraction with context
+│   ├── media_extractor.py       # DOCX/PDF/PPTX/XLSX image & chart extractor (with context & chart_data)
+│   ├── ooxml_charts.py          # Zero-dependency OOXML chart XML parser & PNG preview renderer
 │   ├── pptx_helpers.py          # Theme-aware Painter abstraction (fit=contain images)
 │   ├── text_budget.py
 │   ├── qa.py
@@ -158,7 +159,7 @@ Once installed, the agent reads [SKILL.md](SKILL.md), searches atoms on demand, 
 # Install dependencies (Python 3.10+)
 pip install -e ".[dev]"
 
-# Extract figures/screenshots with captions & context from DOCX / PDF / image folders
+# Extract images & native charts (with context + chart_data) from DOCX / PDF / PPTX / XLSX / folders
 ppt-atoms extract-media --input ./materials --out ./extracted_media
 
 # Browse compact catalog (--no-media only for pure-text decks), search by English/Chinese tags, inspect runnable examples, and render with strict QA

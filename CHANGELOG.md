@@ -6,6 +6,19 @@
 
 ---
 
+## [0.15.0] - 2026-12-29
+
+### Added
+- **`.pptx` 与 `.xlsx` 图片及原生图表提取（`renderer/ooxml_charts.py`、`renderer/media_extractor.py`）**：
+  - `extract_pptx_media`：按真实幻灯片顺序提取 `.pptx` 内嵌图片（自动过滤在多页重复出现的母版水印/背景图）与原生 DrawingML 图表（`ppt/charts/chart*.xml`），附带页码、页标题、正文上下文与结构化 `chart_data`。
+  - `extract_xlsx_media`：按工作表顺序提取 `.xlsx` 内嵌图片与原生 Excel 图表（`xl/charts/chart*.xml`），同时支持缓存值与公式引用区间（如 `Sheet1!$B$2:$B$6`）自动解析。
+  - 新增零外部二进制依赖的 `ooxml_charts.py` 渲染器，可将柱状图、条形图、折线图、面积图、散点图、饼图与环形图渲染为高清中文 PNG 预览，并在 `media_manifest.json` 保留原始 `chart_data` 供上层 AI 按主题色重绘或复核。
+  - 在 `tests/test_layouts.py` 新增 `test_extract_media_pptx_and_xlsx_charts` 端到端测试覆盖重复水印过滤、PPTX 原生图表与无缓存 openpyxl Excel 柱图/饼图提取。
+- **双轨多模态协同提取协议（`SKILL.md`）**：
+  - 明确将提取主动权优先交给上层 AI（**Track A**：充分利用上层 AI 原生多模态识图、页面视觉理解、自由裁剪与按主题重绘图表能力，避免确定性脚本限制 AI 能力上限），同时以 `ppt-atoms extract-media` 作为 **Track B** 确定性全量保底与交叉印证基线，双轨对照后择优采用。
+
+---
+
 ## [0.14.0] - 2026-12-29
 
 ### Added

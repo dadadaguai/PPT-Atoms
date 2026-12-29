@@ -102,7 +102,8 @@ PPT-Atoms/
 ├── renderer/                    # 渲染引擎、自由组合器、文字预算与自动化 QA
 │   ├── engine.py
 │   ├── composer.py              # 按 tag 检索与动态跨模板拼装
-│   ├── media_extractor.py       # DOCX/PDF 图表与截图提取（附标题/图注/长宽比/可选 OCR）
+│   ├── media_extractor.py       # DOCX/PDF/PPTX/XLSX 图表与截图提取（附上下文/chart_data/可选 OCR）
+│   ├── ooxml_charts.py          # 零外部依赖 OOXML 图表解析与高清 PNG 预览渲染器
 │   ├── pptx_helpers.py          # Painter 主题感知绘图层（默认原比例完整展示不裁图）
 │   ├── text_budget.py
 │   ├── qa.py
@@ -158,7 +159,7 @@ ppt-atoms pack-skill --out ppt-atoms-skill.zip --format flat --include-examples
 # 安装依赖（Python 3.10+）
 pip install -e ".[dev]"
 
-# 从 Word / 论文 PDF / 图片目录提取插图与上下文清单（media_manifest.json）
+# 从 Word / 论文 PDF / PPTX / Excel / 图片目录提取插图、原生图表与上下文清单（与上层 AI 多模态能力双轨印证）
 ppt-atoms extract-media --input ./materials --out ./extracted_media
 
 # 一键浏览目录（无图汇报加 --no-media）、按英文/中文标签检索、查看可运行示例并严格 QA 出图
