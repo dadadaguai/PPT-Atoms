@@ -330,9 +330,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_ext = sub.add_parser(
         "extract-media",
-        help="Extract figures/images with headings, captions, and optional OCR from DOCX, PDF, or folders.",
+        help="Extract images and native charts (with chart_data) from DOCX, PDF, PPTX, XLSX, or folders.",
     )
-    p_ext.add_argument("--input", "-i", required=True, help="Source .docx, .pdf, image file, or directory.")
+    p_ext.add_argument("--input", "-i", required=True, help="Source .docx, .pdf, .pptx, .xlsx, image, or directory.")
     p_ext.add_argument("--out", "-o", required=True, help="Output directory for extracted PNGs & media_manifest.json.")
     p_ext.add_argument("--min-px", type=int, default=80, help="Minimum width/height in pixels to keep.")
     p_ext.add_argument("--dpi", type=int, default=220, help="Render DPI for PDF vector figure cropping.")

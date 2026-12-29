@@ -1,8 +1,9 @@
-"""Extract images and figures with surrounding text context from DOCX, PDF, and image folders.
+"""Extract images and charts with surrounding text context from DOCX, PDF, PPTX, XLSX, and folders.
 
-Produces a structured `media_manifest.json` so upstream AI agents can correlate filenames,
-section headings, captions, surrounding paragraphs, aspect ratios, and optional OCR text
-before visually inspecting images and placing them into media-capable PPT-Atoms layouts.
+Produces a structured `media_manifest.json` so upstream AI agents can cross-verify
+their own multimodal inspection against deterministic extraction: filenames, headings,
+slide/sheet names, captions, surrounding text, aspect ratios, structured chart data,
+and optional OCR snippets.
 """
 
 from __future__ import annotations
@@ -10,15 +11,24 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import posixpath
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
+from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageChops
+
+from .ooxml_charts import (
+    col_letters_to_index,
+    parse_ooxml_chart_xml,
+    render_chart_preview,
+    resolve_excel_formula,
+)
 
 _IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
 _CAPTION_RE = re.compile(
@@ -40,16 +50,20 @@ _A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 _R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 _V_NS = "urn:schemas-microsoft-com:vml"
 _REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+_P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
+_X_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+_XDR_NS = "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing"
+_C_NS = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 
 
 @dataclass
 class MediaAsset:
-    """Structured metadata for one extracted image/figure asset."""
+    """Structured metadata for one extracted image/figure/chart asset."""
 
     id: str
     path: str
     source_file: str
-    source_type: str  # "docx" | "pdf_figure" | "pdf_raster" | "image"
+    source_type: str  # "docx" | "pdf_figure" | "pdf_raster" | "pptx_image" | "pptx_chart" | "xlsx_image" | "xlsx_chart" | "image"
     original_name: str
     width_px: int
     height_px: int
@@ -62,6 +76,7 @@ class MediaAsset:
     context_before: str = ""
     context_after: str = ""
     ocr_text: str = ""
+    chart_data: dict[str, Any] | None = None
 
 
 def _nfkc(text: str) -> str:
@@ -670,6 +685,415 @@ def extract_pdf_media(
     return assets
 
 
+def _resolve_zip_rel(base_part: str, target: str) -> str:
+    """Resolve a relative OOXML relationship target against its source part path."""
+    if target.startswith("/"):
+        return target.lstrip("/")
+    base_dir = posixpath.dirname(base_part)
+    return posixpath.normpath(posixpath.join(base_dir, target))
+
+
+def _load_rels_map(zf: zipfile.ZipFile, part_path: str) -> dict[str, tuple[str, str]]:
+    """Load `{rId: (resolved_target, rel_type)}` for an OOXML part."""
+    part_dir = posixpath.dirname(part_path)
+    part_name = posixpath.basename(part_path)
+    rels_path = posixpath.join(part_dir, "_rels", f"{part_name}.rels") if part_dir else f"_rels/{part_name}.rels"
+    if rels_path not in set(zf.namelist()):
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    root = ET.fromstring(zf.read(rels_path))
+    for rel in root.findall(f"{{{_REL_NS}}}Relationship"):
+        rid = rel.attrib.get("Id", "")
+        target = rel.attrib.get("Target", "")
+        rtype = rel.attrib.get("Type", "")
+        if rid and target and not rel.attrib.get("TargetMode", "").lower() == "external":
+            out[rid] = (_resolve_zip_rel(part_path, target), rtype)
+    return out
+
+
+def extract_pptx_media(
+    pptx_path: Path,
+    out_dir: Path,
+    *,
+    min_px: int = 80,
+    ocr_engine: Any = None,
+) -> list[MediaAsset]:
+    """Extract embedded images and native DrawingML charts (with `chart_data`) from a `.pptx` file."""
+    assets: list[MediaAsset] = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = _safe_stem(pptx_path.stem)
+
+    with zipfile.ZipFile(pptx_path, "r") as zf:
+        names = set(zf.namelist())
+        if "ppt/presentation.xml" not in names:
+            return assets
+
+        # 1. Resolve slide parts in exact presentation order
+        pres_rels = _load_rels_map(zf, "ppt/presentation.xml")
+        pres_root = ET.fromstring(zf.read("ppt/presentation.xml"))
+        slide_parts: list[str] = []
+        for sld_id in pres_root.iter(f"{{{_P_NS}}}sldId"):
+            rid = sld_id.attrib.get(f"{{{_R_NS}}}id", "")
+            if rid in pres_rels and pres_rels[rid][0] in names:
+                slide_parts.append(pres_rels[rid][0])
+        if not slide_parts:
+            slide_parts = sorted(
+                (n for n in names if re.match(r"^ppt/slides/slide\d+\.xml$", n)),
+                key=lambda s: int(re.search(r"(\d+)", s).group(1)),  # type: ignore[union-attr]
+            )
+
+        # 2. Detect repeated template/watermark images across >=3 slides & >=50% of deck
+        hash_slide_counts: Counter[str] = Counter()
+        slide_meta: list[dict[str, Any]] = []
+        for slide_no, spart in enumerate(slide_parts, 1):
+            sroot = ET.fromstring(zf.read(spart))
+            srels = _load_rels_map(zf, spart)
+
+            # Extract slide title and body text
+            title_txt = ""
+            body_texts: list[str] = []
+            for sp in sroot.iter(f"{{{_P_NS}}}sp"):
+                txt = " ".join(t.text.strip() for t in sp.iter(f"{{{_A_NS}}}t") if t.text and t.text.strip())
+                if not txt:
+                    continue
+                ph = sp.find(f".//{{{_P_NS}}}ph")
+                ph_type = ph.attrib.get("type", "") if ph is not None else ""
+                if not title_txt and ph_type in ("title", "ctrTitle", "subTitle"):
+                    title_txt = txt
+                else:
+                    body_texts.append(txt)
+            if not title_txt and body_texts:
+                title_txt = body_texts[0][:90]
+
+            img_rids: list[str] = []
+            for blip in sroot.iter(f"{{{_A_NS}}}blip"):
+                rid = blip.attrib.get(f"{{{_R_NS}}}embed")
+                if rid and rid in srels:
+                    img_rids.append(rid)
+
+            chart_rids: list[str] = []
+            for ch in sroot.iter(f"{{{_C_NS}}}chart"):
+                rid = ch.attrib.get(f"{{{_R_NS}}}id")
+                if rid and rid in srels:
+                    chart_rids.append(rid)
+
+            slide_hashes: set[str] = set()
+            for rid in img_rids:
+                tgt = srels[rid][0]
+                if tgt in names:
+                    slide_hashes.add(hashlib.md5(zf.read(tgt)).hexdigest())
+            for h in slide_hashes:
+                hash_slide_counts[h] += 1
+
+            slide_meta.append(
+                {
+                    "slide_no": slide_no,
+                    "title": title_txt,
+                    "body": " ".join(body_texts)[:240],
+                    "srels": srels,
+                    "img_rids": img_rids,
+                    "chart_rids": chart_rids,
+                }
+            )
+
+        total_slides = max(1, len(slide_meta))
+        template_hashes = {
+            h for h, cnt in hash_slide_counts.items() if cnt >= 3 and (cnt / total_slides) >= 0.5
+        }
+
+        # 3. Emit images & charts per slide
+        seen_hashes: set[str] = set()
+        img_counter = 0
+        chart_counter = 0
+        for sm in slide_meta:
+            slide_no = sm["slide_no"]
+            srels = sm["srels"]
+            for rid in sm["img_rids"]:
+                tgt = srels[rid][0]
+                if tgt not in names:
+                    continue
+                raw_bytes = zf.read(tgt)
+                digest = hashlib.md5(raw_bytes).hexdigest()
+                if digest in template_hashes or digest in seen_hashes:
+                    continue
+                try:
+                    with Image.open(io.BytesIO(raw_bytes)) as im:
+                        w, h = im.size
+                        if w < min_px or h < min_px:
+                            continue
+                        seen_hashes.add(digest)
+                        img_counter += 1
+                        out_ext = ".jpg" if Path(tgt).suffix.lower() in (".jpg", ".jpeg") else ".png"
+                        out_file = out_dir / f"{stem}_s{slide_no:02d}_img{img_counter:02d}{out_ext}"
+                        if out_ext == ".jpg":
+                            im.convert("RGB").save(out_file, format="JPEG", quality=92)
+                        else:
+                            im.convert("RGBA").save(out_file, format="PNG")
+                except Exception:
+                    continue
+                ratio, orient, rec_slot = _classify_geometry(w, h)
+                ocr_txt = _run_ocr_if_available(out_file, ocr_engine)
+                assets.append(
+                    MediaAsset(
+                        id=f"{stem}_s{slide_no:02d}_img{img_counter:02d}",
+                        path=str(out_file.resolve()),
+                        source_file=pptx_path.name,
+                        source_type="pptx_image",
+                        original_name=Path(tgt).name,
+                        width_px=w,
+                        height_px=h,
+                        aspect_ratio=ratio,
+                        orientation=orient,
+                        recommended_slot=rec_slot,
+                        page=slide_no,
+                        section_heading=sm["title"][:120],
+                        caption=sm["title"][:160],
+                        context_before=sm["body"],
+                        ocr_text=ocr_txt,
+                    )
+                )
+
+            for rid in sm["chart_rids"]:
+                tgt = srels[rid][0]
+                if tgt not in names:
+                    continue
+                try:
+                    cdata = parse_ooxml_chart_xml(zf.read(tgt))
+                except Exception:
+                    continue
+                if not cdata.get("series"):
+                    continue
+                chart_counter += 1
+                out_file = out_dir / f"{stem}_s{slide_no:02d}_chart{chart_counter:02d}.png"
+                if not render_chart_preview(cdata, out_file):
+                    continue
+                with Image.open(out_file) as im:
+                    w, h = im.size
+                ratio, orient, rec_slot = _classify_geometry(w, h)
+                cap = cdata.get("title") or sm["title"] or f"Slide {slide_no} Chart {chart_counter}"
+                assets.append(
+                    MediaAsset(
+                        id=f"{stem}_s{slide_no:02d}_chart{chart_counter:02d}",
+                        path=str(out_file.resolve()),
+                        source_file=pptx_path.name,
+                        source_type="pptx_chart",
+                        original_name=Path(tgt).name,
+                        width_px=w,
+                        height_px=h,
+                        aspect_ratio=ratio,
+                        orientation=orient,
+                        recommended_slot=rec_slot,
+                        page=slide_no,
+                        section_heading=sm["title"][:120],
+                        caption=str(cap)[:160],
+                        context_before=sm["body"],
+                        chart_data=cdata,
+                    )
+                )
+
+    return assets
+
+
+def _parse_xlsx_shared_strings(zf: zipfile.ZipFile, names: set[str]) -> list[str]:
+    if "xl/sharedStrings.xml" not in names:
+        return []
+    root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+    out: list[str] = []
+    for si in root.findall(f"{{{_X_NS}}}si"):
+        txt = "".join(t.text or "" for t in si.iter(f"{{{_X_NS}}}t"))
+        out.append(txt.strip())
+    return out
+
+
+def _parse_xlsx_sheet_cells(
+    xml_bytes: bytes, shared_strings: list[str]
+) -> tuple[dict[tuple[int, int], str], str]:
+    """Extract cell text lookup `(col, row) -> str` and a concise header/summary snippet."""
+    root = ET.fromstring(xml_bytes)
+    cells: dict[tuple[int, int], str] = {}
+    preview_tokens: list[str] = []
+    ref_re = re.compile(r"^([A-Z]+)(\d+)$", re.IGNORECASE)
+
+    for c_el in root.iter(f"{{{_X_NS}}}c"):
+        ref = c_el.attrib.get("r", "")
+        m = ref_re.match(ref)
+        if not m:
+            continue
+        col_i = col_letters_to_index(m.group(1))
+        row_i = int(m.group(2))
+        ctype = c_el.attrib.get("t", "")
+        val = ""
+        if ctype == "s":
+            v_el = c_el.find(f"{{{_X_NS}}}v")
+            if v_el is not None and v_el.text and v_el.text.isdigit():
+                idx = int(v_el.text)
+                if 0 <= idx < len(shared_strings):
+                    val = shared_strings[idx]
+        elif ctype == "inlineStr":
+            val = "".join(t.text or "" for t in c_el.iter(f"{{{_X_NS}}}t")).strip()
+        else:
+            v_el = c_el.find(f"{{{_X_NS}}}v")
+            if v_el is not None and v_el.text is not None:
+                val = v_el.text.strip()
+        if val:
+            cells[(col_i, row_i)] = val
+            if row_i <= 6 and len(preview_tokens) < 24:
+                preview_tokens.append(val)
+
+    return cells, " | ".join(preview_tokens)[:240]
+
+
+def extract_xlsx_media(
+    xlsx_path: Path,
+    out_dir: Path,
+    *,
+    min_px: int = 80,
+    ocr_engine: Any = None,
+) -> list[MediaAsset]:
+    """Extract embedded images and native Excel charts (with `chart_data`) from an `.xlsx` workbook."""
+    assets: list[MediaAsset] = []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = _safe_stem(xlsx_path.stem)
+
+    with zipfile.ZipFile(xlsx_path, "r") as zf:
+        names = set(zf.namelist())
+        if "xl/workbook.xml" not in names:
+            return assets
+
+        shared_strings = _parse_xlsx_shared_strings(zf, names)
+        wb_rels = _load_rels_map(zf, "xl/workbook.xml")
+        wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
+
+        # 1. Load all worksheets in workbook order + build cross-sheet cell lookup for chart formulas
+        sheet_entries: list[tuple[int, str, str]] = []
+        for idx, sh in enumerate(wb_root.iter(f"{{{_X_NS}}}sheet"), 1):
+            sname = sh.attrib.get("name", f"Sheet{idx}")
+            rid = sh.attrib.get(f"{{{_R_NS}}}id", "")
+            if rid in wb_rels and wb_rels[rid][0] in names:
+                sheet_entries.append((idx, sname, wb_rels[rid][0]))
+
+        sheets_cells: dict[str, dict[tuple[int, int], str]] = {}
+        sheet_summaries: dict[str, str] = {}
+        for _, sname, spart in sheet_entries:
+            cells, summary = _parse_xlsx_sheet_cells(zf.read(spart), shared_strings)
+            sheets_cells[sname] = cells
+            sheet_summaries[sname] = summary
+
+        def _resolver(formula: str) -> list[str]:
+            return resolve_excel_formula(formula, sheets_cells)
+
+        # 2. Walk each sheet's drawings to extract anchored images and native charts
+        seen_hashes: set[str] = set()
+        img_counter = 0
+        chart_counter = 0
+
+        for sheet_idx, sname, spart in sheet_entries:
+            srels = _load_rels_map(zf, spart)
+            drawing_parts = [
+                tgt
+                for tgt, rtype in srels.values()
+                if tgt in names and ("drawing" in rtype.lower() or "xl/drawings/" in tgt)
+            ]
+            sheet_ctx = sheet_summaries.get(sname, "")
+
+            for dpart in drawing_parts:
+                drels = _load_rels_map(zf, dpart)
+                droot = ET.fromstring(zf.read(dpart))
+
+                # Extract embedded raster images in drawing order
+                for blip in droot.iter(f"{{{_A_NS}}}blip"):
+                    rid = blip.attrib.get(f"{{{_R_NS}}}embed", "")
+                    if rid not in drels:
+                        continue
+                    tgt = drels[rid][0]
+                    if tgt not in names:
+                        continue
+                    raw_bytes = zf.read(tgt)
+                    digest = hashlib.md5(raw_bytes).hexdigest()
+                    if digest in seen_hashes:
+                        continue
+                    try:
+                        with Image.open(io.BytesIO(raw_bytes)) as im:
+                            w, h = im.size
+                            if w < min_px or h < min_px:
+                                continue
+                            seen_hashes.add(digest)
+                            img_counter += 1
+                            out_ext = ".jpg" if Path(tgt).suffix.lower() in (".jpg", ".jpeg") else ".png"
+                            out_file = out_dir / f"{stem}_sh{sheet_idx:02d}_img{img_counter:02d}{out_ext}"
+                            if out_ext == ".jpg":
+                                im.convert("RGB").save(out_file, format="JPEG", quality=92)
+                            else:
+                                im.convert("RGBA").save(out_file, format="PNG")
+                    except Exception:
+                        continue
+                    ratio, orient, rec_slot = _classify_geometry(w, h)
+                    ocr_txt = _run_ocr_if_available(out_file, ocr_engine)
+                    assets.append(
+                        MediaAsset(
+                            id=f"{stem}_sh{sheet_idx:02d}_img{img_counter:02d}",
+                            path=str(out_file.resolve()),
+                            source_file=xlsx_path.name,
+                            source_type="xlsx_image",
+                            original_name=Path(tgt).name,
+                            width_px=w,
+                            height_px=h,
+                            aspect_ratio=ratio,
+                            orientation=orient,
+                            recommended_slot=rec_slot,
+                            page=sheet_idx,
+                            section_heading=sname,
+                            caption=sname,
+                            context_before=sheet_ctx,
+                            ocr_text=ocr_txt,
+                        )
+                    )
+
+                # Extract native Excel charts
+                for ch in droot.iter(f"{{{_C_NS}}}chart"):
+                    rid = ch.attrib.get(f"{{{_R_NS}}}id", "")
+                    if rid not in drels:
+                        continue
+                    tgt = drels[rid][0]
+                    if tgt not in names:
+                        continue
+                    try:
+                        cdata = parse_ooxml_chart_xml(zf.read(tgt), formula_resolver=_resolver)
+                    except Exception:
+                        continue
+                    if not cdata.get("series"):
+                        continue
+                    chart_counter += 1
+                    out_file = out_dir / f"{stem}_sh{sheet_idx:02d}_chart{chart_counter:02d}.png"
+                    if not render_chart_preview(cdata, out_file):
+                        continue
+                    with Image.open(out_file) as im:
+                        w, h = im.size
+                    ratio, orient, rec_slot = _classify_geometry(w, h)
+                    cap = cdata.get("title") or f"{sname} 图表 {chart_counter}"
+                    assets.append(
+                        MediaAsset(
+                            id=f"{stem}_sh{sheet_idx:02d}_chart{chart_counter:02d}",
+                            path=str(out_file.resolve()),
+                            source_file=xlsx_path.name,
+                            source_type="xlsx_chart",
+                            original_name=Path(tgt).name,
+                            width_px=w,
+                            height_px=h,
+                            aspect_ratio=ratio,
+                            orientation=orient,
+                            recommended_slot=rec_slot,
+                            page=sheet_idx,
+                            section_heading=sname,
+                            caption=str(cap)[:160],
+                            context_before=sheet_ctx,
+                            chart_data=cdata,
+                        )
+                    )
+
+    return assets
+
+
 def extract_media_from_path(
     input_path: str | Path,
     out_dir: str | Path,
@@ -678,7 +1102,7 @@ def extract_media_from_path(
     dpi: int = 220,
     enable_ocr: bool = False,
 ) -> dict[str, Any]:
-    """Scan a file or directory (DOCX / PDF / standalone images) and write `media_manifest.json`."""
+    """Scan a file or directory (DOCX / PDF / PPTX / XLSX / images) and write `media_manifest.json`."""
     src = Path(input_path)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -699,6 +1123,10 @@ def extract_media_from_path(
             all_assets.extend(extract_docx_media(f, out, min_px=min_px, ocr_engine=ocr_engine))
         elif ext == ".pdf":
             all_assets.extend(extract_pdf_media(f, out, dpi=dpi, min_px=min_px, ocr_engine=ocr_engine))
+        elif ext == ".pptx":
+            all_assets.extend(extract_pptx_media(f, out, min_px=min_px, ocr_engine=ocr_engine))
+        elif ext == ".xlsx":
+            all_assets.extend(extract_xlsx_media(f, out, min_px=min_px, ocr_engine=ocr_engine))
         elif ext in _IMAGE_EXTS:
             try:
                 with Image.open(f) as im:

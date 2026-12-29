@@ -863,3 +863,101 @@ def test_hollow_box_imbalance_and_proportion_guardrails(tmp_path: Path) -> None:
     assert len(pics) == 1
     assert pics[0].width / pics[0].height == pytest.approx(3.0, rel=0.05)
     assert pics[0].crop_left == 0 and pics[0].crop_top == 0
+
+
+def test_extract_media_pptx_and_xlsx_charts(tmp_path: Path) -> None:
+    """Verify PPTX (embedded images + repeated-watermark filtering + native charts) and XLSX charts/images."""
+    from PIL import Image
+    from pptx import Presentation
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE
+    from pptx.util import Inches
+    import openpyxl
+    from openpyxl.chart import BarChart, PieChart, Reference
+    from openpyxl.drawing.image import Image as XLImage
+
+    from renderer.media_extractor import extract_media_from_path
+
+    # 1. Build synthetic PPTX: 4 slides with repeated logo watermark + 1 real figure + 1 native column chart
+    logo_png = tmp_path / "corp_logo.png"
+    Image.new("RGB", (160, 100), (180, 30, 30)).save(logo_png)
+    fig_png = tmp_path / "arch_screenshot.png"
+    Image.new("RGB", (420, 240), (30, 110, 200)).save(fig_png)
+
+    prs = Presentation()
+    blank = prs.slide_layouts[5]
+    for i in range(4):
+        sl = prs.slides.add_slide(blank)
+        if sl.shapes.title:
+            sl.shapes.title.text = f"第 {i + 1} 页：示例主题"
+        sl.shapes.add_picture(str(logo_png), Inches(0.2), Inches(0.2), Inches(0.8), Inches(0.5))
+        if i == 1:
+            sl.shapes.add_picture(str(fig_png), Inches(1.0), Inches(1.8), Inches(4.5), Inches(2.6))
+        if i == 2:
+            cdata = CategoryChartData()
+            cdata.categories = ["7月", "8月", "9月"]
+            cdata.add_series("闭环数", (4, 6, 12))
+            cdata.add_series("新增数", (5, 7, 9))
+            ch_shape = sl.shapes.add_chart(
+                XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(1.0), Inches(1.6), Inches(6.0), Inches(3.8), cdata
+            )
+            ch_shape.chart.has_title = True
+            ch_shape.chart.chart_title.text_frame.text = "月度闭环趋势"
+    pptx_file = tmp_path / "sample_deck.pptx"
+    prs.save(str(pptx_file))
+
+    pptx_out = tmp_path / "pptx_media"
+    pptx_mf = extract_media_from_path(pptx_file, pptx_out)
+    types = [a["source_type"] for a in pptx_mf["assets"]]
+    # Repeated logo on 4/4 slides must be filtered out; only real slide-2 image + slide-3 chart remain
+    assert types.count("pptx_image") == 1
+    assert types.count("pptx_chart") == 1
+    img_asset = next(a for a in pptx_mf["assets"] if a["source_type"] == "pptx_image")
+    ch_asset = next(a for a in pptx_mf["assets"] if a["source_type"] == "pptx_chart")
+    assert img_asset["page"] == 2 and "第 2 页" in img_asset["section_heading"]
+    assert ch_asset["page"] == 3 and "月度闭环趋势" in ch_asset["caption"]
+    assert ch_asset["chart_data"]["categories"] == ["7月", "8月", "9月"]
+    assert ch_asset["chart_data"]["series"][0]["values"] == [4.0, 6.0, 12.0]
+    assert Path(ch_asset["path"]).exists()
+
+    # 2. Build synthetic XLSX: data table + embedded image + uncached openpyxl BarChart & PieChart
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "性能统计"
+    ws.append(["阶段", "优化前", "优化后"])
+    ws.append(["Q1", 120, 45])
+    ws.append(["Q2", 140, 38])
+    ws.append(["Q3", 135, 29])
+
+    xl_img_png = tmp_path / "bench_capture.png"
+    Image.new("RGB", (320, 200), (20, 140, 90)).save(xl_img_png)
+    ws.add_image(XLImage(str(xl_img_png)), "F2")
+
+    bar = BarChart()
+    bar.title = "季度耗时优化对比"
+    bar.add_data(Reference(ws, min_col=2, max_col=3, min_row=1, max_row=4), titles_from_data=True)
+    bar.set_categories(Reference(ws, min_col=1, min_row=2, max_row=4))
+    ws.add_chart(bar, "A8")
+
+    pie = PieChart()
+    pie.title = "优化后占比分布"
+    pie.add_data(Reference(ws, min_col=3, min_row=1, max_row=4), titles_from_data=True)
+    pie.set_categories(Reference(ws, min_col=1, min_row=2, max_row=4))
+    ws.add_chart(pie, "F16")
+
+    xlsx_file = tmp_path / "sample_metrics.xlsx"
+    wb.save(str(xlsx_file))
+
+    xlsx_out = tmp_path / "xlsx_media"
+    xlsx_mf = extract_media_from_path(xlsx_file, xlsx_out)
+    xtypes = [a["source_type"] for a in xlsx_mf["assets"]]
+    assert xtypes.count("xlsx_image") == 1
+    assert xtypes.count("xlsx_chart") == 2
+    xcharts = [a for a in xlsx_mf["assets"] if a["source_type"] == "xlsx_chart"]
+    assert all(Path(c["path"]).exists() for c in xcharts)
+    bar_asset = next(c for c in xcharts if c["chart_data"]["chart_type"] == "column")
+    pie_asset = next(c for c in xcharts if c["chart_data"]["chart_type"] == "pie")
+    assert bar_asset["section_heading"] == "性能统计"
+    assert bar_asset["chart_data"]["categories"] == ["Q1", "Q2", "Q3"]
+    assert bar_asset["chart_data"]["series"][0]["values"] == [120.0, 140.0, 135.0]
+    assert pie_asset["chart_data"]["series"][0]["values"] == [45.0, 38.0, 29.0]
